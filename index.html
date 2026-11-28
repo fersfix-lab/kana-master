@@ -13,10 +13,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kana Master">
 
-    <!-- Google Fonts: Noto Sans Thai & Noto Sans JP -->
+    <!-- Google Fonts: Klee One (Handwritten JP for accurate き/さ/り strokes), Noto Sans JP & Noto Sans Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,7 +32,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans Thai"', 'sans-serif'],
-                        jp: ['"Noto Sans JP"', 'sans-serif'],
+                        jp: ['"Klee One"', '"Noto Sans JP"', 'sans-serif'],
                     },
                     colors: {
                         washi: '#FAF8F5',
@@ -81,6 +81,12 @@
             top: env(safe-area-inset-top, 0px);
         }
 
+        /* Ensure Klee One renders crisp handwritten strokes for き, さ, り */
+        .font-jp {
+            font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+            font-weight: 600;
+        }
+
         /* ===== Cohesive Japanese Night / Dark Mode Overrides ===== */
         html.dark body {
             background-color: #0F172A;
@@ -102,7 +108,8 @@
             background-color: #162032 !important;
         }
         html.dark .bg-stone-50,
-        html.dark .bg-stone-50\/50 {
+        html.dark .bg-stone-50\/50,
+        html.dark .bg-stone-50\/60 {
             background-color: #162032 !important;
         }
         html.dark .bg-stone-100 {
@@ -121,6 +128,7 @@
         }
         html.dark .border-stone-100,
         html.dark .border-stone-200,
+        html.dark .border-stone-200\/70,
         html.dark .border-stone-200\/80 {
             border-color: #334155 !important;
         }
@@ -271,7 +279,7 @@
             height: auto;
         }
 
-        /* ===== Phone & small-tablet adjustments (desktop unchanged) ===== */
+        /* ===== Phone & small-tablet adjustments (< 768px) ===== */
         @media (max-width: 767px) {
             html {
                 -webkit-text-size-adjust: 100%;
@@ -287,7 +295,7 @@
             .tab-section, .tab-section * {
                 overflow-wrap: anywhere;
             }
-            .font-jp.font-black {
+            .font-jp {
                 overflow-wrap: normal;
             }
 
@@ -354,37 +362,37 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-vermilion selection:text-white">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-vermilion selection:text-white">
 
     <!-- Top Navigation Bar -->
-    <header id="top-navbar" class="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-40">
+    <header id="top-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo (Click to return to Script Selection Landing Screen) -->
-            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0 flex-1 md:flex-initial" onclick="showLandingScreen()" title="กลับหน้าเลือก Hiragana / Katakana">
-                <div id="brand-logo-badge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-xs sm:text-sm shadow-sm shrink-0 transition-colors">
+            <!-- Brand Logo (Click to return to Hiragana / Katakana Selector) -->
+            <button type="button" onclick="showLandingScreen()" title="กลับไปหน้าเลือก Hiragana / Katakana" class="flex items-center gap-2.5 text-left group min-w-0">
+                <div id="brand-logo-badge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-xs sm:text-sm shadow-sm shrink-0 transition-colors">
                     あカ
                 </div>
                 <div class="min-w-0">
-                    <h1 class="font-bold text-sm sm:text-xl text-indigoJp leading-tight truncate">
+                    <h1 class="font-bold text-base sm:text-lg tracking-tight text-indigoJp leading-tight group-hover:text-vermilion transition truncate">
                         <span id="brand-title-prefix">Kana Master</span>
                     </h1>
-                    <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden sm:block truncate">เลือกฝึกได้ทั้งฮิรางานะและคาตาคานะ</p>
+                    <p id="brand-subtitle" class="hidden sm:block text-[11px] text-stone-500">เลือกฝึกได้ทั้งฮิรางานะและคาตาคานะ</p>
                 </div>
-            </div>
+            </button>
 
-            <!-- Quick Script Switcher Pill (Desktop >= 768px only when inside workspace; mobile uses 3-line menu) -->
+            <!-- Quick Script Switcher Pill (Desktop >= 768px only; strictly hidden on mobile < 768px) -->
             <div id="header-script-switcher" class="hidden items-center bg-stone-100 p-1 rounded-2xl border border-stone-200/80 shrink-0">
                 <button type="button" onclick="selectScript('hiragana')" id="switch-script-hiragana" class="px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 text-stone-600">
-                    <span class="font-jp font-black">あ</span>
+                    <span class="font-jp font-semibold">あ</span>
                     <span>ฮิรางานะ</span>
                 </button>
                 <button type="button" onclick="selectScript('katakana')" id="switch-script-katakana" class="px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigoJp shadow-sm">
-                    <span class="font-jp font-black">カ</span>
+                    <span class="font-jp font-semibold">カ</span>
                     <span>คาตาคานะ</span>
                 </button>
             </div>
 
-            <!-- Desktop Navigation Tabs (Desktop >= 768px only when inside workspace) -->
+            <!-- Desktop Navigation Tabs (Desktop >= 768px only; strictly hidden on mobile < 768px) -->
             <nav id="desktop-nav-tabs" class="hidden items-center gap-1 bg-stone-100 p-1 rounded-2xl shrink-0">
                 <button onclick="switchTab('chart')" id="nav-chart" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 bg-white text-indigoJp shadow-sm">
                     <i class="fa-solid fa-table-cells"></i> ตารางอักษร
@@ -424,63 +432,79 @@
             </div>
         </div>
 
-        <!-- Mobile Navigation Drawer / Dropdown Menu (< 768px) -->
-        <nav id="mobile-menu" class="md:hidden hidden border-t border-stone-200 bg-white px-4 py-3.5 space-y-2 shadow-card max-h-[calc(100vh-4rem)] overflow-y-auto" aria-label="เมนูหลัก">
-            <!-- Mobile Script Switcher -->
-            <div class="pb-2.5 mb-1 border-b border-stone-100 grid grid-cols-2 gap-2">
-                <button type="button" onclick="selectScript('hiragana')" id="mob-script-hiragana" class="min-h-[46px] px-3 py-2 rounded-2xl border-2 border-stone-200 text-stone-700 font-bold text-sm flex items-center justify-center gap-2 transition">
-                    <span class="font-jp font-black text-lg">あ</span> ฮิรางานะ
+        <!-- Full-Width Mobile Navigation Drawer with Collapsible Accordion Dropdowns (< 768px) -->
+        <nav id="mobile-menu" class="md:hidden hidden w-full border-t border-stone-200 bg-white px-4 py-4 space-y-3 shadow-card max-h-[calc(100vh-4rem)] overflow-y-auto" aria-label="เมนูหลัก">
+            <!-- Section 1: Script Mode Accordion Dropdown (Single-column full width) -->
+            <div class="rounded-2xl border border-stone-200 bg-stone-50/60 overflow-hidden">
+                <button type="button" onclick="toggleMobileAccordion('mob-acc-script', 'mob-acc-script-chevron')" aria-expanded="false" aria-controls="mob-acc-script"
+                    class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between text-left font-bold text-sm text-indigoJp">
+                    <span class="flex items-center gap-2.5">
+                        <span id="mob-current-script-badge" class="w-7 h-7 rounded-lg bg-matcha text-white font-jp font-semibold text-sm flex items-center justify-center shrink-0">あ</span>
+                        <span id="mob-current-script-label">ชุดตัวอักษร: Hiragana (ฮิรางานะ)</span>
+                    </span>
+                    <i id="mob-acc-script-chevron" class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200"></i>
                 </button>
-                <button type="button" onclick="selectScript('katakana')" id="mob-script-katakana" class="min-h-[46px] px-3 py-2 rounded-2xl border-2 border-indigoJp bg-indigoJp/5 text-indigoJp font-bold text-sm flex items-center justify-center gap-2 transition">
-                    <span class="font-jp font-black text-lg">カ</span> คาตาคานะ
-                </button>
+                <div id="mob-acc-script" class="hidden px-3 pb-3 pt-1 space-y-2 border-t border-stone-200/70">
+                    <button type="button" onclick="selectScript('hiragana')" id="mob-script-hiragana" class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-matcha bg-matcha/10 text-matcha font-bold text-sm flex items-center justify-between transition">
+                        <span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">あ</span> Hiragana (ฮิรางานะ)</span>
+                        <i class="fa-solid fa-check text-xs"></i>
+                    </button>
+                    <button type="button" onclick="selectScript('katakana')" id="mob-script-katakana" class="w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-700 font-bold text-sm flex items-center justify-between transition">
+                        <span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">カ</span> Katakana (คาตาคานะ)</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- 4 Main Navigation Tabs inside 3-line menu -->
-            <div id="mobile-workspace-links" class="space-y-1.5">
-                <button onclick="switchTab('chart')" id="mob-nav-chart" class="mob-nav-btn w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between text-base font-semibold text-left text-vermilion bg-red-50 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-table-cells w-5 text-center"></i>
-                        <span>ตารางอักษร</span>
+            <!-- Section 2: Learning Mode Accordion Dropdown (Single-column full width) -->
+            <div id="mobile-workspace-links" class="rounded-2xl border border-stone-200 bg-stone-50/60 overflow-hidden">
+                <button type="button" onclick="toggleMobileAccordion('mob-acc-pages', 'mob-acc-pages-chevron')" aria-expanded="true" aria-controls="mob-acc-pages"
+                    class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between text-left font-bold text-sm text-indigoJp">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-compass text-vermilion w-5 text-center"></i>
+                        <span id="mob-current-page-label">โหมดฝึก: ตารางอักษร</span>
                     </span>
-                    <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    <i id="mob-acc-pages-chevron" class="fa-solid fa-chevron-down text-xs text-stone-400 rotate-180 transition-transform duration-200"></i>
                 </button>
-                <button onclick="switchTab('flashcards')" id="mob-nav-flashcards" class="mob-nav-btn w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between text-base font-medium text-left text-stone-600 hover:bg-stone-100 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-layer-group w-5 text-center"></i>
-                        <span>แฟลชการ์ด</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
-                </button>
-                <button onclick="switchTab('quiz')" id="mob-nav-quiz" class="mob-nav-btn w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between text-base font-medium text-left text-stone-600 hover:bg-stone-100 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-gamepad w-5 text-center"></i>
-                        <span>แบบทดสอบ</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
-                </button>
-                <button onclick="switchTab('loanwords')" id="mob-nav-loanwords" class="mob-nav-btn w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between text-base font-medium text-left text-stone-600 hover:bg-stone-100 transition">
-                    <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-language w-5 text-center"></i>
-                        <span id="mob-nav-vocab-label">คลังคำศัพท์พื้นฐาน</span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
-                </button>
+                <div id="mob-acc-pages" class="px-3 pb-3 pt-1 space-y-1.5 border-t border-stone-200/70">
+                    <button onclick="switchTab('chart')" id="mob-nav-chart" class="mob-nav-btn w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-semibold text-left text-vermilion bg-red-50 transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-table-cells w-5 text-center"></i>
+                            <span>ตารางอักษร</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    </button>
+                    <button onclick="switchTab('flashcards')" id="mob-nav-flashcards" class="mob-nav-btn w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-medium text-left text-stone-600 hover:bg-stone-100 transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-layer-group w-5 text-center"></i>
+                            <span>แฟลชการ์ด</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="mob-nav-quiz" class="mob-nav-btn w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-medium text-left text-stone-600 hover:bg-stone-100 transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-gamepad w-5 text-center"></i>
+                            <span>แบบทดสอบ</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    </button>
+                    <button onclick="switchTab('loanwords')" id="mob-nav-loanwords" class="mob-nav-btn w-full min-h-[46px] px-4 py-2.5 rounded-xl flex items-center justify-between text-sm font-medium text-left text-stone-600 hover:bg-stone-100 transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-language w-5 text-center"></i>
+                            <span id="mob-nav-vocab-label">คลังคำศัพท์พื้นฐาน</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="pt-2.5 mt-2 border-t border-stone-100 space-y-2">
+            <!-- Section 3: Full-Width Utility Buttons (Single-column stacked cleanly) -->
+            <div class="pt-1 space-y-2">
                 <button onclick="showLandingScreen()" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-washi border border-stone-200 text-indigoJp text-sm font-semibold flex items-center justify-center gap-2">
                     <i class="fa-solid fa-house"></i> กลับหน้าเลือก Hiragana / Katakana
                 </button>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="toggleTheme()" class="min-h-[46px] px-3 py-2.5 rounded-2xl bg-stone-100 text-stone-700 text-sm font-medium flex items-center justify-center gap-2">
-                        <i id="mob-theme-icon" class="fa-solid fa-moon text-indigoJp"></i>
-                        <span id="mob-theme-label">โหมดมืด</span>
-                    </button>
-                    <button onclick="toggleMobileMenu(false); openShareModal()" class="min-h-[46px] px-3 py-2.5 rounded-2xl bg-indigoJp text-white text-sm font-medium flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-share-nodes"></i> แชร์ / ติดตั้ง
-                    </button>
-                </div>
+                <button onclick="toggleMobileMenu(false); openShareModal()" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-indigoJp text-white text-sm font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-share-nodes"></i> แชร์ / ติดตั้งลงมือถือ
+                </button>
             </div>
         </nav>
     </header>
@@ -521,11 +545,11 @@
                         </div>
 
                         <div class="flex items-center gap-5 pt-1">
-                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-matcha text-white flex items-center justify-center font-jp font-black text-5xl sm:text-6xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-matcha text-white flex items-center justify-center font-jp font-semibold text-5xl sm:text-6xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
                                 あ
                             </div>
                             <div class="space-y-1">
-                                <div class="font-jp font-bold text-sm text-matcha">ひらがな</div>
+                                <div class="font-jp font-semibold text-sm text-matcha">ひらがな</div>
                                 <h3 class="text-2xl sm:text-3xl font-black text-indigoJp">Hiragana</h3>
                                 <p class="text-sm font-semibold text-stone-600">อักษรฮิรางานะ</p>
                             </div>
@@ -556,11 +580,11 @@
                         </div>
 
                         <div class="flex items-center gap-5 pt-1">
-                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-5xl sm:text-6xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-5xl sm:text-6xl shadow-md shrink-0 group-hover:scale-105 transition-transform">
                                 カ
                             </div>
                             <div class="space-y-1">
-                                <div class="font-jp font-bold text-sm text-vermilion">カタカナ</div>
+                                <div class="font-jp font-semibold text-sm text-vermilion">カタカナ</div>
                                 <h3 class="text-2xl sm:text-3xl font-black text-indigoJp">Katakana</h3>
                                 <p class="text-sm font-semibold text-stone-600">อักษรคาตาคานะ</p>
                             </div>
@@ -688,7 +712,7 @@
                                 </div>
 
                                 <div class="text-center my-auto">
-                                    <div id="fc-front-char" class="font-jp font-black text-8xl sm:text-9xl text-indigoJp select-none">ア</div>
+                                    <div id="fc-front-char" class="font-jp font-semibold text-8xl sm:text-9xl text-indigoJp select-none">ア</div>
                                 </div>
 
                                 <div class="text-xs text-stone-400 flex items-center gap-1.5">
@@ -699,7 +723,7 @@
                             <!-- Back of Card -->
                             <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigoJp text-white rounded-3xl shadow-card flex flex-col items-center justify-between p-6">
                                 <div class="w-full flex justify-between items-center text-indigo-200 text-xs">
-                                    <span id="fc-back-char-mini" class="font-jp font-bold text-lg text-white">ア</span>
+                                    <span id="fc-back-char-mini" class="font-jp font-semibold text-lg text-white">ア</span>
                                     <button onclick="event.stopPropagation(); speakCurrentFlashcard(this);" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="ฟังเสียง">
                                         <i class="fa-solid fa-volume-high text-base"></i>
                                     </button>
@@ -862,7 +886,7 @@
                         <p id="q-prompt-label" class="text-xs font-medium text-stone-400 uppercase tracking-wider">ตัวอักษรนี้คือเสียงใด?</p>
 
                         <div class="flex items-center justify-center gap-4">
-                            <div id="q-display" class="font-jp font-black text-7xl sm:text-8xl text-indigoJp py-2">シ</div>
+                            <div id="q-display" class="font-jp font-semibold text-7xl sm:text-8xl text-indigoJp py-2">シ</div>
                             <button id="q-audio-btn" onclick="speakQuizQuestion(this)" class="w-12 h-12 rounded-full bg-stone-100 hover:bg-stone-200 text-indigoJp flex items-center justify-center transition" title="กดเพื่อฟังเสียง">
                                 <i class="fa-solid fa-volume-high text-lg"></i>
                             </button>
@@ -993,7 +1017,7 @@
                                 </div>
                             </div>
 
-                            <div id="lw-word" class="font-jp font-black text-4xl sm:text-6xl text-indigoJp tracking-wider break-words">
+                            <div id="lw-word" class="font-jp font-semibold text-4xl sm:text-6xl text-indigoJp tracking-wider break-words">
                                 アイス
                             </div>
                             <div class="flex flex-wrap items-center justify-center gap-3">
@@ -1051,7 +1075,7 @@
     <footer class="bg-white border-t border-stone-200 py-8 mt-12">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
             <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-vermilion text-white flex items-center justify-center font-jp font-black text-xs">あカ</div>
+                <div class="w-7 h-7 rounded-lg bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-xs">あカ</div>
                 <div>
                     <span class="font-bold text-indigoJp">Kana Master</span> &bull; ฝึกจำตัวอักษรฮิรางานะและคาตาคานะอย่างสนุกและเข้าใจง่าย
                 </div>
@@ -1075,7 +1099,7 @@
             <div class="text-center space-y-2">
                 <span id="modal-group" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigoJp/10 text-indigoJp">วรรค อะ</span>
                 <div class="flex items-center justify-center gap-4 pt-2">
-                    <div id="modal-char" class="font-jp font-black text-8xl text-indigoJp">ア</div>
+                    <div id="modal-char" class="font-jp font-semibold text-8xl text-indigoJp">ア</div>
                     <button onclick="speakText(document.getElementById('modal-char').innerText, this)" class="w-14 h-14 rounded-2xl bg-vermilion hover:bg-vermilionDark text-white flex items-center justify-center shadow-md transition" title="ฟังเสียง">
                         <i class="fa-solid fa-volume-high text-xl"></i>
                     </button>
@@ -1110,13 +1134,13 @@
                 <button type="button" onclick="navigateCharModal(-1)" id="modal-prev-btn" class="flex-1 py-3 px-3 rounded-2xl bg-washi hover:bg-indigoJp hover:text-white border border-stone-200 hover:border-indigoJp text-indigoJp font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-chevron-left"></i>
                     <span>ตัวก่อนหน้า</span>
-                    <span id="modal-prev-preview" class="font-jp font-bold opacity-75"></span>
+                    <span id="modal-prev-preview" class="font-jp font-semibold opacity-75"></span>
                 </button>
                 <div id="modal-char-counter" class="text-xs font-semibold text-stone-400 px-2 shrink-0 text-center">
                     1 / 46
                 </div>
                 <button type="button" onclick="navigateCharModal(1)" id="modal-next-btn" class="flex-1 py-3 px-3 rounded-2xl bg-washi hover:bg-indigoJp hover:text-white border border-stone-200 hover:border-indigoJp text-indigoJp font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <span id="modal-next-preview" class="font-jp font-bold opacity-75"></span>
+                    <span id="modal-next-preview" class="font-jp font-semibold opacity-75"></span>
                     <span>ตัวถัดไป</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
@@ -1156,7 +1180,7 @@
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative space-y-6" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between border-b border-stone-100 pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-sm">
+                    <div class="w-10 h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-sm">
                         あカ
                     </div>
                     <div>
@@ -1173,7 +1197,7 @@
             <div class="bg-gradient-to-br from-stone-50 to-washi rounded-2xl p-4 border border-stone-200 flex items-center gap-4">
                 <div class="flex flex-col items-center shrink-0">
                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-vermilion to-vermilionDark text-white shadow-md border border-black/5 flex flex-col items-center justify-center">
-                        <span class="font-jp font-black text-xl leading-none">あカ</span>
+                        <span class="font-jp font-semibold text-xl leading-none">あカ</span>
                         <span class="text-[9px] font-bold tracking-wider mt-1">KANA</span>
                     </div>
                     <span class="text-[11px] font-medium text-stone-600 mt-1.5">Kana Master</span>
@@ -1248,23 +1272,17 @@
             const htmlEl = document.documentElement;
             const moonIcon = document.getElementById('theme-icon-moon');
             const sunIcon = document.getElementById('theme-icon-sun');
-            const mobIcon = document.getElementById('mob-theme-icon');
-            const mobLabel = document.getElementById('mob-theme-label');
             const themeColorMeta = document.getElementById('meta-theme-color');
 
             if (isDark) {
                 htmlEl.classList.add('dark');
                 if (moonIcon) moonIcon.classList.add('hidden');
                 if (sunIcon) sunIcon.classList.remove('hidden');
-                if (mobIcon) mobIcon.className = 'fa-solid fa-sun text-amber-400';
-                if (mobLabel) mobLabel.innerText = 'เปลี่ยนเป็นโหมดสว่าง';
                 if (themeColorMeta) themeColorMeta.setAttribute('content', '#0F172A');
             } else {
                 htmlEl.classList.remove('dark');
                 if (moonIcon) moonIcon.classList.remove('hidden');
                 if (sunIcon) sunIcon.classList.add('hidden');
-                if (mobIcon) mobIcon.className = 'fa-solid fa-moon text-indigoJp';
-                if (mobLabel) mobLabel.innerText = 'เปลี่ยนเป็นโหมดมืด';
                 if (themeColorMeta) themeColorMeta.setAttribute('content', '#E63946');
             }
         }
@@ -1637,7 +1655,7 @@
 
             const badge = document.getElementById('brand-logo-badge');
             badge.innerText = 'あカ';
-            badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-xs sm:text-sm shadow-sm shrink-0 transition-colors';
+            badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-xs sm:text-sm shadow-sm shrink-0 transition-colors';
             document.getElementById('brand-title-prefix').innerText = 'Kana Master';
             document.getElementById('brand-subtitle').innerText = 'เลือกฝึกได้ทั้งฮิรางานะและคาตาคานะ';
 
@@ -1668,29 +1686,47 @@
             const kataPill = document.getElementById('switch-script-katakana');
             const mobHiraPill = document.getElementById('mob-script-hiragana');
             const mobKataPill = document.getElementById('mob-script-katakana');
+            const mobScriptBadge = document.getElementById('mob-current-script-badge');
+            const mobScriptLabel = document.getElementById('mob-current-script-label');
 
             if (isHira) {
                 badge.innerText = 'あ';
-                badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-matcha text-white flex items-center justify-center font-jp font-black text-lg sm:text-xl shadow-sm shrink-0 transition-colors';
+                badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-matcha text-white flex items-center justify-center font-jp font-semibold text-lg sm:text-xl shadow-sm shrink-0 transition-colors';
                 document.getElementById('brand-title-prefix').innerText = 'Hiragana';
                 document.getElementById('brand-subtitle').innerText = 'ฝึกจำอักษรฮิรางานะสไตล์ญี่ปุ่นโมเดิร์น';
 
                 hiraPill.className = 'px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-white text-matcha shadow-sm';
                 kataPill.className = 'px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 text-stone-600 hover:text-indigoJp';
 
-                mobHiraPill.className = 'min-h-[46px] px-3 py-2 rounded-2xl border-2 border-matcha bg-matcha/10 text-matcha font-bold text-sm flex items-center justify-center gap-2 transition';
-                mobKataPill.className = 'min-h-[46px] px-3 py-2 rounded-2xl border-2 border-stone-200 text-stone-600 font-bold text-sm flex items-center justify-center gap-2 transition';
+                if (mobScriptBadge) {
+                    mobScriptBadge.innerText = 'あ';
+                    mobScriptBadge.className = 'w-7 h-7 rounded-lg bg-matcha text-white font-jp font-semibold text-sm flex items-center justify-center shrink-0';
+                }
+                if (mobScriptLabel) mobScriptLabel.innerText = 'ชุดตัวอักษร: Hiragana (ฮิรางานะ)';
+
+                mobHiraPill.className = 'w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-matcha bg-matcha/10 text-matcha font-bold text-sm flex items-center justify-between transition';
+                mobHiraPill.innerHTML = '<span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">あ</span> Hiragana (ฮิรางานะ)</span><i class="fa-solid fa-check text-xs"></i>';
+                mobKataPill.className = 'w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-700 font-bold text-sm flex items-center justify-between transition';
+                mobKataPill.innerHTML = '<span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">カ</span> Katakana (คาตาคานะ)</span>';
             } else {
                 badge.innerText = 'カ';
-                badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-black text-lg sm:text-xl shadow-sm shrink-0 transition-colors';
+                badge.className = 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-jp font-semibold text-lg sm:text-xl shadow-sm shrink-0 transition-colors';
                 document.getElementById('brand-title-prefix').innerText = 'Katakana';
                 document.getElementById('brand-subtitle').innerText = 'ฝึกจำอักษรคาตาคานะสไตล์ญี่ปุ่นโมเดิร์น';
 
                 kataPill.className = 'px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-white text-vermilion shadow-sm';
                 hiraPill.className = 'px-3 py-1.5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 text-stone-600 hover:text-indigoJp';
 
-                mobKataPill.className = 'min-h-[46px] px-3 py-2 rounded-2xl border-2 border-vermilion bg-vermilion/10 text-vermilion font-bold text-sm flex items-center justify-center gap-2 transition';
-                mobHiraPill.className = 'min-h-[46px] px-3 py-2 rounded-2xl border-2 border-stone-200 text-stone-600 font-bold text-sm flex items-center justify-center gap-2 transition';
+                if (mobScriptBadge) {
+                    mobScriptBadge.innerText = 'カ';
+                    mobScriptBadge.className = 'w-7 h-7 rounded-lg bg-vermilion text-white font-jp font-semibold text-sm flex items-center justify-center shrink-0';
+                }
+                if (mobScriptLabel) mobScriptLabel.innerText = 'ชุดตัวอักษร: Katakana (คาตาคานะ)';
+
+                mobKataPill.className = 'w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-vermilion bg-vermilion/10 text-vermilion font-bold text-sm flex items-center justify-between transition';
+                mobKataPill.innerHTML = '<span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">カ</span> Katakana (คาตาคานะ)</span><i class="fa-solid fa-check text-xs"></i>';
+                mobHiraPill.className = 'w-full min-h-[46px] px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white text-stone-700 font-bold text-sm flex items-center justify-between transition';
+                mobHiraPill.innerHTML = '<span class="flex items-center gap-2.5"><span class="font-jp font-semibold text-lg">あ</span> Hiragana (ฮิรางานะ)</span>';
             }
 
             document.getElementById('chart-heading-title').innerText = isHira ? 'ตารางอักษรฮิรางานะ' : 'ตารางอักษรคาตาคานะ';
@@ -1818,8 +1854,23 @@
         }
 
         /**
-         * 6. TAB NAVIGATION LOGIC
+         * 6. TAB NAVIGATION & MOBILE ACCORDION DROPDOWN LOGIC
          */
+        function toggleMobileAccordion(panelId, chevronId) {
+            const panel = document.getElementById(panelId);
+            const chevron = document.getElementById(chevronId);
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            const triggerBtn = panel.previousElementSibling;
+            if (triggerBtn) {
+                triggerBtn.setAttribute('aria-expanded', String(willOpen));
+            }
+            if (chevron) {
+                chevron.classList.toggle('rotate-180', willOpen);
+            }
+        }
+
         function toggleMobileMenu(forceOpen) {
             const menu = document.getElementById('mobile-menu');
             const toggle = document.getElementById('mobile-menu-toggle');
@@ -1889,6 +1940,18 @@
                 activeMobBtn.classList.add('text-vermilion', 'bg-red-50', 'font-semibold');
                 activeMobBtn.classList.remove('text-stone-600', 'font-medium');
             }
+
+            const mobPageLabel = document.getElementById('mob-current-page-label');
+            if (mobPageLabel) {
+                const pageNames = {
+                    chart: 'โหมดฝึก: ตารางอักษร',
+                    flashcards: 'โหมดฝึก: แฟลชการ์ด',
+                    quiz: 'โหมดฝึก: แบบทดสอบ',
+                    loanwords: activeScript === 'hiragana' ? 'โหมดฝึก: คลังคำศัพท์พื้นฐาน' : 'โหมดฝึก: คลังคำทับศัพท์'
+                };
+                mobPageLabel.innerText = pageNames[tabName] || 'โหมดฝึก: ตารางอักษร';
+            }
+
             toggleMobileMenu(false);
 
             if (tabName === 'flashcards' && fcDeck.length === 0) initFlashcards();
@@ -1939,7 +2002,7 @@
                         <div onclick="openCharModalByChar('${item.char}', this)"
                              class="relative group cursor-pointer bg-washi hover:bg-indigoJp hover:text-white rounded-2xl p-2 sm:p-4 border border-stone-200/80 hover:border-indigoJp transition-all duration-200 flex flex-col items-center justify-center shadow-sm hover:shadow-md">
                             ${hasWarning}
-                            <div class="font-jp font-black text-2xl sm:text-4xl text-indigoJp group-hover:text-white transition">${item.char}</div>
+                            <div class="font-jp font-semibold text-2xl sm:text-4xl text-indigoJp group-hover:text-white transition">${item.char}</div>
                             <div class="text-xs sm:text-sm font-bold text-vermilion group-hover:text-gold mt-1">${item.romaji}</div>
                             <div class="text-[11px] text-stone-500 group-hover:text-indigo-100">${item.thai}</div>
                         </div>
@@ -2022,12 +2085,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('は', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">は</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">は</div>
                                 <div class="font-bold text-vermilion mt-1">ha (ฮะ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ほ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ほ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ほ</div>
                                 <div class="font-bold text-vermilion mt-1">ho (โฮะ)</div>
                             </div>
                         </div>
@@ -2040,12 +2103,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('ぬ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ぬ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ぬ</div>
                                 <div class="font-bold text-vermilion mt-1">nu (นุ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('め', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">め</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">め</div>
                                 <div class="font-bold text-vermilion mt-1">me (เมะ)</div>
                             </div>
                         </div>
@@ -2058,15 +2121,15 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around gap-2">
                             <div onclick="speakText('れ', this)" class="cursor-pointer text-center bg-white px-4 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-4xl sm:text-5xl text-indigoJp">れ</div>
+                                <div class="font-jp font-semibold text-4xl sm:text-5xl text-indigoJp">れ</div>
                                 <div class="font-bold text-vermilion mt-1">re (เระ)</div>
                             </div>
                             <div onclick="speakText('ね', this)" class="cursor-pointer text-center bg-white px-4 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-4xl sm:text-5xl text-indigoJp">ね</div>
+                                <div class="font-jp font-semibold text-4xl sm:text-5xl text-indigoJp">ね</div>
                                 <div class="font-bold text-vermilion mt-1">ne (เนะ)</div>
                             </div>
                             <div onclick="speakText('わ', this)" class="cursor-pointer text-center bg-white px-4 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-4xl sm:text-5xl text-indigoJp">わ</div>
+                                <div class="font-jp font-semibold text-4xl sm:text-5xl text-indigoJp">わ</div>
                                 <div class="font-bold text-vermilion mt-1">wa (วะ)</div>
                             </div>
                         </div>
@@ -2080,12 +2143,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('る', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">る</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">る</div>
                                 <div class="font-bold text-vermilion mt-1">ru (รุ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ろ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ろ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ろ</div>
                                 <div class="font-bold text-vermilion mt-1">ro (โระ)</div>
                             </div>
                         </div>
@@ -2098,12 +2161,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('さ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">さ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">さ</div>
                                 <div class="font-bold text-vermilion mt-1">sa (ซะ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('き', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">き</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">き</div>
                                 <div class="font-bold text-vermilion mt-1">ki (คิ)</div>
                             </div>
                         </div>
@@ -2119,12 +2182,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('シ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">シ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">シ</div>
                                 <div class="font-bold text-vermilion mt-1">shi (ชิ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ツ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ツ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ツ</div>
                                 <div class="font-bold text-vermilion mt-1">tsu (สึ)</div>
                             </div>
                         </div>
@@ -2137,12 +2200,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('ソ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ソ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ソ</div>
                                 <div class="font-bold text-vermilion mt-1">so (โซะ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ン', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ン</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ン</div>
                                 <div class="font-bold text-vermilion mt-1">n (อึน/น)</div>
                             </div>
                         </div>
@@ -2155,12 +2218,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('ノ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ノ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ノ</div>
                                 <div class="font-bold text-vermilion mt-1">no (โนะ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('メ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">メ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">メ</div>
                                 <div class="font-bold text-vermilion mt-1">me (เมะ)</div>
                             </div>
                         </div>
@@ -2173,12 +2236,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('ク', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ク</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ク</div>
                                 <div class="font-bold text-vermilion mt-1">ku (คุ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ケ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ケ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ケ</div>
                                 <div class="font-bold text-vermilion mt-1">ke (เคะ)</div>
                             </div>
                         </div>
@@ -2191,12 +2254,12 @@
                     <div class="bg-washi rounded-2xl p-4 border border-stone-200 space-y-3">
                         <div class="flex items-center justify-around">
                             <div onclick="speakText('ウ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ウ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ウ</div>
                                 <div class="font-bold text-vermilion mt-1">u (อุ)</div>
                             </div>
                             <div class="text-stone-400 font-bold">VS</div>
                             <div onclick="speakText('ワ', this)" class="cursor-pointer text-center bg-white px-6 py-3 rounded-2xl shadow-sm hover:ring-2 ring-indigoJp transition">
-                                <div class="font-jp font-black text-5xl text-indigoJp">ワ</div>
+                                <div class="font-jp font-semibold text-5xl text-indigoJp">ワ</div>
                                 <div class="font-bold text-vermilion mt-1">wa (วะ)</div>
                             </div>
                         </div>
@@ -2489,7 +2552,7 @@
                     ? 'ตัวอักษรฮิรางานะนี้ อ่านว่าอย่างไร?'
                     : 'ตัวอักษรคาตาคานะนี้ อ่านว่าอย่างไร?';
                 displayEl.innerText = q.char;
-                displayEl.className = 'font-jp font-black text-7xl sm:text-8xl text-indigoJp py-2';
+                displayEl.className = 'font-jp font-semibold text-7xl sm:text-8xl text-indigoJp py-2';
                 audioBtn.classList.remove('hidden');
             } else {
                 labelEl.innerText = isHira
@@ -2523,7 +2586,7 @@
                     return `
                         <button onclick="submitQuizAnswer(this, ${isCorrect})" data-correct="${isCorrect}"
                             class="quiz-choice-btn p-5 sm:p-6 rounded-2xl bg-white border-2 border-stone-200 hover:border-indigoJp text-center transition shadow-sm">
-                            <div class="font-jp font-black text-4xl sm:text-5xl text-indigoJp">${choice.char}</div>
+                            <div class="font-jp font-semibold text-4xl sm:text-5xl text-indigoJp">${choice.char}</div>
                         </button>
                     `;
                 }
@@ -2618,7 +2681,7 @@
                 mistakesList.innerHTML = quizState.mistakes.map(m => `
                     <div onclick="speakText('${m.char}', this)" class="cursor-pointer bg-washi hover:bg-indigoJp hover:text-white p-3 rounded-2xl border border-stone-200 flex items-center justify-between transition group">
                         <div class="flex items-center gap-3">
-                            <span class="font-jp font-black text-2xl text-indigoJp group-hover:text-white">${m.char}</span>
+                            <span class="font-jp font-semibold text-2xl text-indigoJp group-hover:text-white">${m.char}</span>
                             <div>
                                 <div class="text-xs font-bold text-vermilion group-hover:text-gold">${m.romaji}</div>
                                 <div class="text-[11px] text-stone-500 group-hover:text-indigo-100">${m.thai}</div>
@@ -2898,261 +2961,254 @@
                     <rect x="23" y="64" width="12" height="6" rx="3"/>
                     <rect x="23" y="80" width="12" height="6" rx="3"/>
                 </g>
-                ${KAWAII_SVG_HELPER.face(62, 72, 0.88)}
+                ${KAWAII_SVG_HELPER.face(62, 72, 0.85)}
             `),
             'テスト': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <rect x="28" y="20" width="64" height="80" rx="10" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <circle cx="76" cy="36" r="11" fill="none" stroke="#E63946" stroke-width="3"/>
-                <text x="76" y="40" font-size="11" font-weight="900" fill="#E63946" text-anchor="middle">100</text>
-                <line x1="38" y1="34" x2="58" y2="34" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-                <line x1="38" y1="44" x2="54" y2="44" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
-                ${KAWAII_SVG_HELPER.face(60, 72, 0.9)}
+                <rect x="28" y="20" width="64" height="80" rx="8" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <text x="60" y="45" text-anchor="middle" font-size="20" font-weight="900" fill="#E63946" font-family="sans-serif">100点</text>
+                <line x1="38" y1="54" x2="82" y2="54" stroke="#E63946" stroke-width="2.5" stroke-linecap="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 76, 0.85)}
             `),
-            'タワー': KAWAII_SVG_HELPER.wrap('#FEE2E2', `
-                <polygon points="60,16 32,98 46,98 60,54 74,98 88,98" fill="#E63946" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <polygon points="52,40 68,40 72,54 48,54" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.5"/>
-                <rect x="40" y="64" width="40" height="10" rx="4" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3"/>
-                <line x1="60" y1="8" x2="60" y2="18" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
-                ${KAWAII_SVG_HELPER.face(60, 84, 0.72)}
+            'タワー': KAWAII_SVG_HELPER.wrap('#FFE8D6', `
+                <line x1="60" y1="14" x2="60" y2="26" stroke="#E63946" stroke-width="3.5" stroke-linecap="round"/>
+                <polygon points="56,26 64,26 84,96 36,96" fill="#E63946" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <polygon points="50,48 70,48 74,60 46,60" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.5"/>
+                <path d="M48,96 Q60,80 72,96 Z" fill="#FFE8D6" stroke="#2B2D42" stroke-width="3"/>
+                ${KAWAII_SVG_HELPER.face(60, 72, 0.72)}
             `),
             'ミルク': KAWAII_SVG_HELPER.wrap('#DBEAFE', `
-                <polygon points="36,38 60,20 84,38" fill="#93C5FD" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <rect x="36" y="38" width="48" height="58" rx="6" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="36" y="52" width="48" height="14" fill="#60A5FA"/>
-                ${KAWAII_SVG_HELPER.face(60, 78, 0.85)}
-            `),
-            'カラオケ': KAWAII_SVG_HELPER.wrap('#FCE7F3', `
-                <g transform="rotate(-25 60 60)">
-                    <rect x="52" y="54" width="16" height="44" rx="7" fill="#3B82F6" stroke="#2B2D42" stroke-width="3.5"/>
-                    <circle cx="60" cy="40" r="20" fill="#E2E8F0" stroke="#2B2D42" stroke-width="3.5"/>
-                    <line x1="40" y1="40" x2="80" y2="40" stroke="#64748B" stroke-width="3"/>
-                </g>
-                <text x="86" y="36" font-size="18" font-weight="bold" fill="#EC4899">♪</text>
-                <text x="24" y="48" font-size="16" font-weight="bold" fill="#8B5CF6">♫</text>
-                ${KAWAII_SVG_HELPER.face(54, 42, 0.78)}
-            `),
-            'タクシー': KAWAII_SVG_HELPER.wrap('#FEF9C3', `
-                <rect x="48" y="28" width="24" height="10" rx="4" fill="#E63946" stroke="#2B2D42" stroke-width="2.5"/>
-                <path d="M32,56 L40,38 H80 L88,56 Z" fill="#BAE6FD" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <rect x="20" y="54" width="80" height="28" rx="12" fill="#FACC15" stroke="#2B2D42" stroke-width="3.5"/>
-                <circle cx="36" cy="84" r="9" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="36" cy="84" r="3.5" fill="#FFFFFF"/>
-                <circle cx="84" cy="84" r="9" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="84" cy="84" r="3.5" fill="#FFFFFF"/>
+                <polygon points="36,36 46,22 74,22 84,36" fill="#93C5FD" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <rect x="36" y="36" width="48" height="60" rx="6" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="36" y="52" width="48" height="28" fill="#60A5FA"/>
                 ${KAWAII_SVG_HELPER.face(60, 66, 0.85)}
             `),
+            'カラオケ': KAWAII_SVG_HELPER.wrap('#FCE7F3', `
+                <path d="M24,36 L32,32 V44 M32,32 L24,36" stroke="#EC4899" stroke-width="3" fill="none"/>
+                <circle cx="22" cy="45" r="3.5" fill="#EC4899"/>
+                <path d="M90,26 L98,23 V34" stroke="#8B5CF6" stroke-width="3" fill="none"/>
+                <circle cx="88" cy="35" r="3.5" fill="#8B5CF6"/>
+                <polygon points="52,66 68,66 64,98 56,98" fill="#475569" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="60" cy="48" r="22" fill="#CBD5E1" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="37" y="45" width="46" height="6" rx="3" fill="#F43F5E" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(60, 56, 0.72)}
+            `),
+            'タクシー': KAWAII_SVG_HELPER.wrap('#FEF9C3', `
+                <rect x="50" y="28" width="20" height="8" rx="3" fill="#E63946" stroke="#2B2D42" stroke-width="2.5"/>
+                <path d="M32,54 L40,36 H80 L88,54 Z" fill="#E0F2FE" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <rect x="20" y="52" width="80" height="28" rx="12" fill="#FACC15" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="36" cy="82" r="9" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
+                <circle cx="36" cy="82" r="3.5" fill="#FFFFFF"/>
+                <circle cx="84" cy="82" r="9" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
+                <circle cx="84" cy="82" r="3.5" fill="#FFFFFF"/>
+                ${KAWAII_SVG_HELPER.face(60, 64, 0.85)}
+            `),
             'コーヒー': KAWAII_SVG_HELPER.wrap('#F3E8D2', `
-                <path d="M84,54 H94 A10,10 0 0 1 94,76 H84" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
-                <path d="M46,32 Q42,24 48,18 M60,30 Q56,22 62,16 M74,32 Q70,24 76,18" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
-                <path d="M32,44 H86 V74 C86,88 76,96 59,96 C42,96 32,88 32,74 Z" fill="#D97706" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <ellipse cx="59" cy="44" rx="27" ry="6" fill="#5C3A21" stroke="#2B2D42" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(59, 68, 0.88)}
+                <path d="M46,32 Q42,24 48,18 M60,30 Q56,22 62,16 M74,32 Q70,24 76,18" fill="none" stroke="#9C6644" stroke-width="3" stroke-linecap="round"/>
+                <path d="M84,48 H92 A10,12 0 0 1 92,72 H84" fill="none" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M32,42 H86 V70 A24,24 0 0 1 32,70 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <ellipse cx="59" cy="42" rx="25" ry="5" fill="#7F4F24" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(59, 66, 0.85)}
             `),
-            'ドア': KAWAII_SVG_HELPER.wrap('#DCFCE7', `
-                <rect x="34" y="20" width="52" height="80" rx="8" fill="#34D399" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="42" y="28" width="36" height="26" rx="5" fill="#A7F3D0" stroke="#2B2D42" stroke-width="2.5"/>
-                <circle cx="76" cy="64" r="4.5" fill="#FBBF24" stroke="#2B2D42" stroke-width="2"/>
-                ${KAWAII_SVG_HELPER.face(60, 74, 0.85)}
+            'ドア': KAWAII_SVG_HELPER.wrap('#E0F2FE', `
+                <rect x="34" y="20" width="52" height="80" rx="8" fill="#D97706" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="42" y="28" width="36" height="26" rx="4" fill="#FDE68A" stroke="#2B2D42" stroke-width="2.5"/>
+                <circle cx="76" cy="64" r="4.5" fill="#FACC15" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(58, 76, 0.82)}
             `),
-            'ペン': KAWAII_SVG_HELPER.wrap('#E0F2FE', `
+            'ペン': KAWAII_SVG_HELPER.wrap('#FFE4E6', `
                 <g transform="rotate(35 60 60)">
-                    <rect x="49" y="20" width="22" height="58" rx="6" fill="#38BDF8" stroke="#2B2D42" stroke-width="3.5"/>
-                    <rect x="49" y="34" width="22" height="8" fill="#FACC15" stroke="#2B2D42" stroke-width="2.5"/>
-                    <polygon points="49,78 71,78 60,98" fill="#FDE68A" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                    <polygon points="56,91 64,91 60,98" fill="#2B2D42"/>
-                    ${KAWAII_SVG_HELPER.face(60, 56, 0.75)}
+                    <rect x="50" y="20" width="20" height="62" rx="8" fill="#FB7185" stroke="#2B2D42" stroke-width="3.5"/>
+                    <polygon points="50,80 70,80 60,100" fill="#FDE68A" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                    <polygon points="57,94 63,94 60,100" fill="#2B2D42"/>
+                    ${KAWAII_SVG_HELPER.face(60, 52, 0.75)}
                 </g>
             `),
             'パン': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <path d="M24,62 C24,38 96,38 96,62 C96,84 82,92 60,92 C38,92 24,84 24,62 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
-                <path d="M42,46 Q46,56 42,64 M60,44 Q64,54 60,62 M78,46 Q82,56 78,64" fill="none" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
-                ${KAWAII_SVG_HELPER.face(60, 74, 0.9)}
+                <path d="M30,48 C22,40 28,24 44,26 H76 C92,24 98,40 90,48 V86 C90,92 85,96 78,96 H42 C35,96 30,92 30,86 Z" fill="#D97706" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M36,48 C30,42 34,31 46,32 H74 C86,31 90,42 84,48 V84 C84,88 80,90 75,90 H45 C40,90 36,88 36,84 Z" fill="#FFFBEB"/>
+                ${KAWAII_SVG_HELPER.face(60, 64, 0.9)}
             `),
-            'バス': KAWAII_SVG_HELPER.wrap('#FFE4E6', `
-                <rect x="24" y="24" width="72" height="64" rx="14" fill="#FB7185" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="32" y="34" width="56" height="24" rx="6" fill="#E0F2FE" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="38" cy="90" r="8" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="82" cy="90" r="8" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="36" cy="74" r="4" fill="#FEF08A"/>
-                <circle cx="84" cy="74" r="4" fill="#FEF08A"/>
-                ${KAWAII_SVG_HELPER.face(60, 72, 0.85)}
+            'バス': KAWAII_SVG_HELPER.wrap('#DCFCE7', `
+                <rect x="26" y="24" width="68" height="64" rx="14" fill="#34D399" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="34" y="34" width="52" height="24" rx="6" fill="#E0F2FE" stroke="#2B2D42" stroke-width="2.5"/>
+                <circle cx="38" cy="74" r="5" fill="#FACC15" stroke="#2B2D42" stroke-width="2.5"/>
+                <circle cx="82" cy="74" r="5" fill="#FACC15" stroke="#2B2D42" stroke-width="2.5"/>
+                <rect x="34" y="88" width="12" height="8" rx="3" fill="#1E293B"/>
+                <rect x="74" y="88" width="12" height="8" rx="3" fill="#1E293B"/>
+                ${KAWAII_SVG_HELPER.face(60, 72, 0.78)}
             `),
-            'タイ': KAWAII_SVG_HELPER.wrap('#EEF2FF', `
-                <rect x="24" y="30" width="72" height="60" rx="12" fill="#EF4444" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="24" y="40" width="72" height="40" fill="#FFFFFF"/>
-                <rect x="24" y="48" width="72" height="24" fill="#1D3557"/>
+            'タイ': KAWAII_SVG_HELPER.wrap('#E0E7FF', `
+                <rect x="24" y="30" width="72" height="60" rx="12" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <clipPath id="thaiFlagClip"><rect x="26" y="32" width="68" height="56" rx="10"/></clipPath>
+                <g clip-path="url(#thaiFlagClip)">
+                    <rect x="24" y="30" width="72" height="10" fill="#EF4444"/>
+                    <rect x="24" y="40" width="72" height="10" fill="#FFFFFF"/>
+                    <rect x="24" y="50" width="72" height="20" fill="#1D3557"/>
+                    <rect x="24" y="70" width="72" height="10" fill="#FFFFFF"/>
+                    <rect x="24" y="80" width="72" height="10" fill="#EF4444"/>
+                </g>
                 <rect x="24" y="30" width="72" height="60" rx="12" fill="none" stroke="#2B2D42" stroke-width="3.5"/>
-                <ellipse cx="44" cy="64" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.85"/>
-                <ellipse cx="76" cy="64" rx="4.5" ry="2.5" fill="#FF8FA3" opacity="0.85"/>
-                <circle cx="50" cy="59" r="3.2" fill="#FFFFFF"/>
-                <circle cx="70" cy="59" r="3.2" fill="#FFFFFF"/>
-                <path d="M55,63 Q60,68 65,63" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="60" cy="60" r="14" fill="#FFFFFF" opacity="0.92"/>
+                ${KAWAII_SVG_HELPER.face(60, 60, 0.7)}
             `),
-            'ゲーム': KAWAII_SVG_HELPER.wrap('#F3E8FF', `
-                <rect x="20" y="42" width="80" height="42" rx="20" fill="#C084FC" stroke="#2B2D42" stroke-width="3.5"/>
-                <path d="M36,56 V68 M30,62 H42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="84" cy="57" r="4" fill="#FACC15"/>
-                <circle cx="76" cy="66" r="4" fill="#4ADE80"/>
+            'ゲーム': KAWAII_SVG_HELPER.wrap('#EDE9FE', `
+                <rect x="20" y="38" width="80" height="46" rx="22" fill="#818CF8" stroke="#2B2D42" stroke-width="3.5"/>
+                <path d="M36,54 V68 M29,61 H43" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="84" cy="56" r="4" fill="#FACC15"/>
+                <circle cx="91" cy="63" r="4" fill="#FB7185"/>
+                <circle cx="77" cy="63" r="4" fill="#34D399"/>
                 ${KAWAII_SVG_HELPER.face(60, 62, 0.78)}
             `),
-            'ドラマ': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <polygon points="24,42 92,24 96,36 28,54" fill="#1E293B" stroke="#2B2D42" stroke-width="3"/>
-                <rect x="26" y="46" width="68" height="46" rx="8" fill="#334155" stroke="#2B2D42" stroke-width="3.5"/>
-                <line x1="26" y1="58" x2="94" y2="58" stroke="#FFFFFF" stroke-width="3"/>
-                <circle cx="60" cy="74" r="14" fill="#FACC15"/>
-                ${KAWAII_SVG_HELPER.face(60, 74, 0.75)}
+            'ドラマ': KAWAII_SVG_HELPER.wrap('#FFE4E6', `
+                <rect x="24" y="28" width="72" height="64" rx="12" fill="#FFF1F2" stroke="#2B2D42" stroke-width="3.5"/>
+                <path d="M24,42 L96,34 V46 L24,54 Z" fill="#1E293B"/>
+                <path d="M34,41 L42,48 M52,39 L60,46 M70,37 L78,44" stroke="#FFFFFF" stroke-width="3"/>
+                ${KAWAII_SVG_HELPER.face(60, 72, 0.88)}
             `),
             'アプリ': KAWAII_SVG_HELPER.wrap('#DBEAFE', `
-                <rect x="28" y="28" width="64" height="64" rx="18" fill="#3B82F6" stroke="#2B2D42" stroke-width="3.5"/>
-                <polygon points="60,36 64,46 74,46 66,52 69,62 60,56 51,62 54,52 46,46 56,46" fill="#FACC15" stroke="#2B2D42" stroke-width="2"/>
-                <circle cx="48" cy="72" r="3" fill="#FFFFFF"/>
-                <circle cx="72" cy="72" r="3" fill="#FFFFFF"/>
-                <path d="M55,75 Q60,80 65,75" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="26" y="26" width="68" height="68" rx="18" fill="#38BDF8" stroke="#2B2D42" stroke-width="3.5"/>
+                <polygon points="60,34 65,45 77,46 68,54 71,66 60,60 49,66 52,54 43,46 55,45" fill="#FACC15" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 78, 0.8)}
             `),
-            'コンビニ': KAWAII_SVG_HELPER.wrap('#FFEDD5', `
+            'コンビニ': KAWAII_SVG_HELPER.wrap('#DCFCE7', `
                 <rect x="24" y="42" width="72" height="52" rx="8" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="22" y="28" width="76" height="16" rx="5" fill="#F97316" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="22" y="34" width="76" height="5" fill="#22C55E"/>
-                <rect x="46" y="64" width="28" height="30" rx="4" fill="#BAE6FD" stroke="#2B2D42" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 54, 0.78)}
+                <rect x="20" y="28" width="80" height="16" rx="6" fill="#2A9D8F" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="20" y="34" width="80" height="5" fill="#F97316"/>
+                <rect x="46" y="68" width="28" height="26" rx="4" fill="#BAE6FD" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(60, 56, 0.78)}
             `),
             'デザート': KAWAII_SVG_HELPER.wrap('#FCE7F3', `
-                <path d="M36,54 H84 L76,92 H44 Z" fill="#F472B6" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M32,54 C32,36 88,36 88,54 Z" fill="#FFFBEB" stroke="#2B2D42" stroke-width="3.5"/>
-                <circle cx="60" cy="34" r="8" fill="#EF4444" stroke="#2B2D42" stroke-width="3"/>
-                ${KAWAII_SVG_HELPER.face(60, 72, 0.85)}
+                <polygon points="38,54 82,54 70,96 50,96" fill="#E0F2FE" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="60" cy="48" r="22" fill="#F9A8D4" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="60" cy="24" r="6" fill="#E63946" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(60, 50, 0.82)}
             `),
-            'ラーメン': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <line x1="34" y1="26" x2="88" y2="20" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="34" y1="33" x2="88" y2="30" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
-                <ellipse cx="60" cy="48" rx="34" ry="12" fill="#FDE047" stroke="#2B2D42" stroke-width="3"/>
-                <path d="M24,48 H96 C94,78 78,94 60,94 C42,94 26,78 24,48 Z" fill="#E63946" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="34" y="55" width="52" height="5" rx="2" fill="#FACC15"/>
-                ${KAWAII_SVG_HELPER.face(60, 72, 0.9)}
+            'ラーメン': KAWAII_SVG_HELPER.wrap('#FFEDD5', `
+                <path d="M40,42 Q32,26 44,24 Q52,22 48,42" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+                <path d="M56,42 Q50,24 62,24 Q70,24 64,42" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+                <line x1="26" y1="26" x2="94" y2="32" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="26" y1="32" x2="94" y2="36" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M22,46 H98 C96,76 80,92 60,92 C40,92 24,76 22,46 Z" fill="#E63946" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="24" y="52" width="72" height="5" fill="#FACC15"/>
+                ${KAWAII_SVG_HELPER.face(60, 70, 0.88)}
             `),
-            'カレー': KAWAII_SVG_HELPER.wrap('#FFEDD5', `
-                <ellipse cx="60" cy="64" rx="40" ry="26" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <path d="M28,62 C28,48 64,46 64,64 C64,80 28,78 28,62 Z" fill="#B45309" stroke="#2B2D42" stroke-width="2.5"/>
-                <circle cx="44" cy="58" r="4" fill="#F97316"/>
-                <circle cx="52" cy="66" r="4" fill="#FACC15"/>
-                ${KAWAII_SVG_HELPER.face(74, 62, 0.78)}
+            'カレー': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
+                <ellipse cx="60" cy="68" rx="42" ry="24" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <path d="M24,66 C24,52 62,52 62,66 C62,80 24,80 24,66 Z" fill="#B45309"/>
+                <path d="M56,64 C56,50 94,50 94,64 C94,78 56,78 56,64 Z" fill="#FFFBEB" stroke="#E2E8F0" stroke-width="2"/>
+                ${KAWAII_SVG_HELPER.face(60, 68, 0.82)}
             `),
-            'パスポート': KAWAII_SVG_HELPER.wrap('#FEE2E2', `
-                <rect x="32" y="20" width="56" height="80" rx="10" fill="#DC2626" stroke="#2B2D42" stroke-width="3.5"/>
+            'パスポート': KAWAII_SVG_HELPER.wrap('#FFE4E6', `
+                <rect x="32" y="22" width="56" height="76" rx="10" fill="#BE123C" stroke="#2B2D42" stroke-width="3.5"/>
                 <circle cx="60" cy="46" r="13" fill="none" stroke="#FACC15" stroke-width="2.5"/>
                 <ellipse cx="60" cy="46" rx="6" ry="13" fill="none" stroke="#FACC15" stroke-width="2"/>
                 <line x1="47" y1="46" x2="73" y2="46" stroke="#FACC15" stroke-width="2"/>
-                ${KAWAII_SVG_HELPER.face(60, 76, 0.85)}
+                ${KAWAII_SVG_HELPER.face(60, 74, 0.8)}
             `),
-            'メニュー': KAWAII_SVG_HELPER.wrap('#DCFCE7', `
-                <rect x="26" y="24" width="68" height="72" rx="10" fill="#FEF3C7" stroke="#2B2D42" stroke-width="3.5"/>
-                <line x1="60" y1="24" x2="60" y2="96" stroke="#2B2D42" stroke-width="3"/>
-                <circle cx="43" cy="44" r="6" fill="#FB7185"/>
-                <circle cx="77" cy="44" r="6" fill="#FACC15"/>
-                ${KAWAII_SVG_HELPER.face(43, 72, 0.65)}
-                ${KAWAII_SVG_HELPER.face(77, 72, 0.65)}
+            'メニュー': KAWAII_SVG_HELPER.wrap('#FFEDD5', `
+                <rect x="28" y="22" width="64" height="76" rx="10" fill="#FB923C" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="36" y="30" width="48" height="60" rx="6" fill="#FFFBEB"/>
+                <path d="M52,38 V48 M49,38 V44 M55,38 V44 M68,38 V48" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 68, 0.82)}
             `),
             'チョコレート': KAWAII_SVG_HELPER.wrap('#F3E8D2', `
-                <rect x="30" y="36" width="60" height="58" rx="8" fill="#E63946" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="34" y="22" width="52" height="24" rx="5" fill="#6F4E37" stroke="#2B2D42" stroke-width="3.5"/>
-                <line x1="51" y1="22" x2="51" y2="38" stroke="#4A2E1B" stroke-width="2.5"/>
-                <line x1="69" y1="22" x2="69" y2="38" stroke="#4A2E1B" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 68, 0.9)}
+                <rect x="30" y="22" width="60" height="76" rx="8" fill="#5C3A21" stroke="#2B2D42" stroke-width="3.5"/>
+                <line x1="50" y1="22" x2="50" y2="56" stroke="#3E2514" stroke-width="3"/>
+                <line x1="70" y1="22" x2="70" y2="56" stroke="#3E2514" stroke-width="3"/>
+                <line x1="30" y1="40" x2="90" y2="40" stroke="#3E2514" stroke-width="3"/>
+                <path d="M28,54 L92,48 V98 H28 Z" fill="#E63946" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 74, 0.85)}
             `),
             'アイスクリーム': KAWAII_SVG_HELPER.wrap('#FCE7F3', `
-                <polygon points="40,62 80,62 60,102" fill="#F4A261" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <polygon points="40,56 80,56 60,102" fill="#F4A261" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
                 <circle cx="60" cy="46" r="22" fill="#FF8FA3" stroke="#2B2D42" stroke-width="3.5"/>
                 <circle cx="60" cy="24" r="6" fill="#E63946" stroke="#2B2D42" stroke-width="2.5"/>
                 ${KAWAII_SVG_HELPER.face(60, 48, 0.85)}
             `),
-            'コンピューター': KAWAII_SVG_HELPER.wrap('#E0F2FE', `
-                <rect x="24" y="26" width="72" height="52" rx="10" fill="#64748B" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="31" y="33" width="58" height="38" rx="6" fill="#BAE6FD"/>
-                <rect x="52" y="78" width="16" height="12" fill="#94A3B8" stroke="#2B2D42" stroke-width="3"/>
+            'コンピューター': KAWAII_SVG_HELPER.wrap('#E0E7FF', `
+                <rect x="24" y="26" width="72" height="50" rx="10" fill="#64748B" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="31" y="33" width="58" height="36" rx="5" fill="#E0F2FE"/>
+                <rect x="52" y="76" width="16" height="12" fill="#94A3B8" stroke="#2B2D42" stroke-width="3"/>
                 <rect x="38" y="88" width="44" height="6" rx="3" fill="#64748B" stroke="#2B2D42" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 52, 0.85)}
+                ${KAWAII_SVG_HELPER.face(60, 52, 0.82)}
             `),
-            'テレビ': KAWAII_SVG_HELPER.wrap('#FEF9C3', `
+            'テレビ': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
                 <line x1="46" y1="20" x2="60" y2="34" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="74" y1="20" x2="60" y2="34" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="76" y1="18" x2="60" y2="34" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
                 <rect x="24" y="34" width="72" height="54" rx="12" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="32" y="42" width="46" height="38" rx="8" fill="#E0F2FE" stroke="#2B2D42" stroke-width="2.5"/>
-                <circle cx="86" cy="52" r="4" fill="#FFFFFF"/>
-                <circle cx="86" cy="66" r="4" fill="#FFFFFF"/>
-                ${KAWAII_SVG_HELPER.face(55, 62, 0.82)}
+                <rect x="32" y="42" width="46" height="38" rx="6" fill="#E0F2FE" stroke="#2B2D42" stroke-width="2.5"/>
+                <circle cx="86" cy="52" r="3.5" fill="#FFFFFF"/>
+                <circle cx="86" cy="64" r="3.5" fill="#FFFFFF"/>
+                ${KAWAII_SVG_HELPER.face(55, 62, 0.78)}
             `),
-            'スマホ': KAWAII_SVG_HELPER.wrap('#EDE9FE', `
-                <rect x="36" y="18" width="48" height="84" rx="12" fill="#1E293B" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="41" y="26" width="38" height="66" rx="7" fill="#A5F3FC"/>
-                <circle cx="60" cy="96" r="2.5" fill="#94A3B8"/>
+            'スマホ': KAWAII_SVG_HELPER.wrap('#FCE7F3', `
+                <rect x="36" y="18" width="48" height="84" rx="12" fill="#334155" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="41" y="26" width="38" height="66" rx="6" fill="#FBCFE8"/>
                 ${KAWAII_SVG_HELPER.face(60, 58, 0.82)}
             `),
-            'ホテル': KAWAII_SVG_HELPER.wrap('#DBEAFE', `
-                <rect x="30" y="22" width="60" height="74" rx="8" fill="#60A5FA" stroke="#2B2D42" stroke-width="3.5"/>
-                <rect x="40" y="32" width="12" height="12" rx="2" fill="#FEF08A"/>
-                <rect x="68" y="32" width="12" height="12" rx="2" fill="#FEF08A"/>
-                <rect x="40" y="50" width="12" height="12" rx="2" fill="#FEF08A"/>
-                <rect x="68" y="50" width="12" height="12" rx="2" fill="#FEF08A"/>
+            'ホテル': KAWAII_SVG_HELPER.wrap('#E0F2FE', `
+                <rect x="32" y="22" width="56" height="74" rx="8" fill="#60A5FA" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="42" y="32" width="12" height="12" rx="2" fill="#FEF08A"/>
+                <rect x="66" y="32" width="12" height="12" rx="2" fill="#FEF08A"/>
                 <rect x="50" y="76" width="20" height="20" rx="3" fill="#1D3557"/>
-                ${KAWAII_SVG_HELPER.face(60, 68, 0.72)}
+                ${KAWAII_SVG_HELPER.face(60, 58, 0.82)}
             `),
             'レストラン': KAWAII_SVG_HELPER.wrap('#FFE4E6', `
-                <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <circle cx="60" cy="60" r="24" fill="none" stroke="#CBD5E1" stroke-width="2.5"/>
-                <path d="M18,36 V54 M14,36 V46 M22,36 V46 M18,54 V84" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
-                <path d="M102,36 V84 M102,36 C96,36 96,54 102,54" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
-                ${KAWAII_SVG_HELPER.face(60, 60, 0.85)}
+                <circle cx="60" cy="62" r="34" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="60" cy="62" r="24" fill="none" stroke="#FDA4AF" stroke-width="2.5"/>
+                <path d="M18,40 V78 M14,40 V54 M22,40 V54" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                <path d="M102,40 V78" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 62, 0.85)}
             `),
-            'トイレ': KAWAII_SVG_HELPER.wrap('#E0F2FE', `
-                <rect x="36" y="24" width="22" height="36" rx="6" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <path d="M38,58 H84 C84,76 72,82 58,82 H44 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <rect x="46" y="82" width="24" height="14" rx="4" fill="#E2E8F0" stroke="#2B2D42" stroke-width="3"/>
-                ${KAWAII_SVG_HELPER.face(62, 68, 0.72)}
+            'トイレ': KAWAII_SVG_HELPER.wrap('#E0F7FA', `
+                <rect x="34" y="24" width="20" height="36" rx="6" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <path d="M36,58 H84 C84,78 72,88 58,88 H42 V58 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+                <rect x="44" y="88" width="28" height="8" rx="3" fill="#E2E8F0" stroke="#2B2D42" stroke-width="3"/>
+                ${KAWAII_SVG_HELPER.face(62, 70, 0.78)}
             `),
             'スーパー': KAWAII_SVG_HELPER.wrap('#DCFCE7', `
-                <path d="M24,48 H96 L88,88 H32 Z" fill="#4ADE80" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <line x1="42" y1="48" x2="52" y2="26" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
-                <line x1="78" y1="48" x2="68" y2="26" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
-                ${KAWAII_SVG_HELPER.face(60, 68, 0.85)}
+                <path d="M24,44 H96 L88,82 H32 Z" fill="#34D399" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M38,44 L48,24 M82,44 L72,24" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 64, 0.85)}
             `),
-            'シャツ': KAWAII_SVG_HELPER.wrap('#E0E7FF', `
-                <polygon points="36,30 18,46 28,60 38,52 38,90 82,90 82,52 92,60 102,46 84,30 68,36 52,36" fill="#93C5FD" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
-                <polygon points="52,36 60,46 68,36" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 66, 0.82)}
+            'シャツ': KAWAII_SVG_HELPER.wrap('#DBEAFE', `
+                <path d="M42,26 L20,40 L30,56 L40,50 V92 H80 V50 L90,56 L100,40 L78,26 Q60,36 42,26 Z" fill="#60A5FA" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+                ${KAWAII_SVG_HELPER.face(60, 62, 0.85)}
             `),
             'スポーツ': KAWAII_SVG_HELPER.wrap('#FFEDD5', `
-                <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
-                <polygon points="60,44 70,51 66,62 54,62 50,51" fill="#1E293B"/>
-                <line x1="60" y1="44" x2="60" y2="26" stroke="#2B2D42" stroke-width="2.5"/>
-                <line x1="70" y1="51" x2="88" y2="45" stroke="#2B2D42" stroke-width="2.5"/>
-                <line x1="50" y1="51" x2="32" y2="45" stroke="#2B2D42" stroke-width="2.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 74, 0.78)}
+                <circle cx="60" cy="60" r="34" fill="#FB923C" stroke="#2B2D42" stroke-width="3.5"/>
+                <path d="M26,60 H94 M60,26 V94 M36,36 Q60,60 36,84 M84,36 Q60,60 84,84" fill="none" stroke="#2B2D42" stroke-width="2.5"/>
+                ${KAWAII_SVG_HELPER.face(60, 60, 0.88)}
             `),
-            'カメラ': KAWAII_SVG_HELPER.wrap('#F3E8FF', `
-                <rect x="44" y="28" width="32" height="12" rx="4" fill="#94A3B8" stroke="#2B2D42" stroke-width="3"/>
-                <rect x="22" y="38" width="76" height="52" rx="14" fill="#475569" stroke="#2B2D42" stroke-width="3.5"/>
-                <circle cx="60" cy="64" r="18" fill="#38BDF8" stroke="#FFFFFF" stroke-width="4"/>
-                <circle cx="84" cy="48" r="4" fill="#FACC15"/>
-                ${KAWAII_SVG_HELPER.face(60, 64, 0.72)}
+            'カメラ': KAWAII_SVG_HELPER.wrap('#EDE9FE', `
+                <rect x="44" y="26" width="32" height="10" rx="4" fill="#A78BFA" stroke="#2B2D42" stroke-width="3"/>
+                <rect x="22" y="34" width="76" height="54" rx="14" fill="#C4B5FD" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="60" cy="62" r="20" fill="#1E293B" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="60" cy="62" r="14" fill="#38BDF8"/>
+                ${KAWAII_SVG_HELPER.face(60, 62, 0.65)}
             `),
             'ハンバーガー': KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <path d="M26,52 C26,26 94,26 94,52 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
-                <path d="M22,58 Q34,66 46,58 Q60,66 74,58 Q86,66 98,58" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
-                <rect x="24" y="65" width="72" height="12" rx="6" fill="#78350F" stroke="#2B2D42" stroke-width="3"/>
-                <path d="M28,77 H92 C92,88 82,92 60,92 C38,92 28,88 28,77 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
-                ${KAWAII_SVG_HELPER.face(60, 42, 0.8)}
+                <path d="M26,52 C26,28 94,28 94,52 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="46" cy="38" r="2" fill="#FFFBEB"/>
+                <circle cx="60" cy="34" r="2" fill="#FFFBEB"/>
+                <circle cx="74" cy="38" r="2" fill="#FFFBEB"/>
+                <path d="M22,56 Q34,62 46,56 Q60,62 74,56 Q86,62 98,56" fill="none" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>
+                <rect x="24" y="62" width="72" height="12" rx="6" fill="#78350F" stroke="#2B2D42" stroke-width="3"/>
+                <path d="M28,74 H92 V82 C92,88 86,92 78,92 H42 C34,92 28,88 28,82 Z" fill="#F59E0B" stroke="#2B2D42" stroke-width="3.5"/>
+                ${KAWAII_SVG_HELPER.face(60, 44, 0.78)}
             `)
         };
 
-        function getVocabIllustration(word) {
+        function getVocabCartoonSvg(word) {
             return VOCAB_CARTOONS[word] || KAWAII_SVG_HELPER.wrap('#FEF3C7', `
-                <circle cx="60" cy="60" r="32" fill="#FACC15" stroke="#2B2D42" stroke-width="3.5"/>
+                <circle cx="60" cy="60" r="34" fill="#FDE68A" stroke="#2B2D42" stroke-width="3.5"/>
                 ${KAWAII_SVG_HELPER.face(60, 60, 0.9)}
             `);
         }
 
         let lwFiltered = [];
         let lwCurrentIndex = 0;
+        let lwAnswered = false;
 
         function renderLoanwords() {
             const filter = document.getElementById('lw-category-filter').value;
@@ -3161,79 +3217,79 @@
             if (filter === 'all') {
                 lwFiltered = [...vocabDataset];
             } else {
-                lwFiltered = vocabDataset.filter(item => item.group === filter);
+                lwFiltered = vocabDataset.filter(w => w.group === filter);
             }
-            if (lwFiltered.length === 0) {
-                lwFiltered = [...vocabDataset];
-            }
+            if (lwFiltered.length === 0) lwFiltered = [...vocabDataset];
 
             lwCurrentIndex = 0;
-            document.getElementById('lw-list-count').innerText = lwFiltered.length;
 
-            const listEl = document.getElementById('lw-vocab-list');
-            listEl.innerHTML = lwFiltered.map((item, idx) => `
-                <div onclick="selectLoanwordFromList(${idx}, this)" class="py-3 px-2.5 hover:bg-washi rounded-xl cursor-pointer flex items-center justify-between transition group">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-2xl bg-stone-50 border border-stone-200/80 p-1 shrink-0 group-hover:scale-110 transition-transform">
-                            ${getVocabIllustration(item.word)}
+            document.getElementById('lw-list-count').innerText = lwFiltered.length;
+            const listContainer = document.getElementById('lw-vocab-list');
+            listContainer.innerHTML = lwFiltered.map((item, idx) => `
+                <div class="py-2.5 px-2.5 flex items-center justify-between hover:bg-washi rounded-xl transition cursor-pointer gap-2" onclick="selectLoanwordFromList(${idx}, this)">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-washi border border-stone-200/80 p-1 shrink-0 flex items-center justify-center">
+                            ${getVocabCartoonSvg(item.word)}
                         </div>
                         <div class="min-w-0">
-                            <div class="font-jp font-bold text-base sm:text-lg text-indigoJp group-hover:text-vermilion transition truncate">${item.word}</div>
-                            <div class="text-xs text-stone-400 truncate">${item.romaji} (${item.thaiRead})</div>
+                            <div class="font-jp font-semibold text-base text-indigoJp truncate">${item.word}</div>
+                            <div class="text-xs text-stone-500 truncate">${item.thaiRead} &bull; ${item.meaning}</div>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 shrink-0 ml-2">
-                        <span class="text-xs font-medium text-stone-600 text-right max-w-[120px] truncate">${item.meaning}</span>
-                        <button onclick="event.stopPropagation(); speakText('${item.word}', this)" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-indigoJp hover:text-white text-stone-500 flex items-center justify-center transition">
-                            <i class="fa-solid fa-volume-high text-xs"></i>
-                        </button>
-                    </div>
+                    <button onclick="event.stopPropagation(); speakText('${item.word}', this);" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-vermilion hover:text-white text-stone-600 flex items-center justify-center text-xs transition shrink-0" title="ฟังเสียง">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
                 </div>
             `).join('');
 
             loadLoanwordChallenge();
         }
 
-        function selectLoanwordFromList(idx, el) {
+        function selectLoanwordFromList(idx, rowEl) {
             lwCurrentIndex = idx;
-            speakText(lwFiltered[idx].word, el);
             loadLoanwordChallenge();
+            speakText(lwFiltered[idx].word, rowEl);
         }
 
         function loadLoanwordChallenge() {
-            if (lwFiltered.length === 0) return;
             const current = lwFiltered[lwCurrentIndex];
+            if (!current) return;
+            lwAnswered = false;
             const isHira = activeScript === 'hiragana';
 
-            let badgeLabel = 'คำศัพท์ในห้องเรียน';
-            if (isHira) {
-                badgeLabel = current.group === 'daily' ? 'คำศัพท์ชีวิตประจำวัน' : 'คำศัพท์ในห้องเรียน & คำทักทาย';
-            } else {
-                badgeLabel = current.group === 'classroom' ? 'คำศัพท์ในห้องเรียน' : 'คำศัพท์ทั่วไป';
-            }
-            document.getElementById('lw-badge').innerText = badgeLabel;
+            const badgeText = isHira
+                ? (current.group === 'daily' ? 'ชีวิตประจำวัน / สัตว์ / อาหาร' : 'ในห้องเรียน & คำทักทาย')
+                : (current.group === 'classroom' ? 'คำศัพท์ในห้องเรียน (25 คำ)' : 'คำศัพท์ทั่วไปเพิ่มเติม');
+
+            document.getElementById('lw-badge').innerText = badgeText;
             document.getElementById('lw-index').innerText = lwCurrentIndex + 1;
             document.getElementById('lw-total').innerText = lwFiltered.length;
-
-            document.getElementById('lw-illustration-box').innerHTML = getVocabIllustration(current.word);
             document.getElementById('lw-word').innerText = current.word;
             document.getElementById('lw-thai-read').innerText = current.thaiRead;
             document.getElementById('lw-romaji').innerText = current.romaji;
+
+            const illuBox = document.getElementById('lw-illustration-box');
+            if (illuBox) {
+                illuBox.innerHTML = getVocabCartoonSvg(current.word);
+            }
 
             document.getElementById('lw-hint-box').classList.add('hidden');
             document.getElementById('lw-feedback').classList.add('hidden');
 
             const vocabDataset = getActiveVocabData();
-            const otherWords = vocabDataset.filter(w => w.word !== current.word).sort(() => Math.random() - 0.5);
-            const options = [current, ...otherWords.slice(0, 3)].sort(() => Math.random() - 0.5);
+            const wrongPool = vocabDataset.filter(w => w.word !== current.word).sort(() => Math.random() - 0.5);
+            const options = [current, ...wrongPool.slice(0, 3)].sort(() => Math.random() - 0.5);
 
             const optContainer = document.getElementById('lw-options');
             optContainer.innerHTML = options.map(opt => {
                 const isCorrect = opt.word === current.word;
                 return `
                     <button onclick="checkLoanwordAnswer(this, ${isCorrect})" data-correct="${isCorrect}"
-                        class="lw-opt-btn p-3.5 rounded-2xl border-2 border-stone-200 hover:border-indigoJp bg-white text-sm font-medium text-stone-700 transition text-center">
-                        ${opt.meaning}
+                        class="lw-opt-btn p-3.5 rounded-2xl bg-washi hover:bg-stone-100 border-2 border-stone-200 text-left text-sm font-medium text-stone-700 transition flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white border border-stone-200/80 p-0.5 shrink-0 flex items-center justify-center">
+                            ${getVocabCartoonSvg(opt.word)}
+                        </div>
+                        <span class="leading-snug">${opt.meaning}</span>
                     </button>
                 `;
             }).join('');
@@ -3250,14 +3306,17 @@
         }
 
         function checkLoanwordAnswer(btn, isCorrect) {
+            if (lwAnswered) return;
+            lwAnswered = true;
+
             const current = lwFiltered[lwCurrentIndex];
             speakText(current.word);
 
             document.querySelectorAll('.lw-opt-btn').forEach(b => {
                 b.disabled = true;
                 if (b.dataset.correct === 'true') {
-                    b.classList.remove('border-stone-200');
-                    b.classList.add('border-matcha', 'bg-matcha/10', 'text-matcha', 'font-bold');
+                    b.classList.remove('bg-washi', 'border-stone-200');
+                    b.classList.add('bg-matcha/15', 'border-matcha', 'text-matcha', 'font-bold');
                 }
             });
 
@@ -3265,10 +3324,10 @@
             const fbDetail = document.getElementById('lw-fb-detail');
 
             if (isCorrect) {
-                fbStatus.innerHTML = `<span class="text-matcha"><i class="fa-solid fa-circle-check mr-1"></i> ถูกต้อง!</span>`;
+                fbStatus.innerHTML = `<span class="text-matcha"><i class="fa-solid fa-circle-check mr-1"></i> ถูกต้อง! เก่งมากครับ</span>`;
             } else {
-                btn.classList.remove('border-stone-200');
-                btn.classList.add('border-vermilion', 'bg-vermilion/10', 'text-vermilion');
+                btn.classList.remove('bg-washi', 'border-stone-200');
+                btn.classList.add('bg-vermilion/15', 'border-vermilion', 'text-vermilion');
                 fbStatus.innerHTML = `<span class="text-vermilion"><i class="fa-solid fa-circle-xmark mr-1"></i> ยังไม่ถูกนะ</span>`;
             }
 
@@ -3282,9 +3341,9 @@
         }
 
         /**
-         * 11. INITIALIZE ON PAGE LOAD
+         * 11. INITIALIZE APP ON WINDOW LOAD (Starts at Hiragana / Katakana Selector)
          */
-        document.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', () => {
             applyThemeUI(document.documentElement.classList.contains('dark'));
             showLandingScreen();
         });
