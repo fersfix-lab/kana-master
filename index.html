@@ -85,6 +85,12 @@
             animation: speakPulse 0.65s ease-out;
         }
 
+        /* Prevent page scrolling while drawing on canvas */
+        #drawing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
         /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -118,16 +124,16 @@
             </div>
 
             <!-- Right Actions: Share/Install + Theme Toggle -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openShareModal()" title="แชร์ & เพิ่มลงหน้าจอโฮม" aria-label="แชร์และเพิ่มลงหน้าจอโฮม"
-                    class="h-10 px-3 sm:px-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
-                    <i data-lucide="share" class="w-4 h-4"></i>
-                    <span>เพิ่มลงหน้าจอ</span>
+            <div class="relative z-20 flex items-center gap-2 shrink-0">
+                <button type="button" id="landing-share-btn" onclick="openShareModal(event)" title="แชร์ & เพิ่มลงหน้าจอโฮม" aria-label="แชร์และเพิ่มลงหน้าจอโฮม"
+                    class="cursor-pointer h-10 px-3 sm:px-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="share" class="w-4 h-4 pointer-events-none"></i>
+                    <span class="pointer-events-none">เพิ่มลงหน้าจอ</span>
                 </button>
                 <button type="button" onclick="toggleTheme()" title="สลับโหมดสี" aria-label="สลับโหมดสี"
-                    class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 transition-colors">
-                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    class="cursor-pointer w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block pointer-events-none"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden pointer-events-none"></i>
                 </button>
             </div>
         </div>
@@ -142,9 +148,9 @@
             <!-- Left: Back-to-Home Button + Active Mode Title (Hiragana or Katakana ONLY) -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink">
                 <button type="button" onclick="goHome()" title="กลับไปหน้าแรก (Kana Master)" aria-label="กลับไปหน้าแรก"
-                    class="h-9 sm:h-10 px-2 sm:px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-xs font-semibold shrink-0 transition-colors">
-                    <i data-lucide="home" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-                    <span class="hidden sm:inline">หน้าแรก</span>
+                    class="cursor-pointer h-9 sm:h-10 px-2 sm:px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-xs font-semibold shrink-0 transition-colors">
+                    <i data-lucide="home" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 pointer-events-none"></i>
+                    <span class="hidden sm:inline pointer-events-none">หน้าแรก</span>
                 </button>
                 <h1 id="active-mode-title" class="font-bold text-sm sm:text-lg text-slate-900 dark:text-white truncate">
                     Hiragana
@@ -155,14 +161,14 @@
             <div role="group" aria-label="สลับชุดตัวอักษร"
                 class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
                 <button type="button" id="seg-btn-hiragana" onclick="switchScript('hiragana')"
-                    class="px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all">
-                    <span class="font-jp text-xs sm:text-sm">あ</span>
-                    <span>Hiragana</span>
+                    class="cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all">
+                    <span class="font-jp text-xs sm:text-sm pointer-events-none">あ</span>
+                    <span class="pointer-events-none">Hiragana</span>
                 </button>
                 <button type="button" id="seg-btn-katakana" onclick="switchScript('katakana')"
-                    class="px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all">
-                    <span class="font-jp text-xs sm:text-sm">カ</span>
-                    <span>Katakana</span>
+                    class="cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all">
+                    <span class="font-jp text-xs sm:text-sm pointer-events-none">カ</span>
+                    <span class="pointer-events-none">Katakana</span>
                 </button>
             </div>
 
@@ -180,6 +186,10 @@
                     class="desk-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
                     <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> แบบทดสอบ
                 </button>
+                <button type="button" onclick="switchTab('writing')" id="desk-tab-writing"
+                    class="desk-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> ฝึกเขียน
+                </button>
                 <button type="button" onclick="switchTab('vocab')" id="desk-tab-vocab"
                     class="desk-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
                     <i data-lucide="book-open" class="w-3.5 h-3.5"></i> คลังคำศัพท์พื้นฐาน
@@ -187,72 +197,80 @@
             </nav>
 
             <!-- Right: Share Button + Theme Toggle + Mobile 3-Bar Dropdown Button -->
-            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                <button type="button" onclick="openShareModal()" title="แชร์ & เพิ่มลงหน้าจอโฮม" aria-label="แชร์และเพิ่มลงหน้าจอโฮม"
-                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-emerald-600 dark:text-emerald-400 transition-colors">
-                    <i data-lucide="share" class="w-4 h-4"></i>
+            <div class="relative z-20 flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button type="button" id="workspace-share-btn" onclick="openShareModal(event)" title="แชร์ & เพิ่มลงหน้าจอโฮม" aria-label="แชร์และเพิ่มลงหน้าจอโฮม"
+                    class="cursor-pointer pointer-events-auto w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-emerald-600 dark:text-emerald-400 transition-colors">
+                    <i data-lucide="share" class="w-4 h-4 pointer-events-none"></i>
                 </button>
 
                 <button type="button" onclick="toggleTheme()" title="สลับโหมดสี" aria-label="สลับโหมดสี"
-                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 transition-colors">
-                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    class="cursor-pointer pointer-events-auto w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block pointer-events-none"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden pointer-events-none"></i>
                 </button>
 
                 <button type="button" id="mobile-menu-btn" onclick="toggleMobileDropdown()" aria-label="เปิดเมนูโหมดฝึก" aria-expanded="false" aria-controls="mobile-dropdown"
-                    class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-white transition-colors">
-                    <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
-                    <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+                    class="cursor-pointer pointer-events-auto md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-white transition-colors">
+                    <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5 pointer-events-none"></i>
+                    <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden pointer-events-none"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile 3-Bar Dropdown Menu (4 Training Modes + Home shortcut, Auto-closes on select) -->
+        <!-- Mobile 3-Bar Dropdown Menu (5 Training Modes + Home shortcut, Auto-closes on select) -->
         <div id="mobile-dropdown" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-3 py-3 shadow-xl space-y-1.5">
             <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 เลือกโหมดฝึกฝน
             </div>
             <button type="button" onclick="selectMobileTab('chart')" id="mob-tab-chart"
                 class="mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors">
-                <span class="flex items-center gap-3">
+                <span class="flex items-center gap-3 pointer-events-none">
                     <i data-lucide="grid-3x3" class="w-4 h-4"></i>
                     <span>ตารางอักษร</span>
                 </span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 pointer-events-none"></i>
             </button>
             <button type="button" onclick="selectMobileTab('flashcards')" id="mob-tab-flashcards"
                 class="mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors">
-                <span class="flex items-center gap-3">
+                <span class="flex items-center gap-3 pointer-events-none">
                     <i data-lucide="layers" class="w-4 h-4"></i>
                     <span>แฟลชการ์ด</span>
                 </span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 pointer-events-none"></i>
             </button>
             <button type="button" onclick="selectMobileTab('quiz')" id="mob-tab-quiz"
                 class="mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors">
-                <span class="flex items-center gap-3">
+                <span class="flex items-center gap-3 pointer-events-none">
                     <i data-lucide="gamepad-2" class="w-4 h-4"></i>
                     <span>แบบทดสอบ</span>
                 </span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 pointer-events-none"></i>
+            </button>
+            <button type="button" onclick="selectMobileTab('writing')" id="mob-tab-writing"
+                class="mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors">
+                <span class="flex items-center gap-3 pointer-events-none">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                    <span>ฝึกเขียน</span>
+                </span>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 pointer-events-none"></i>
             </button>
             <button type="button" onclick="selectMobileTab('vocab')" id="mob-tab-vocab"
                 class="mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors">
-                <span class="flex items-center gap-3">
+                <span class="flex items-center gap-3 pointer-events-none">
                     <i data-lucide="book-open" class="w-4 h-4"></i>
                     <span>คลังคำศัพท์พื้นฐาน</span>
                 </span>
-                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 pointer-events-none"></i>
             </button>
 
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2">
                 <button type="button" onclick="closeMobileDropdown(); goHome();"
-                    class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5">
-                    <i data-lucide="home" class="w-3.5 h-3.5"></i> กลับหน้าแรก
+                    class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+                    <i data-lucide="home" class="w-3.5 h-3.5 pointer-events-none"></i> <span class="pointer-events-none">กลับหน้าแรก</span>
                 </button>
-                <button type="button" onclick="closeMobileDropdown(); openShareModal();"
-                    class="py-2.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5">
-                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> เพิ่มลงหน้าจอโฮม
+                <button type="button" onclick="closeMobileDropdown(); openShareModal(event);"
+                    class="cursor-pointer py-2.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 pointer-events-none"></i> <span class="pointer-events-none">เพิ่มลงหน้าจอโฮม</span>
                 </button>
             </div>
         </div>
@@ -314,7 +332,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        <span>ตารางอักษร • แฟลชการ์ด • แบบทดสอบ • คำศัพท์</span>
+                        <span>ตารางอักษร • แฟลชการ์ด • ทดสอบ • ฝึกเขียน • คำศัพท์</span>
                         <span>เข้าฝึก &rarr;</span>
                     </div>
                 </button>
@@ -346,7 +364,7 @@
                         </p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
-                        <span>ตารางอักษร • แฟลชการ์ด • แบบทดสอบ • คำศัพท์</span>
+                        <span>ตารางอักษร • แฟลชการ์ด • ทดสอบ • ฝึกเขียน • คำศัพท์</span>
                         <span>เข้าฝึก &rarr;</span>
                     </div>
                 </button>
@@ -539,7 +557,123 @@
                 </div>
             </div>
 
-            <!-- TAB 4: EXPANDED VOCABULARY LIBRARY (คลังคำศัพท์พื้นฐาน) -->
+            <!-- TAB 4: WRITING PRACTICE (ฝึกเขียนบนกระดาน Canvas) -->
+            <div id="tab-writing" class="tab-panel hidden max-w-2xl mx-auto space-y-5">
+                <div class="rounded-3xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 id="write-heading" class="text-xl font-bold text-slate-900 dark:text-white">
+                            ฝึกเขียนตัวอักษร
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            ลากเส้นตามลำดับหมายเลข <span class="font-bold text-indigo-600 dark:text-indigo-400">1 &rarr; 2 &rarr; 3</span> บนกระดาน
+                        </p>
+                    </div>
+                    <select id="write-filter" onchange="initWritingBoard()"
+                        class="px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white focus:outline-none">
+                        <option value="seion">เสียงพื้นฐาน (46 ตัว)</option>
+                        <option value="dakuten">เสียงขุ่น / กึ่งขุ่น (25 ตัว)</option>
+                        <option value="youon">เสียงควบ (33 ตัว)</option>
+                        <option value="all">ทั้งหมด (104 ตัว)</option>
+                    </select>
+                </div>
+
+                <!-- Character Info, Stroke Count & Audio Header -->
+                <div class="rounded-3xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div id="write-char-badge" class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-jp text-3xl flex items-center justify-center shrink-0">
+                                あ
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span id="write-ro" class="text-xl font-extrabold text-slate-900 dark:text-white">a</span>
+                                    <span class="text-slate-300 dark:text-slate-600">&bull;</span>
+                                    <span id="write-th" class="text-base font-bold text-emerald-600 dark:text-emerald-400">อะ</span>
+                                    <span id="write-stroke-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+                                        จำนวน 3 ขีด
+                                    </span>
+                                    <span id="write-pos" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">1/46</span>
+                                </div>
+                                <p id="write-tip" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                    คล้ายตัว a พิมพ์เล็กพันรอบไม้กางเขน
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="write-speak-btn" onclick="speakWritingChar(this)" aria-label="ฟังเสียงอ่าน"
+                            class="cursor-pointer h-11 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 shadow-sm transition-colors">
+                            <i data-lucide="volume-2" class="w-4 h-4 pointer-events-none"></i>
+                            <span class="pointer-events-none">ฟังเสียง</span>
+                        </button>
+                    </div>
+
+                    <!-- Stroke Direction Hint Banner -->
+                    <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-2 flex items-center gap-2 text-xs text-indigo-700 dark:text-indigo-300">
+                        <i data-lucide="list-ordered" class="w-4 h-4 shrink-0 text-indigo-500"></i>
+                        <span id="write-stroke-hint" class="font-medium leading-relaxed">
+                            ขีดที่ 1: ลากแนวนอนจากซ้ายไปขวา &bull; ขีดที่ 2: ลากเส้นตั้งโค้งลง &bull; ขีดที่ 3: ลากวนโค้งเป็นวงกลม
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Square Drawing Board with 4-Quadrant Dashed Grid, Faint Guide & Stroke Numbers -->
+                <div class="max-w-md mx-auto space-y-4">
+                    <div id="canvas-wrapper" class="relative w-full aspect-square rounded-3xl bg-white dark:bg-[#0F172A] border-2 border-slate-200 dark:border-slate-700 shadow-lg overflow-hidden select-none">
+                        <!-- 4-Quadrant Dashed Grid Guide -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2.2,2.2" class="text-slate-300 dark:text-slate-700" />
+                            <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2.2,2.2" class="text-slate-300 dark:text-slate-700" />
+                            <rect x="4" y="4" width="92" height="92" rx="6" fill="none" stroke="currentColor" stroke-width="0.35" stroke-dasharray="1.5,2.5" class="text-slate-200 dark:text-slate-800" />
+                        </svg>
+
+                        <!-- Faint Klee One Character Guide -->
+                        <div id="write-guide-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-200">
+                            <span id="write-guide-char" class="font-jp text-[11.5rem] sm:text-[14rem] leading-none text-slate-300/75 dark:text-slate-600/45 select-none">
+                                あ
+                            </span>
+                        </div>
+
+                        <!-- Numbered Stroke Order Markers Overlay (1, 2, 3...) -->
+                        <div id="write-stroke-numbers-overlay" class="absolute inset-0 z-20 pointer-events-none transition-opacity duration-200"></div>
+
+                        <!-- Interactive HTML5 Canvas -->
+                        <canvas id="drawing-canvas" class="relative z-10 w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Board Toolbar: Clear, Toggle Stroke Numbers & Toggle Guide -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <button type="button" onclick="clearWritingCanvas()"
+                            class="cursor-pointer py-3 px-2.5 sm:px-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-600 dark:text-rose-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="eraser" class="w-4 h-4 shrink-0 pointer-events-none"></i>
+                            <span class="truncate pointer-events-none">ล้างกระดาน</span>
+                        </button>
+                        <button type="button" id="toggle-stroke-num-btn" onclick="toggleStrokeNumbers()"
+                            class="cursor-pointer py-3 px-2.5 sm:px-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="hash" class="w-4 h-4 shrink-0 pointer-events-none"></i>
+                            <span id="stroke-num-btn-label" class="truncate pointer-events-none">ลำดับขีด (1,2,3)</span>
+                        </button>
+                        <button type="button" id="toggle-guide-btn" onclick="toggleWritingGuide()"
+                            class="cursor-pointer py-3 px-2.5 sm:px-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                            <i id="guide-eye-icon" data-lucide="eye-off" class="w-4 h-4 shrink-0 pointer-events-none"></i>
+                            <span id="guide-btn-label" class="truncate pointer-events-none">ซ่อนไกด์</span>
+                        </button>
+                    </div>
+
+                    <!-- Stepper: Previous / Next Character -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="stepWritingChar(-1)"
+                            class="cursor-pointer py-3.5 px-4 rounded-2xl bg-white dark:bg-[#131C31] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-sm text-slate-800 dark:text-white flex items-center justify-center gap-2 shadow-sm transition-colors">
+                            <i data-lucide="chevron-left" class="w-4 h-4 pointer-events-none"></i> <span class="pointer-events-none">ก่อนหน้า</span>
+                        </button>
+                        <button type="button" onclick="stepWritingChar(1)"
+                            class="cursor-pointer py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+                            <span class="pointer-events-none">ถัดไป</span> <i data-lucide="chevron-right" class="w-4 h-4 pointer-events-none"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: EXPANDED VOCABULARY LIBRARY (คลังคำศัพท์พื้นฐาน) -->
             <div id="tab-vocab" class="tab-panel hidden space-y-5">
                 <div class="rounded-3xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -587,24 +721,35 @@
     <!-- ===================================================================== -->
     <!-- MODAL 1: CHARACTER DETAIL + PREVIOUS / NEXT STEPPER                   -->
     <!-- ===================================================================== -->
-    <div id="char-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCharModal(event)">
-        <div class="bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 relative" onclick="event.stopPropagation()">
+    <div id="char-modal" class="hidden pointer-events-none fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeCharModal(event)">
+        <div class="bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4 relative" onclick="event.stopPropagation()">
             <button type="button" onclick="closeCharModal()" aria-label="ปิดหน้าต่าง"
-                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 transition-colors">
-                <i data-lucide="x" class="w-4 h-4"></i>
+                class="cursor-pointer absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 transition-colors">
+                <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
             </button>
 
             <div class="text-center space-y-2 pt-1">
-                <div class="flex items-center justify-center gap-2">
+                <div class="flex items-center justify-center gap-2 flex-wrap">
                     <span id="modal-cat-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                         เสียงพื้นฐาน
+                    </span>
+                    <span id="modal-stroke-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                        จำนวน 3 ขีด
                     </span>
                     <span id="modal-counter-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                         1 / 46
                     </span>
                 </div>
 
-                <div id="modal-jp" class="font-jp text-8xl text-slate-900 dark:text-white py-2 select-none">あ</div>
+                <!-- Mini Stroke-Order Diagram Preview -->
+                <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto my-1 rounded-2xl bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden select-none">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2.5,2.5" class="text-slate-300 dark:text-slate-700" />
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2.5,2.5" class="text-slate-300 dark:text-slate-700" />
+                    </svg>
+                    <div id="modal-jp" class="font-jp text-7xl sm:text-8xl leading-none text-slate-900 dark:text-white select-none">あ</div>
+                    <div id="modal-stroke-overlay" class="absolute inset-0 pointer-events-none"></div>
+                </div>
 
                 <div class="flex items-center justify-center gap-3">
                     <span id="modal-ro" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">a</span>
@@ -613,8 +758,16 @@
                 </div>
             </div>
 
+            <!-- Stroke Order Direction Hint -->
+            <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/20 px-4 py-2.5 space-y-1">
+                <div class="text-xs font-bold text-indigo-600 dark:text-indigo-300 flex items-center gap-1.5">
+                    <i data-lucide="list-ordered" class="w-4 h-4"></i> ลำดับการเขียนเส้น (1 &rarr; 2 &rarr; 3)
+                </div>
+                <p id="modal-stroke-hint" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+
             <!-- Memory Trick -->
-            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 space-y-1.5">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1">
                 <div class="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                     <i data-lucide="lightbulb" class="w-4 h-4"></i> ทริคช่วยจำ (Mnemonic)
                 </div>
@@ -628,30 +781,36 @@
                     <div id="modal-example" class="text-sm font-bold text-slate-900 dark:text-white">あめ (ame) = ฝน</div>
                 </div>
                 <button type="button" id="modal-example-speak" aria-label="ฟังเสียงตัวอย่างคำศัพท์"
-                    class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shrink-0 transition-colors">
-                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    class="cursor-pointer w-9 h-9 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-700 dark:text-emerald-300 hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                    <i data-lucide="volume-2" class="w-4 h-4 pointer-events-none"></i>
                 </button>
             </div>
 
-            <!-- Audio Button -->
-            <button type="button" id="modal-speak-btn"
-                class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
-                <i data-lucide="volume-2" class="w-5 h-5"></i> ฟังเสียงตัวอักษรนี้
-            </button>
+            <!-- Audio & Jump-to-Writing Buttons -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="modal-speak-btn"
+                    class="cursor-pointer py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
+                    <i data-lucide="volume-2" class="w-4 h-4 pointer-events-none"></i> <span class="pointer-events-none">ฟังเสียงอ่าน</span>
+                </button>
+                <button type="button" id="modal-practice-write-btn"
+                    class="cursor-pointer py-3 px-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors">
+                    <i data-lucide="pen-tool" class="w-4 h-4 pointer-events-none"></i> <span class="pointer-events-none">ฝึกเขียนตัวนี้</span>
+                </button>
+            </div>
 
             <!-- Previous / Next Navigation Buttons -->
             <div class="grid grid-cols-2 gap-3 pt-1">
                 <button type="button" onclick="stepCharModal(-1)"
-                    class="py-3 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    <span>ก่อนหน้า</span>
-                    <span id="modal-prev-char" class="font-jp opacity-75"></span>
+                    class="cursor-pointer py-3 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4 pointer-events-none"></i>
+                    <span class="pointer-events-none">ก่อนหน้า</span>
+                    <span id="modal-prev-char" class="font-jp opacity-75 pointer-events-none"></span>
                 </button>
                 <button type="button" onclick="stepCharModal(1)"
-                    class="py-3 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
-                    <span id="modal-next-char" class="font-jp opacity-75"></span>
-                    <span>ถัดไป</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    class="cursor-pointer py-3 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                    <span id="modal-next-char" class="font-jp opacity-75 pointer-events-none"></span>
+                    <span class="pointer-events-none">ถัดไป</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 pointer-events-none"></i>
                 </button>
             </div>
         </div>
@@ -660,7 +819,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 2: LOOK-ALIKE CHARACTERS                                        -->
     <!-- ===================================================================== -->
-    <div id="lookalike-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLookalikeModal(event)">
+    <div id="lookalike-modal" class="hidden pointer-events-none fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLookalikeModal(event)">
         <div class="bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
             <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <h3 id="lookalike-heading" class="text-lg font-bold text-slate-900 dark:text-white">
@@ -678,20 +837,27 @@
     <!-- ===================================================================== -->
     <!-- MODAL 3: SHARE & ADD TO HOME SCREEN GUIDE                             -->
     <!-- ===================================================================== -->
-    <div id="share-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeShareModal(event)">
+    <div id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title"
+        class="hidden pointer-events-none fixed inset-0 z-[9999] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeShareModal(event)">
         <div class="bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
             <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <i data-lucide="share" class="w-5 h-5 text-emerald-500"></i>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">แชร์ & เพิ่มลงหน้าจอโฮม</h3>
+                    <h3 id="share-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">เพิ่มแอปลงหน้าจอโฮม & แชร์</h3>
                 </div>
                 <button type="button" onclick="closeShareModal()" aria-label="ปิดหน้าต่าง"
-                    class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                    class="cursor-pointer w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
                 </button>
             </div>
 
             <div class="p-5 overflow-y-auto space-y-4">
+                <!-- Toast Feedback Banner -->
+                <div id="share-toast" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/35 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                    <span id="share-toast-text">คัดลอกลิงก์สำเร็จแล้ว!</span>
+                </div>
+
                 <!-- App Cover Icon Preview -->
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 flex items-center gap-4">
                     <div class="flex flex-col items-center shrink-0">
@@ -706,18 +872,23 @@
                     </div>
                 </div>
 
-                <!-- Copy Link Box -->
-                <div class="space-y-1.5">
-                    <label class="text-xs font-bold text-slate-600 dark:text-slate-300">ลิงก์เว็บไซต์สำหรับแชร์</label>
+                <!-- Copy Link & Optional Native Share Box -->
+                <div class="space-y-2">
+                    <label for="share-url-field" class="text-xs font-bold text-slate-600 dark:text-slate-300">ลิงก์เว็บไซต์สำหรับแชร์</label>
                     <div class="flex items-center gap-2">
                         <input id="share-url-field" type="text" readonly
-                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none">
+                            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 focus:outline-none">
                         <button type="button" onclick="copyShareLink()"
-                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span id="copy-btn-label">คัดลอก</span>
+                            class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 pointer-events-none"></i>
+                            <span id="copy-btn-label" class="pointer-events-none">คัดลอกลิงก์</span>
                         </button>
                     </div>
+                    <button type="button" id="native-share-btn" onclick="triggerNativeShare()"
+                        class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4 pointer-events-none"></i>
+                        <span class="pointer-events-none">แชร์ไปยังแอปอื่น</span>
+                    </button>
                 </div>
 
                 <!-- iOS Safari Guide -->
@@ -726,8 +897,8 @@
                         <i data-lucide="smartphone" class="w-4 h-4 text-blue-500"></i> iPhone / iPad (เปิดด้วย Safari)
                     </div>
                     <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <li>กดปุ่ม <strong>แชร์ (Share)</strong> <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-600 dark:text-blue-300 font-bold text-xs">⬆️</span> ที่แถบด้านล่างของ Safari</li>
-                        <li>เลื่อนเมนูลงแล้วแตะ <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
+                        <li>กดปุ่ม <strong>แชร์ (Share)</strong> <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-600 dark:text-blue-300 font-bold text-xs">⬆️</span> ด้านล่างของ Safari</li>
+                        <li>เลื่อนเมนูลงแล้วเลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
                         <li>กด <strong>"เพิ่ม" (Add)</strong> มุมขวาบนเพื่อบันทึกไอคอนลงหน้าจอ</li>
                     </ol>
                 </div>
@@ -738,8 +909,8 @@
                         <i data-lucide="smartphone" class="w-4 h-4 text-emerald-500"></i> Android (เปิดด้วย Chrome)
                     </div>
                     <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <li>กดปุ่มเมนู <strong>จุด 3 จุด</strong> <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-bold text-xs">⋮</span> มุมขวาบนของ Chrome</li>
-                        <li>แตะ <strong>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong>"ติดตั้งแอป"</strong></li>
+                        <li>กดปุ่ม <strong>จุด 3 จุด</strong> <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-bold text-xs">⋮</span> มุมขวาบนของ Chrome</li>
+                        <li>เลือก <strong>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong> หรือ <strong>"ติดตั้งแอป"</strong></li>
                         <li>กดยืนยันเพื่อสร้างทางลัดแอพบนหน้าจอหลักทันที</li>
                     </ol>
                 </div>
@@ -978,60 +1149,60 @@
                 ],
                 vocab: [
                     // คำทักทาย & ทั่วไป
-                    { jp: 'おはよう', ro: 'ohayō', th: 'โอะฮาโย', mean: 'สวัสดีตอนเช้า', cat: 'คำทักทาย & ทั่วไป', pic: 'sunrise' },
-                    { jp: 'こんにちは', ro: 'konnichiwa', th: 'คนนิจิวะ', mean: 'สวัสดีตอนกลางวัน', cat: 'คำทักทาย & ทั่วไป', pic: 'sun' },
-                    { jp: 'こんばんは', ro: 'konbanwa', th: 'คมบังวะ', mean: 'สวัสดีตอนเย็น', cat: 'คำทักทาย & ทั่วไป', pic: 'moon' },
-                    { jp: 'ありがとう', ro: 'arigatō', th: 'อาริงาโต', mean: 'ขอบคุณ', cat: 'คำทักทาย & ทั่วไป', pic: 'heart' },
-                    { jp: 'すみません', ro: 'sumimasen', th: 'ซุมิมาเซ็น', mean: 'ขอโทษ / ขอรบกวนหน่อย', cat: 'คำทักทาย & ทั่วไป', pic: 'bow' },
-                    { jp: 'さようなら', ro: 'sayōnara', th: 'ซาโยนาระ', mean: 'ลาก่อน', cat: 'คำทักทาย & ทั่วไป', pic: 'wave' },
-                    { jp: 'はい', ro: 'hai', th: 'ไฮ', mean: 'ใช่ / ครับ / ค่ะ', cat: 'คำทักทาย & ทั่วไป', pic: 'check' },
-                    { jp: 'いいえ', ro: 'iie', th: 'อีเอะ', mean: 'ไม่ใช่ / เปล่า', cat: 'คำทักทาย & ทั่วไป', pic: 'cross' },
-                    { jp: 'おねがいします', ro: 'onegaishimasu', th: 'โอะเนไงชิมัส', mean: 'ขอความกรุณา / รบกวนด้วย', cat: 'คำทักทาย & ทั่วไป', pic: 'hands' },
-                    { jp: 'だいじょうぶ', ro: 'daijōbu', th: 'ไดโจบุ', mean: 'ไม่เป็นไร / สบายมาก', cat: 'คำทักทาย & ทั่วไป', pic: 'shield' },
+                    { jp: 'おはよう', ro: 'ohayō', th: 'โอะฮาโย', mean: 'สวัสดีตอนเช้า', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'こんにちは', ro: 'konnichiwa', th: 'คนนิจิวะ', mean: 'สวัสดีตอนกลางวัน', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'こんばんは', ro: 'konbanwa', th: 'คมบังวะ', mean: 'สวัสดีตอนเย็น', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'ありがとう', ro: 'arigatō', th: 'อาริงาโต', mean: 'ขอบคุณ', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'すみません', ro: 'sumimasen', th: 'ซุมิมาเซ็น', mean: 'ขอโทษ / ขอรบกวนหน่อย', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'さようなら', ro: 'sayōnara', th: 'ซาโยนาระ', mean: 'ลาก่อน', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'はい', ro: 'hai', th: 'ไฮ', mean: 'ใช่ / ครับ / ค่ะ', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'いいえ', ro: 'iie', th: 'อีเอะ', mean: 'ไม่ใช่ / เปล่า', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'おねがいします', ro: 'onegaishimasu', th: 'โอะเนไงชิมัส', mean: 'ขอความกรุณา / รบกวนด้วย', cat: 'คำทักทาย & ทั่วไป' },
+                    { jp: 'だいじょうぶ', ro: 'daijōbu', th: 'ไดโจบุ', mean: 'ไม่เป็นไร / สบายมาก', cat: 'คำทักทาย & ทั่วไป' },
                     // อาหาร & เครื่องดื่ม
-                    { jp: 'みず', ro: 'mizu', th: 'มิซุ', mean: 'น้ำดื่ม', cat: 'อาหาร & เครื่องดื่ม', pic: 'water' },
-                    { jp: 'おちゃ', ro: 'ocha', th: 'โอะฉะ', mean: 'ชาเขียว', cat: 'อาหาร & เครื่องดื่ม', pic: 'tea' },
-                    { jp: 'ごはん', ro: 'gohan', th: 'โกะฮัง', mean: 'ข้าวสวย / มื้ออาหาร', cat: 'อาหาร & เครื่องดื่ม', pic: 'rice' },
-                    { jp: 'すし', ro: 'sushi', th: 'ซุชิ', mean: 'ซูชิ', cat: 'อาหาร & เครื่องดื่ม', pic: 'sushi' },
-                    { jp: 'たまご', ro: 'tamago', th: 'ทามาโกะ', mean: 'ไข่', cat: 'อาหาร & เครื่องดื่ม', pic: 'egg' },
-                    { jp: 'さかな', ro: 'sakana', th: 'ซาคานะ', mean: 'ปลา', cat: 'อาหาร & เครื่องดื่ม', pic: 'fish' },
-                    { jp: 'にく', ro: 'niku', th: 'นิคุ', mean: 'เนื้อสัตว์', cat: 'อาหาร & เครื่องดื่ม', pic: 'meat' },
-                    { jp: 'やさい', ro: 'yasai', th: 'ยาไซ', mean: 'ผัก', cat: 'อาหาร & เครื่องดื่ม', pic: 'veggie' },
-                    { jp: 'くだもの', ro: 'kudamono', th: 'คุดาโมโนะ', mean: 'ผลไม้', cat: 'อาหาร & เครื่องดื่ม', pic: 'fruit' },
-                    { jp: 'りんご', ro: 'ringo', th: 'ริงโกะ', mean: 'แอปเปิล', cat: 'อาหาร & เครื่องดื่ม', pic: 'apple' },
-                    { jp: 'おいしい', ro: 'oishii', th: 'โออิชี', mean: 'อร่อย', cat: 'อาหาร & เครื่องดื่ม', pic: 'yummy' },
+                    { jp: 'みず', ro: 'mizu', th: 'มิซุ', mean: 'น้ำดื่ม', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'おちゃ', ro: 'ocha', th: 'โอะฉะ', mean: 'ชาเขียว', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'ごはん', ro: 'gohan', th: 'โกะฮัง', mean: 'ข้าวสวย / มื้ออาหาร', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'すし', ro: 'sushi', th: 'ซุชิ', mean: 'ซูชิ', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'たまご', ro: 'tamago', th: 'ทามาโกะ', mean: 'ไข่', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'さかな', ro: 'sakana', th: 'ซาคานะ', mean: 'ปลา', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'にく', ro: 'niku', th: 'นิคุ', mean: 'เนื้อสัตว์', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'やさい', ro: 'yasai', th: 'ยาไซ', mean: 'ผัก', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'くだもの', ro: 'kudamono', th: 'คุดาโมโนะ', mean: 'ผลไม้', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'りんご', ro: 'ringo', th: 'ริงโกะ', mean: 'แอปเปิล', cat: 'อาหาร & เครื่องดื่ม' },
+                    { jp: 'おいしい', ro: 'oishii', th: 'โออิชี', mean: 'อร่อย', cat: 'อาหาร & เครื่องดื่ม' },
                     // ตัวเลข & เวลา
-                    { jp: 'いち', ro: 'ichi', th: 'อิจิ', mean: 'หนึ่ง (1)', cat: 'ตัวเลข & เวลา', pic: 'num1' },
-                    { jp: 'に', ro: 'ni', th: 'นิ', mean: 'สอง (2)', cat: 'ตัวเลข & เวลา', pic: 'num2' },
-                    { jp: 'さん', ro: 'san', th: 'ซัง', mean: 'สาม (3)', cat: 'ตัวเลข & เวลา', pic: 'num3' },
-                    { jp: 'よん', ro: 'yon', th: 'ยง', mean: 'สี่ (4)', cat: 'ตัวเลข & เวลา', pic: 'num4' },
-                    { jp: 'ご', ro: 'go', th: 'โกะ', mean: 'ห้า (5)', cat: 'ตัวเลข & เวลา', pic: 'num5' },
-                    { jp: 'きょう', ro: 'kyō', th: 'เคียว', mean: 'วันนี้', cat: 'ตัวเลข & เวลา', pic: 'today' },
-                    { jp: 'あした', ro: 'ashita', th: 'อาชิตะ', mean: 'พรุ่งนี้', cat: 'ตัวเลข & เวลา', pic: 'tomorrow' },
-                    { jp: 'きのう', ro: 'kinō', th: 'คิโน', mean: 'เมื่อวาน', cat: 'ตัวเลข & เวลา', pic: 'yesterday' },
-                    { jp: 'いま', ro: 'ima', th: 'อิมะ', mean: 'ตอนนี้', cat: 'ตัวเลข & เวลา', pic: 'now' },
-                    { jp: 'とけい', ro: 'tokei', th: 'โทเค', mean: 'นาฬิกา', cat: 'ตัวเลข & เวลา', pic: 'clock' },
+                    { jp: 'いち', ro: 'ichi', th: 'อิจิ', mean: 'หนึ่ง (1)', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'に', ro: 'ni', th: 'นิ', mean: 'สอง (2)', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'さん', ro: 'san', th: 'ซัง', mean: 'สาม (3)', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'よん', ro: 'yon', th: 'ยง', mean: 'สี่ (4)', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'ご', ro: 'go', th: 'โกะ', mean: 'ห้า (5)', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'きょう', ro: 'kyō', th: 'เคียว', mean: 'วันนี้', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'あした', ro: 'ashita', th: 'อาชิตะ', mean: 'พรุ่งนี้', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'きのう', ro: 'kinō', th: 'คิโน', mean: 'เมื่อวาน', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'いま', ro: 'ima', th: 'อิมะ', mean: 'ตอนนี้', cat: 'ตัวเลข & เวลา' },
+                    { jp: 'とけい', ro: 'tokei', th: 'โทเค', mean: 'นาฬิกา', cat: 'ตัวเลข & เวลา' },
                     // ครอบครัว & ผู้คน
-                    { jp: 'わたし', ro: 'watashi', th: 'วาตาชิ', mean: 'ฉัน / ผม', cat: 'ครอบครัว & ผู้คน', pic: 'me' },
-                    { jp: 'ともだち', ro: 'tomodachi', th: 'โทโมดาจิ', mean: 'เพื่อน', cat: 'ครอบครัว & ผู้คน', pic: 'friends' },
-                    { jp: 'せんせい', ro: 'sensei', th: 'เซ็นเซ', mean: 'คุณครู / อาจารย์', cat: 'ครอบครัว & ผู้คน', pic: 'teacher' },
-                    { jp: 'がくせい', ro: 'gakusei', th: 'งาคุเซ', mean: 'นักเรียน / นักศึกษา', cat: 'ครอบครัว & ผู้คน', pic: 'student' },
-                    { jp: 'かぞく', ro: 'kazoku', th: 'คาโซะคุ', mean: 'ครอบครัว', cat: 'ครอบครัว & ผู้คน', pic: 'family' },
-                    { jp: 'おかあさん', ro: 'okāsan', th: 'โอะคาซัง', mean: 'คุณแม่', cat: 'ครอบครัว & ผู้คน', pic: 'mom' },
-                    { jp: 'おとうさん', ro: 'otōsan', th: 'โอะโทซัง', mean: 'คุณพ่อ', cat: 'ครอบครัว & ผู้คน', pic: 'dad' },
-                    { jp: 'こども', ro: 'kodomo', th: 'โคโดโมะ', mean: 'เด็ก', cat: 'ครอบครัว & ผู้คน', pic: 'child' },
+                    { jp: 'わたし', ro: 'watashi', th: 'วาตาชิ', mean: 'ฉัน / ผม', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'ともだち', ro: 'tomodachi', th: 'โทโมดาจิ', mean: 'เพื่อน', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'せんせい', ro: 'sensei', th: 'เซ็นเซ', mean: 'คุณครู / อาจารย์', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'がくせい', ro: 'gakusei', th: 'งาคุเซ', mean: 'นักเรียน / นักศึกษา', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'かぞく', ro: 'kazoku', th: 'คาโซะคุ', mean: 'ครอบครัว', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'おかあさん', ro: 'okāsan', th: 'โอะคาซัง', mean: 'คุณแม่', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'おとうさん', ro: 'otōsan', th: 'โอะโทซัง', mean: 'คุณพ่อ', cat: 'ครอบครัว & ผู้คน' },
+                    { jp: 'こども', ro: 'kodomo', th: 'โคโดโมะ', mean: 'เด็ก', cat: 'ครอบครัว & ผู้คน' },
                     // สถานที่ & ธรรมชาติ
-                    { jp: 'ねこ', ro: 'neko', th: 'เนะโกะ', mean: 'แมว', cat: 'สถานที่ & ธรรมชาติ', pic: 'cat' },
-                    { jp: 'いぬ', ro: 'inu', th: 'อินุ', mean: 'สุนัข', cat: 'สถานที่ & ธรรมชาติ', pic: 'dog' },
-                    { jp: 'さくら', ro: 'sakura', th: 'ซากุระ', mean: 'ดอกซากุระ', cat: 'สถานที่ & ธรรมชาติ', pic: 'sakura' },
-                    { jp: 'はな', ro: 'hana', th: 'ฮานะ', mean: 'ดอกไม้', cat: 'สถานที่ & ธรรมชาติ', pic: 'flower' },
-                    { jp: 'やま', ro: 'yama', th: 'ยามะ', mean: 'ภูเขา', cat: 'สถานที่ & ธรรมชาติ', pic: 'mountain' },
-                    { jp: 'うみ', ro: 'umi', th: 'อุมิ', mean: 'ทะเล', cat: 'สถานที่ & ธรรมชาติ', pic: 'sea' },
-                    { jp: 'そら', ro: 'sora', th: 'โซระ', mean: 'ท้องฟ้า', cat: 'สถานที่ & ธรรมชาติ', pic: 'sky' },
-                    { jp: 'がっこう', ro: 'gakkō', th: 'กักโค', mean: 'โรงเรียน', cat: 'สถานที่ & ธรรมชาติ', pic: 'school' },
-                    { jp: 'えき', ro: 'eki', th: 'เอะคิ', mean: 'สถานีรถไฟ', cat: 'สถานที่ & ธรรมชาติ', pic: 'station' },
-                    { jp: 'でんしゃ', ro: 'densha', th: 'เด็นฉะ', mean: 'รถไฟ', cat: 'สถานที่ & ธรรมชาติ', pic: 'train' },
-                    { jp: 'くるま', ro: 'kuruma', th: 'คุรุมะ', mean: 'รถยนต์', cat: 'สถานที่ & ธรรมชาติ', pic: 'car' }
+                    { jp: 'ねこ', ro: 'neko', th: 'เนะโกะ', mean: 'แมว', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'いぬ', ro: 'inu', th: 'อินุ', mean: 'สุนัข', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'さくら', ro: 'sakura', th: 'ซากุระ', mean: 'ดอกซากุระ', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'はな', ro: 'hana', th: 'ฮานะ', mean: 'ดอกไม้', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'やま', ro: 'yama', th: 'ยามะ', mean: 'ภูเขา', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'うみ', ro: 'umi', th: 'อุมิ', mean: 'ทะเล', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'そら', ro: 'sora', th: 'โซระ', mean: 'ท้องฟ้า', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'がっこう', ro: 'gakkō', th: 'กักโค', mean: 'โรงเรียน', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'えき', ro: 'eki', th: 'เอะคิ', mean: 'สถานีรถไฟ', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'でんしゃ', ro: 'densha', th: 'เด็นฉะ', mean: 'รถไฟ', cat: 'สถานที่ & ธรรมชาติ' },
+                    { jp: 'くるま', ro: 'kuruma', th: 'คุรุมะ', mean: 'รถยนต์', cat: 'สถานที่ & ธรรมชาติ' }
                 ]
             },
             katakana: {
@@ -1171,172 +1342,54 @@
                 ],
                 vocab: [
                     // อาหาร & คาเฟ่
-                    { jp: 'アイス', ro: 'aisu', th: 'ไอสึ', mean: 'ไอศกรีม / น้ำแข็ง', cat: 'อาหาร & คาเฟ่', pic: 'icecream' },
-                    { jp: 'ケーキ', ro: 'kēki', th: 'เคคิ', mean: 'เค้ก', cat: 'อาหาร & คาเฟ่', pic: 'cake' },
-                    { jp: 'コーヒー', ro: 'kōhī', th: 'โคฮี', mean: 'กาแฟ', cat: 'อาหาร & คาเฟ่', pic: 'coffee' },
-                    { jp: 'ラーメン', ro: 'rāmen', th: 'ราเม็ง', mean: 'ราเม็ง', cat: 'อาหาร & คาเฟ่', pic: 'ramen' },
-                    { jp: 'カレー', ro: 'karē', th: 'คาเร', mean: 'ข้าวแกงกะหรี่', cat: 'อาหาร & คาเฟ่', pic: 'curry' },
-                    { jp: 'パン', ro: 'pan', th: 'พัง', mean: 'ขนมปัง', cat: 'อาหาร & คาเฟ่', pic: 'bread' },
-                    { jp: 'ミルク', ro: 'miruku', th: 'มิรุคุ', mean: 'นม', cat: 'อาหาร & คาเฟ่', pic: 'milk' },
-                    { jp: 'ジュース', ro: 'jūsu', th: 'จูสึ', mean: 'น้ำผลไม้', cat: 'อาหาร & คาเฟ่', pic: 'juice' },
-                    { jp: 'ピザ', ro: 'piza', th: 'พิซซา', mean: 'พิซซา', cat: 'อาหาร & คาเฟ่', pic: 'pizza' },
-                    { jp: 'サラダ', ro: 'sarada', th: 'ซาราดะ', mean: 'สลัด', cat: 'อาหาร & คาเฟ่', pic: 'salad' },
-                    { jp: 'チョコレート', ro: 'chokorēto', th: 'โชโคเรโตะ', mean: 'ช็อกโกแลต', cat: 'อาหาร & คาเฟ่', pic: 'chocolate' },
-                    { jp: 'ハンバーガー', ro: 'hanbāgā', th: 'ฮัมบากา', mean: 'แฮมเบอร์เกอร์', cat: 'อาหาร & คาเฟ่', pic: 'burger' },
-                    { jp: 'デザート', ro: 'dezāto', th: 'เดซาโตะ', mean: 'ของหวาน', cat: 'อาหาร & คาเฟ่', pic: 'dessert' },
-                    { jp: 'メニュー', ro: 'menyū', th: 'เมนิว', mean: 'เมนูอาหาร', cat: 'อาหาร & คาเฟ่', pic: 'menu' },
+                    { jp: 'アイス', ro: 'aisu', th: 'ไอสึ', mean: 'ไอศกรีม / น้ำแข็ง', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ケーキ', ro: 'kēki', th: 'เคคิ', mean: 'เค้ก', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'コーヒー', ro: 'kōhī', th: 'โคฮี', mean: 'กาแฟ', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ラーメン', ro: 'rāmen', th: 'ราเม็ง', mean: 'ราเม็ง', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'カレー', ro: 'karē', th: 'คาเร', mean: 'ข้าวแกงกะหรี่', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'パン', ro: 'pan', th: 'พัง', mean: 'ขนมปัง', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ミルク', ro: 'miruku', th: 'มิรุคุ', mean: 'นม', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ジュース', ro: 'jūsu', th: 'จูสึ', mean: 'น้ำผลไม้', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ピザ', ro: 'piza', th: 'พิซซา', mean: 'พิซซา', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'サラダ', ro: 'sarada', th: 'ซาราดะ', mean: 'สลัด', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'チョコレート', ro: 'chokorēto', th: 'โชโคเรโตะ', mean: 'ช็อกโกแลต', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'ハンバーガー', ro: 'hanbāgā', th: 'ฮัมบากา', mean: 'แฮมเบอร์เกอร์', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'デザート', ro: 'dezāto', th: 'เดซาโตะ', mean: 'ของหวาน', cat: 'อาหาร & คาเฟ่' },
+                    { jp: 'メニュー', ro: 'menyū', th: 'เมนิว', mean: 'เมนูอาหาร', cat: 'อาหาร & คาเฟ่' },
                     // เทคโนโลยี & ของใช้
-                    { jp: 'スマホ', ro: 'sumaho', th: 'ซุมาโฮะ', mean: 'สมาร์ทโฟน', cat: 'เทคโนโลยี & ของใช้', pic: 'phone' },
-                    { jp: 'コンピューター', ro: 'konpyūtā', th: 'คมพิวตา', mean: 'คอมพิวเตอร์', cat: 'เทคโนโลยี & ของใช้', pic: 'computer' },
-                    { jp: 'カメラ', ro: 'kamera', th: 'คาเมระ', mean: 'กล้องถ่ายรูป', cat: 'เทคโนโลยี & ของใช้', pic: 'camera' },
-                    { jp: 'テレビ', ro: 'terebi', th: 'เทเรบิ', mean: 'โทรทัศน์', cat: 'เทคโนโลยี & ของใช้', pic: 'tv' },
-                    { jp: 'アプリ', ro: 'apuri', th: 'อาปุริ', mean: 'แอปพลิเคชัน', cat: 'เทคโนโลยี & ของใช้', pic: 'app' },
-                    { jp: 'ゲーム', ro: 'gēmu', th: 'เกมุ', mean: 'เกม', cat: 'เทคโนโลยี & ของใช้', pic: 'game' },
-                    { jp: 'インターネット', ro: 'intānetto', th: 'อินตาเน็ตโตะ', mean: 'อินเทอร์เน็ต', cat: 'เทคโนโลยี & ของใช้', pic: 'internet' },
-                    { jp: 'ペン', ro: 'pen', th: 'เพ็น', mean: 'ปากกา', cat: 'เทคโนโลยี & ของใช้', pic: 'pen' },
-                    { jp: 'ノート', ro: 'nōto', th: 'โนโตะ', mean: 'สมุดโน้ต', cat: 'เทคโนโลยี & ของใช้', pic: 'notebook' },
-                    { jp: 'ドア', ro: 'doa', th: 'โดอะ', mean: 'ประตู', cat: 'เทคโนโลยี & ของใช้', pic: 'door' },
-                    { jp: 'ベッド', ro: 'beddo', th: 'เบ็ดโดะ', mean: 'เตียงนอน', cat: 'เทคโนโลยี & ของใช้', pic: 'bed' },
+                    { jp: 'スマホ', ro: 'sumaho', th: 'ซุมาโฮะ', mean: 'สมาร์ทโฟน', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'コンピューター', ro: 'konpyūtā', th: 'คมพิวตา', mean: 'คอมพิวเตอร์', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'カメラ', ro: 'kamera', th: 'คาเมระ', mean: 'กล้องถ่ายรูป', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'テレビ', ro: 'terebi', th: 'เทเรบิ', mean: 'โทรทัศน์', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'アプリ', ro: 'apuri', th: 'อาปุริ', mean: 'แอปพลิเคชัน', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'ゲーム', ro: 'gēmu', th: 'เกมุ', mean: 'เกม', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'インターネット', ro: 'intānetto', th: 'อินตาเน็ตโตะ', mean: 'อินเทอร์เน็ต', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'ペン', ro: 'pen', th: 'เพ็น', mean: 'ปากกา', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'ノート', ro: 'nōto', th: 'โนโตะ', mean: 'สมุดโน้ต', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'ドア', ro: 'doa', th: 'โดอะ', mean: 'ประตู', cat: 'เทคโนโลยี & ของใช้' },
+                    { jp: 'ベッド', ro: 'beddo', th: 'เบ็ดโดะ', mean: 'เตียงนอน', cat: 'เทคโนโลยี & ของใช้' },
                     // สถานที่ & การเดินทาง
-                    { jp: 'タクシー', ro: 'takushī', th: 'ทาคุชี', mean: 'รถแท็กซี่', cat: 'สถานที่ & การเดินทาง', pic: 'taxi' },
-                    { jp: 'バス', ro: 'basu', th: 'บาสึ', mean: 'รถบัส', cat: 'สถานที่ & การเดินทาง', pic: 'bus' },
-                    { jp: 'ホテル', ro: 'hoteru', th: 'โฮเทรุ', mean: 'โรงแรม', cat: 'สถานที่ & การเดินทาง', pic: 'hotel' },
-                    { jp: 'コンビニ', ro: 'konbini', th: 'คมบินิ', mean: 'ร้านสะดวกซื้อ', cat: 'สถานที่ & การเดินทาง', pic: 'konbini' },
-                    { jp: 'レストラン', ro: 'resutoran', th: 'เรสึโตรัง', mean: 'ร้านอาหาร', cat: 'สถานที่ & การเดินทาง', pic: 'restaurant' },
-                    { jp: 'スーパー', ro: 'sūpā', th: 'ซูพา', mean: 'ซูเปอร์มาร์เก็ต', cat: 'สถานที่ & การเดินทาง', pic: 'supermarket' },
-                    { jp: 'トイレ', ro: 'toire', th: 'โทอิเระ', mean: 'ห้องน้ำ', cat: 'สถานที่ & การเดินทาง', pic: 'toilet' },
-                    { jp: 'パスポート', ro: 'pasupōto', th: 'พาสึโปโตะ', mean: 'หนังสือเดินทาง', cat: 'สถานที่ & การเดินทาง', pic: 'passport' },
-                    { jp: 'タイ', ro: 'tai', th: 'ไท', mean: 'ประเทศไทย', cat: 'สถานที่ & การเดินทาง', pic: 'thailand' },
-                    { jp: 'タワー', ro: 'tawā', th: 'ทาวา', mean: 'หอคอย', cat: 'สถานที่ & การเดินทาง', pic: 'tower' },
+                    { jp: 'タクシー', ro: 'takushī', th: 'ทาคุชี', mean: 'รถแท็กซี่', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'バス', ro: 'basu', th: 'บาสึ', mean: 'รถบัส', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'ホテル', ro: 'hoteru', th: 'โฮเทรุ', mean: 'โรงแรม', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'コンビニ', ro: 'konbini', th: 'คมบินิ', mean: 'ร้านสะดวกซื้อ', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'レストラン', ro: 'resutoran', th: 'เรสึโตรัง', mean: 'ร้านอาหาร', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'スーパー', ro: 'sūpā', th: 'ซูพา', mean: 'ซูเปอร์มาร์เก็ต', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'トイレ', ro: 'toire', th: 'โทอิเระ', mean: 'ห้องน้ำ', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'パスポート', ro: 'pasupōto', th: 'พาสึโปโตะ', mean: 'หนังสือเดินทาง', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'タイ', ro: 'tai', th: 'ไท', mean: 'ประเทศไทย', cat: 'สถานที่ & การเดินทาง' },
+                    { jp: 'タワー', ro: 'tawā', th: 'ทาวา', mean: 'หอคอย', cat: 'สถานที่ & การเดินทาง' },
                     // กีฬา & ไลฟ์สไตล์
-                    { jp: 'スポーツ', ro: 'supōtsu', th: 'ซุโปทสึ', mean: 'กีฬา', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'sports' },
-                    { jp: 'テニス', ro: 'tenisu', th: 'เทนิสึ', mean: 'เทนนิส', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'tennis' },
-                    { jp: 'サッカー', ro: 'sakkā', th: 'ซักคา', mean: 'ฟุตบอล', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'soccer' },
-                    { jp: 'カラオケ', ro: 'karaoke', th: 'คาราโอเกะ', mean: 'คาราโอเกะ', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'karaoke' },
-                    { jp: 'ドラマ', ro: 'dorama', th: 'โดรามะ', mean: 'ละคร / ซีรีส์', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'drama' },
-                    { jp: 'シャツ', ro: 'shatsu', th: 'ชัทสึ', mean: 'เสื้อเชิ้ต', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'shirt' },
-                    { jp: 'プレゼント', ro: 'purezento', th: 'ปุเรเซ็นโตะ', mean: 'ของขวัญ', cat: 'กีฬา & ไลฟ์สไตล์', pic: 'gift' }
+                    { jp: 'スポーツ', ro: 'supōtsu', th: 'ซุโปทสึ', mean: 'กีฬา', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'テニス', ro: 'tenisu', th: 'เทนิสึ', mean: 'เทนนิส', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'サッカー', ro: 'sakkā', th: 'ซักคา', mean: 'ฟุตบอล', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'カラオケ', ro: 'karaoke', th: 'คาราโอเกะ', mean: 'คาราโอเกะ', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'ドラマ', ro: 'dorama', th: 'โดรามะ', mean: 'ละคร / ซีรีส์', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'シャツ', ro: 'shatsu', th: 'ชัทสึ', mean: 'เสื้อเชิ้ต', cat: 'กีฬา & ไลฟ์สไตล์' },
+                    { jp: 'プレゼント', ro: 'purezento', th: 'ปุเรเซ็นโตะ', mean: 'ของขวัญ', cat: 'กีฬา & ไลฟ์สไตล์' }
                 ]
             }
         };
-
-        // =====================================================================
-        // 2.5 CUSTOM VECTOR ILLUSTRATION ARTWORKS FOR EVERY VOCABULARY WORD
-        // =====================================================================
-        const VOCAB_ART = {
-            sunrise: { bg: 'from-amber-400/25 to-orange-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M8 46h48" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M18 46a14 14 0 0 1 28 0" fill="#fbbf24"/><path d="M32 14v8M14 26l6 5M50 26l-6 5M4 38h7M53 38h7" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/></svg>` },
-            sun: { bg: 'from-yellow-400/25 to-amber-500/25 border-yellow-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="14" fill="#facc15"/><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M50.4 13.6l-5 5M18.6 45.4l-5 5" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/></svg>` },
-            moon: { bg: 'from-indigo-500/25 to-purple-600/25 border-indigo-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M40 12a20 20 0 1 0 14 34A17 17 0 0 1 40 12Z" fill="#fde047"/><circle cx="46" cy="18" r="2.5" fill="#fef08a"/><circle cx="52" cy="27" r="2" fill="#fef08a"/></svg>` },
-            heart: { bg: 'from-rose-500/25 to-pink-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 54S10 39 10 23a12 12 0 0 1 22-6.5A12 12 0 0 1 54 23c0 16-22 31-22 31Z" fill="#f43f5e"/><path d="M18 20a5 5 0 0 1 5-4" stroke="#fecdd3" stroke-width="3" stroke-linecap="round" fill="none"/></svg>` },
-            bow: { bg: 'from-sky-500/25 to-blue-500/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="24" cy="24" r="9" fill="#38bdf8"/><path d="M14 52c2-11 10-16 20-14l14 4" stroke="#0284c7" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M44 20c4 2 6 6 6 10" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" fill="none"/></svg>` },
-            wave: { bg: 'from-teal-500/25 to-emerald-500/25 border-teal-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M24 34V16a3 3 0 0 1 6 0v14M30 28V13a3 3 0 0 1 6 0v15M36 30V16a3 3 0 0 1 6 0v18M42 32v-9a3 3 0 0 1 6 0v15c0 10-7 16-16 16-8 0-14-5-16-13l-2-8a3 3 0 0 1 5.5-2.2L24 34" fill="#fbbf24" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/></svg>` },
-            check: { bg: 'from-emerald-500/25 to-green-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="22" fill="#10b981"/><path d="M21 33l8 8 15-16" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` },
-            cross: { bg: 'from-rose-500/25 to-red-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="22" fill="#ef4444"/><path d="M23 23l18 18M41 23L23 41" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>` },
-            hands: { bg: 'from-amber-400/25 to-yellow-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M31 14L20 34l8 16h3V14Zm2 0l11 20-8 16h-3V14Z" fill="#f59e0b" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/><path d="M16 14l4 4M48 14l-4 4" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg>` },
-            shield: { bg: 'from-cyan-500/25 to-blue-500/25 border-cyan-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 10l18 7v14c0 12-8 20-18 24-10-4-18-12-18-24V17l18-7Z" fill="#06b6d4"/><path d="M24 32l6 6 11-11" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` },
-
-            water: { bg: 'from-sky-400/25 to-blue-500/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 10S16 29 16 40a16 16 0 0 0 32 0c0-11-16-30-16-30Z" fill="#38bdf8"/><path d="M23 41a8 8 0 0 0 7 7" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>` },
-            tea: { bg: 'from-emerald-500/25 to-lime-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 26h32v14a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V26Z" fill="#22c55e"/><ellipse cx="32" cy="26" rx="16" ry="4" fill="#86efac"/><path d="M24 12c0 4 3 5 3 8M32 10c0 4 3 5 3 8M40 12c0 4 3 5 3 8" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>` },
-            rice: { bg: 'from-slate-400/20 to-amber-500/20 border-slate-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 32a16 14 0 0 1 32 0Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><path d="M12 32h40l-5 16a6 6 0 0 1-6 4H23a6 6 0 0 1-6-4l-5-16Z" fill="#ef4444"/></svg>` },
-            sushi: { bg: 'from-orange-500/25 to-rose-500/25 border-orange-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="14" y="30" width="36" height="18" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><path d="M12 30c0-8 9-12 20-12s20 4 20 12H12Z" fill="#f97316"/><rect x="27" y="18" width="10" height="30" rx="2" fill="#1e293b"/></svg>` },
-            egg: { bg: 'from-amber-400/25 to-yellow-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 10c-11 0-18 16-18 28a18 18 0 0 0 36 0c0-12-7-28-18-28Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/><circle cx="32" cy="39" r="8" fill="#f59e0b"/></svg>` },
-            fish: { bg: 'from-cyan-500/25 to-blue-500/25 border-cyan-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M44 32c-6-10-18-13-28-8-3 2-5 5-6 8 1 3 3 6 6 8 10 5 22 2 28-8l10 8V24l-10 8Z" fill="#0ea5e9"/><circle cx="19" cy="30" r="2.5" fill="#fff"/></svg>` },
-            meat: { bg: 'from-rose-500/25 to-amber-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 46l12-12" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/><circle cx="13" cy="47" r="4" fill="#fef3c7"/><ellipse cx="37" cy="27" rx="16" ry="12" transform="rotate(-35 37 27)" fill="#e11d48"/><ellipse cx="38" cy="26" rx="7" ry="4" transform="rotate(-35 38 26)" fill="#fda4af"/></svg>` },
-            veggie: { bg: 'from-orange-500/25 to-emerald-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M42 20c5-5 10-4 10-4s1 5-4 10M38 18c2-6 6-8 6-8s3 4 1 10" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M43 21c5 5 3 12-4 18L16 52l13-23c6-7 13-9 14-8Z" fill="#f97316"/></svg>` },
-            fruit: { bg: 'from-yellow-400/25 to-orange-500/25 border-yellow-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 26c4 18 22 26 38 14-6 4-22 3-38-14Z" fill="#facc15" stroke="#eab308" stroke-width="2"/><circle cx="42" cy="24" r="10" fill="#fb923c"/><path d="M42 14l3-5" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></svg>` },
-            apple: { bg: 'from-red-500/25 to-rose-500/25 border-red-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 19c-7-4-17-1-17 11 0 13 9 23 17 21 8 2 17-8 17-21 0-12-10-15-17-11Z" fill="#ef4444"/><path d="M32 19V11" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/><path d="M32 13c5-4 11-2 11-2s-1 5-6 6" fill="#22c55e"/></svg>` },
-            yummy: { bg: 'from-amber-400/25 to-pink-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="21" fill="#facc15"/><path d="M21 26l4-3 4 3M35 26l4-3 4 3" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M22 36a10 10 0 0 0 20 0Z" fill="#991b1b"/><path d="M33 41a4 5 0 0 1 8 0v4a4 4 0 0 1-8 0Z" fill="#f43f5e"/></svg>` },
-
-            num1: { bg: 'from-blue-500/25 to-indigo-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="40" height="40" rx="12" fill="#3b82f6"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">1</text></svg>` },
-            num2: { bg: 'from-emerald-500/25 to-teal-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="40" height="40" rx="12" fill="#10b981"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">2</text></svg>` },
-            num3: { bg: 'from-amber-500/25 to-orange-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="40" height="40" rx="12" fill="#f59e0b"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">3</text></svg>` },
-            num4: { bg: 'from-purple-500/25 to-violet-500/25 border-purple-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="40" height="40" rx="12" fill="#8b5cf6"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">4</text></svg>` },
-            num5: { bg: 'from-rose-500/25 to-pink-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="40" height="40" rx="12" fill="#f43f5e"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">5</text></svg>` },
-            today: { bg: 'from-emerald-500/25 to-cyan-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="14" width="40" height="38" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M12 22a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v4H12v-4Z" fill="#10b981"/><circle cx="32" cy="39" r="6" fill="#10b981"/></svg>` },
-            tomorrow: { bg: 'from-blue-500/25 to-sky-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="14" width="40" height="38" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M12 22a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v4H12v-4Z" fill="#3b82f6"/><path d="M25 39h14m-5-5 5 5-5 5" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` },
-            yesterday: { bg: 'from-slate-500/25 to-indigo-500/25 border-slate-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="14" width="40" height="38" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M12 22a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v4H12v-4Z" fill="#6366f1"/><path d="M39 39H25m5-5-5 5 5 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` },
-            now: { bg: 'from-amber-500/25 to-rose-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M35 10L17 35h14l-2 19 18-25H33l2-19Z" fill="#f59e0b"/></svg>` },
-            clock: { bg: 'from-teal-500/25 to-cyan-500/25 border-teal-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="21" fill="#f8fafc" stroke="#0d9488" stroke-width="4"/><path d="M32 20v13l9 5" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` },
-
-            me: { bg: 'from-emerald-500/25 to-teal-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="23" r="10" fill="#10b981"/><path d="M15 52c2-11 10-16 17-16s15 5 17 16" fill="#059669"/></svg>` },
-            friends: { bg: 'from-amber-400/25 to-emerald-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="23" cy="24" r="8" fill="#3b82f6"/><path d="M10 50c1-9 7-13 13-13s12 4 13 13" fill="#2563eb"/><circle cx="42" cy="24" r="8" fill="#10b981"/><path d="M29 50c1-9 7-13 13-13s12 4 13 13" fill="#059669"/></svg>` },
-            teacher: { bg: 'from-indigo-500/25 to-blue-500/25 border-indigo-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="14" width="44" height="28" rx="4" fill="#065f46" stroke="#d97706" stroke-width="3"/><circle cx="25" cy="36" r="7" fill="#fbbf24"/><path d="M14 54c1-7 6-10 11-10s10 3 11 10" fill="#3b82f6"/><path d="M36 36l12-12" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/></svg>` },
-            student: { bg: 'from-sky-500/25 to-indigo-500/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 14L10 24l22 10 22-10-22-10Z" fill="#1e293b"/><path d="M18 29v10c0 5 6 9 14 9s14-4 14-9V29" fill="#334155"/><path d="M50 25v14" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>` },
-            family: { bg: 'from-rose-500/25 to-amber-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="20" cy="23" r="7" fill="#3b82f6"/><circle cx="44" cy="23" r="7" fill="#f43f5e"/><circle cx="32" cy="31" r="5.5" fill="#f59e0b"/><path d="M9 50c1-8 6-12 11-12M55 50c-1-8-6-12-11-12M22 50c1-7 5-10 10-10s9 3 10 10" fill="#10b981"/></svg>` },
-            mom: { bg: 'from-pink-500/25 to-rose-500/25 border-pink-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M18 26c0-9 6-15 14-15s14 6 14 15v12H18V26Z" fill="#78350f"/><circle cx="32" cy="26" r="9" fill="#fde68a"/><path d="M16 52c2-10 9-15 16-15s14 5 16 15" fill="#ec4899"/></svg>` },
-            dad: { bg: 'from-blue-500/25 to-slate-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="24" r="10" fill="#fde68a"/><path d="M22 21c2-6 18-6 20 0" fill="#334155"/><path d="M15 52c2-10 10-15 17-15s15 5 17 15" fill="#2563eb"/><path d="M32 37l-2 10 2 3 2-3-2-10Z" fill="#ef4444"/></svg>` },
-            child: { bg: 'from-amber-400/25 to-lime-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="27" r="9" fill="#fde68a"/><path d="M22 21h20l-3-6H25l-3 6Z" fill="#facc15"/><path d="M18 52c2-8 8-12 14-12s12 4 14 12" fill="#38bdf8"/></svg>` },
-
-            cat: { bg: 'from-amber-500/25 to-orange-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 26l4-14 9 8h6l9-8 4 14c3 4 4 8 4 12 0 10-9 16-20 16s-20-6-20-16c0-4 1-8 4-12Z" fill="#fb923c"/><circle cx="25" cy="34" r="2.5" fill="#1e293b"/><circle cx="39" cy="34" r="2.5" fill="#1e293b"/><path d="M30 39h4l-2 2.5Z" fill="#f43f5e"/></svg>` },
-            dog: { bg: 'from-amber-600/25 to-yellow-500/25 border-amber-500/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="15" cy="30" rx="5" ry="11" fill="#92400e"/><ellipse cx="49" cy="30" rx="5" ry="11" fill="#92400e"/><circle cx="32" cy="33" r="16" fill="#d97706"/><circle cx="26" cy="30" r="2.5" fill="#1e293b"/><circle cx="38" cy="30" r="2.5" fill="#1e293b"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="#1e293b"/></svg>` },
-            sakura: { bg: 'from-pink-400/25 to-rose-400/25 border-pink-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><g fill="#f9a8d4"><circle cx="32" cy="17" r="9"/><circle cx="46" cy="27" r="9"/><circle cx="41" cy="44" r="9"/><circle cx="23" cy="44" r="9"/><circle cx="18" cy="27" r="9"/></g><circle cx="32" cy="32" r="5" fill="#be185d"/></svg>` },
-            flower: { bg: 'from-rose-400/25 to-yellow-400/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 34v20" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="16" r="7" fill="#fb7185"/><circle cx="42" cy="24" r="7" fill="#fb7185"/><circle cx="37" cy="35" r="7" fill="#fb7185"/><circle cx="27" cy="35" r="7" fill="#fb7185"/><circle cx="22" cy="24" r="7" fill="#fb7185"/><circle cx="32" cy="26" r="6" fill="#facc15"/></svg>` },
-            mountain: { bg: 'from-blue-500/25 to-slate-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M8 50L27 16l7 11 6-8 16 31H8Z" fill="#2563eb"/><path d="M27 16l-6 11 4 2 3-3 3 3 3-2-7-11Z" fill="#f8fafc"/></svg>` },
-            sea: { bg: 'from-cyan-500/25 to-blue-600/25 border-cyan-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M8 30c6-5 12-5 18 0s12 5 18 0 10-5 12-3v23H8V30Z" fill="#0284c7"/><path d="M8 40c6-4 12-4 18 0s12 4 18 0 10-4 12-2" stroke="#7dd3fc" stroke-width="3" fill="none"/></svg>` },
-            sky: { bg: 'from-sky-400/25 to-indigo-400/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="42" cy="22" r="8" fill="#facc15"/><path d="M18 44h28a9 9 0 0 0 1-18 12 12 0 0 0-23-3 10 10 0 0 0-6 21Z" fill="#f8fafc"/></svg>` },
-            school: { bg: 'from-amber-500/25 to-red-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="26" width="40" height="26" rx="3" fill="#f59e0b"/><path d="M10 26l22-12 22 12H10Z" fill="#dc2626"/><circle cx="32" cy="22" r="4" fill="#fff"/><rect x="28" y="38" width="8" height="14" fill="#78350f"/></svg>` },
-            station: { bg: 'from-emerald-500/25 to-slate-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="14" y="18" width="36" height="32" rx="5" fill="#475569"/><rect x="20" y="12" width="24" height="8" rx="2" fill="#10b981"/><rect x="22" y="32" width="20" height="18" fill="#cbd5e1"/></svg>` },
-            train: { bg: 'from-emerald-500/25 to-blue-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="18" y="10" width="28" height="36" rx="7" fill="#10b981"/><rect x="22" y="16" width="20" height="12" rx="3" fill="#e0f2fe"/><circle cx="24" cy="38" r="2.5" fill="#fef08a"/><circle cx="40" cy="38" r="2.5" fill="#fef08a"/><path d="M22 46l-5 8M42 46l5 8" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/></svg>` },
-            car: { bg: 'from-rose-500/25 to-orange-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 30l5-12h22l5 12h4a4 4 0 0 1 4 4v10H8V34a4 4 0 0 1 4-4h4Z" fill="#ef4444"/><rect x="21" y="21" width="22" height="8" rx="2" fill="#bae6fd"/><circle cx="19" cy="45" r="5" fill="#1e293b"/><circle cx="45" cy="45" r="5" fill="#1e293b"/></svg>` },
-
-            icecream: { bg: 'from-pink-400/25 to-amber-400/25 border-pink-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M22 32l10 24 10-24H22Z" fill="#d97706"/><circle cx="32" cy="24" r="12" fill="#f472b6"/><circle cx="32" cy="11" r="3.5" fill="#ef4444"/></svg>` },
-            cake: { bg: 'from-rose-400/25 to-pink-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="14" y="28" width="36" height="22" rx="5" fill="#fbcfe8"/><path d="M14 28h36v6c-4 3-8 0-12 3s-8 0-12 3-8 0-12-3v-9Z" fill="#f43f5e"/><circle cx="32" cy="22" r="5" fill="#ef4444"/></svg>` },
-            coffee: { bg: 'from-amber-700/25 to-orange-500/25 border-amber-500/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 24h26v16a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12V24Z" fill="#78350f"/><path d="M42 28h5a5 5 0 0 1 0 10h-5" stroke="#92400e" stroke-width="4" fill="none"/><path d="M25 13v6M33 13v6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></svg>` },
-            ramen: { bg: 'from-amber-500/25 to-red-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M12 30h40l-5 16a8 8 0 0 1-8 6H25a8 8 0 0 1-8-6l-5-16Z" fill="#dc2626"/><path d="M16 16h34M16 21h34" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/><path d="M24 21v9M30 21v9M36 21v9" stroke="#fde047" stroke-width="2.5"/></svg>` },
-            curry: { bg: 'from-amber-600/25 to-yellow-500/25 border-amber-500/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="32" cy="38" rx="22" ry="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><path d="M14 38c0-6 8-10 18-10v16c-10 0-18-2-18-6Z" fill="#b45309"/><path d="M32 28c10 0 18 4 18 10s-8 6-18 6V28Z" fill="#f1f5f9"/></svg>` },
-            bread: { bg: 'from-amber-500/25 to-orange-400/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 26a10 10 0 0 1 8-10h20a10 10 0 0 1 8 10c0 3-2 5-3 6v16a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V32c-1-1-3-3-3-6Z" fill="#f59e0b"/><rect x="22" y="24" width="20" height="22" rx="3" fill="#fef3c7"/></svg>` },
-            milk: { bg: 'from-sky-400/25 to-slate-400/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M22 22l5-8h10l5 8v30a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3V22Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/><rect x="22" y="30" width="20" height="12" fill="#38bdf8"/></svg>` },
-            juice: { bg: 'from-orange-500/25 to-yellow-400/25 border-orange-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M36 22l6-10h6" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M20 22h24l-3 30H23l-3-30Z" fill="#fb923c"/><circle cx="43" cy="22" r="6" fill="#facc15"/></svg>` },
-            pizza: { bg: 'from-amber-500/25 to-red-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 12L12 50h40L32 12Z" fill="#facc15"/><path d="M12 50h40" stroke="#d97706" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="32" r="3.5" fill="#ef4444"/><circle cx="37" cy="41" r="3.5" fill="#ef4444"/><circle cx="25" cy="42" r="3" fill="#ef4444"/></svg>` },
-            salad: { bg: 'from-emerald-500/25 to-lime-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="24" cy="26" r="9" fill="#4ade80"/><circle cx="40" cy="26" r="9" fill="#22c55e"/><circle cx="32" cy="22" r="6" fill="#ef4444"/><path d="M12 30h40l-6 18H18l-6-18Z" fill="#38bdf8"/></svg>` },
-            chocolate: { bg: 'from-amber-800/30 to-rose-500/20 border-amber-600/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="18" y="12" width="28" height="40" rx="4" fill="#78350f"/><path d="M18 24h28M18 36h28M32 12v40" stroke="#92400e" stroke-width="2.5"/><path d="M16 32h32v20H16V32Z" fill="#ef4444"/></svg>` },
-            burger: { bg: 'from-amber-500/25 to-orange-600/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M14 28c0-9 8-14 18-14s18 5 18 14H14Z" fill="#f59e0b"/><rect x="12" y="30" width="40" height="4" rx="2" fill="#22c55e"/><rect x="13" y="35" width="38" height="6" rx="3" fill="#78350f"/><rect x="15" y="42" width="34" height="7" rx="3.5" fill="#f59e0b"/></svg>` },
-            dessert: { bg: 'from-pink-400/25 to-amber-300/25 border-pink-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M18 46l6-22h16l6 22H18Z" fill="#facc15"/><path d="M22 24h20l2 6H20l2-6Z" fill="#78350f"/><circle cx="32" cy="18" r="4.5" fill="#ef4444"/></svg>` },
-            menu: { bg: 'from-emerald-500/25 to-teal-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="15" y="10" width="34" height="44" rx="5" fill="#0f766e"/><rect x="21" y="18" width="22" height="4" rx="2" fill="#fde047"/><path d="M21 28h22M21 35h16M21 42h19" stroke="#ccfbf1" stroke-width="3" stroke-linecap="round"/></svg>` },
-
-            phone: { bg: 'from-blue-500/25 to-indigo-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="19" y="8" width="26" height="48" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5"/><rect x="22" y="14" width="20" height="34" rx="2" fill="#38bdf8"/><circle cx="32" cy="52" r="2" fill="#94a3b8"/></svg>` },
-            computer: { bg: 'from-indigo-500/25 to-sky-500/25 border-indigo-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="12" width="44" height="30" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="2.5"/><rect x="14" y="16" width="36" height="22" fill="#38bdf8"/><path d="M26 42h12l2 8H24l2-8Z" fill="#94a3b8"/><path d="M18 50h28" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/></svg>` },
-            camera: { bg: 'from-slate-500/25 to-cyan-500/25 border-slate-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="20" width="44" height="28" rx="6" fill="#334155"/><path d="M22 20l4-6h12l4 6" fill="#475569"/><circle cx="32" cy="34" r="9" fill="#38bdf8" stroke="#e2e8f0" stroke-width="3"/></svg>` },
-            tv: { bg: 'from-purple-500/25 to-blue-500/25 border-purple-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M22 10l10 10 10-10" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="10" y="20" width="44" height="30" rx="5" fill="#1e293b"/><rect x="15" y="25" width="34" height="20" rx="2" fill="#818cf8"/></svg>` },
-            app: { bg: 'from-emerald-500/25 to-blue-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="12" width="17" height="17" rx="5" fill="#10b981"/><rect x="35" y="12" width="17" height="17" rx="5" fill="#3b82f6"/><rect x="12" y="35" width="17" height="17" rx="5" fill="#f59e0b"/><rect x="35" y="35" width="17" height="17" rx="5" fill="#ec4899"/></svg>` },
-            game: { bg: 'from-violet-500/25 to-fuchsia-500/25 border-violet-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="22" width="44" height="22" rx="11" fill="#7c3aed"/><path d="M21 29v8M17 33h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="30" r="2.5" fill="#facc15"/><circle cx="47" cy="35" r="2.5" fill="#4ade80"/></svg>` },
-            internet: { bg: 'from-cyan-500/25 to-blue-500/25 border-cyan-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="20" fill="none" stroke="#0ea5e9" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="9" ry="20" fill="none" stroke="#0ea5e9" stroke-width="3"/><path d="M12 32h40" stroke="#0ea5e9" stroke-width="3"/></svg>` },
-            pen: { bg: 'from-amber-400/25 to-blue-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M43 13l8 8-26 26-10 2 2-10 26-26Z" fill="#3b82f6"/><path d="M39 17l8 8" stroke="#facc15" stroke-width="4"/></svg>` },
-            notebook: { bg: 'from-emerald-400/25 to-teal-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="16" y="10" width="34" height="44" rx="4" fill="#10b981"/><rect x="23" y="18" width="20" height="8" rx="2" fill="#fff"/><path d="M13 18h6M13 28h6M13 38h6M13 46h6" stroke="#334155" stroke-width="3" stroke-linecap="round"/></svg>` },
-            door: { bg: 'from-amber-700/25 to-amber-500/25 border-amber-500/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="18" y="10" width="28" height="44" rx="3" fill="#b45309"/><circle cx="40" cy="33" r="2.5" fill="#facc15"/></svg>` },
-            bed: { bg: 'from-indigo-400/25 to-sky-400/25 border-indigo-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M12 22v26M52 32v16" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><rect x="12" y="34" width="40" height="8" rx="2" fill="#38bdf8"/><rect x="15" y="27" width="12" height="7" rx="3" fill="#f8fafc"/></svg>` },
-
-            taxi: { bg: 'from-yellow-400/25 to-amber-500/25 border-yellow-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="26" y="13" width="12" height="5" rx="2" fill="#1e293b"/><path d="M16 30l5-12h22l5 12h4a4 4 0 0 1 4 4v10H8V34a4 4 0 0 1 4-4h4Z" fill="#facc15"/><circle cx="19" cy="45" r="5" fill="#1e293b"/><circle cx="45" cy="45" r="5" fill="#1e293b"/></svg>` },
-            bus: { bg: 'from-emerald-500/25 to-lime-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="14" y="12" width="36" height="34" rx="6" fill="#22c55e"/><rect x="18" y="18" width="28" height="12" rx="2" fill="#e0f2fe"/><circle cx="22" cy="39" r="2.5" fill="#fef08a"/><circle cx="42" cy="39" r="2.5" fill="#fef08a"/><rect x="19" y="46" width="5" height="5" fill="#1e293b"/><rect x="40" y="46" width="5" height="5" fill="#1e293b"/></svg>` },
-            hotel: { bg: 'from-blue-500/25 to-indigo-500/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="16" y="10" width="32" height="44" rx="3" fill="#3b82f6"/><path d="M23 18h5v5h-5zm13 0h5v5h-5zM23 28h5v5h-5zm13 0h5v5h-5z" fill="#fef08a"/><rect x="27" y="42" width="10" height="12" fill="#1e3a8a"/></svg>` },
-            konbini: { bg: 'from-orange-500/25 to-emerald-500/25 border-orange-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="12" y="24" width="40" height="28" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><path d="M10 18h44v7H10z" fill="#f97316"/><path d="M10 25h44v4H10z" fill="#10b981"/><rect x="26" y="36" width="12" height="16" fill="#38bdf8"/></svg>` },
-            restaurant: { bg: 'from-rose-500/25 to-amber-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M21 12v14M25 12v14M29 12v14M25 26v26" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/><path d="M41 12c4 0 6 5 6 11s-2 9-6 9v20" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>` },
-            supermarket: { bg: 'from-emerald-500/25 to-cyan-500/25 border-emerald-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M10 16h7l5 22h24l5-15H20" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="24" cy="46" r="4" fill="#0f172a"/><circle cx="44" cy="46" r="4" fill="#0f172a"/></svg>` },
-            toilet: { bg: 'from-sky-500/25 to-rose-500/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="21" cy="18" r="5" fill="#3b82f6"/><path d="M15 26h12v13h-3v11h-6V39h-3V26Z" fill="#3b82f6"/><circle cx="43" cy="18" r="5" fill="#f43f5e"/><path d="M38 26h10l3 14h-5v10h-6V40h-5l3-14Z" fill="#f43f5e"/></svg>` },
-            passport: { bg: 'from-red-600/25 to-amber-500/25 border-red-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="17" y="10" width="30" height="44" rx="4" fill="#b91c1c"/><circle cx="32" cy="29" r="8" fill="none" stroke="#facc15" stroke-width="2.5"/><path d="M24 44h16" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/></svg>` },
-            thailand: { bg: 'from-red-500/25 via-slate-200/20 to-blue-600/25 border-blue-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="16" width="44" height="32" rx="4" fill="#ef4444"/><rect x="10" y="21" width="44" height="22" fill="#f8fafc"/><rect x="10" y="26" width="44" height="12" fill="#1d4ed8"/></svg>` },
-            tower: { bg: 'from-orange-500/25 to-red-500/25 border-orange-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M32 8l-4 18-12 26h8l8-14 8 14h8L36 26 32 8Z" fill="#f97316"/><path d="M22 36h20M26 24h12" stroke="#f8fafc" stroke-width="3"/></svg>` },
-
-            sports: { bg: 'from-amber-500/25 to-emerald-500/25 border-amber-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M20 14h24v12a12 12 0 0 1-24 0V14Z" fill="#facc15"/><path d="M32 38v10M22 48h20" stroke="#d97706" stroke-width="4" stroke-linecap="round"/></svg>` },
-            tennis: { bg: 'from-lime-400/25 to-emerald-500/25 border-lime-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="20" fill="#a3e635"/><path d="M18 18c8 8 8 20 0 28M46 18c-8 8-8 20 0 28" stroke="#f8fafc" stroke-width="3" fill="none"/></svg>` },
-            soccer: { bg: 'from-slate-400/25 to-emerald-500/25 border-slate-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="20" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/><polygon points="32,23 39,28 36,36 28,36 25,28" fill="#1e293b"/></svg>` },
-            karaoke: { bg: 'from-fuchsia-500/25 to-indigo-500/25 border-fuchsia-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="38" cy="24" r="10" fill="#94a3b8"/><path d="M31 31L16 46l4 4 15-15" fill="#ec4899"/><path d="M29 15l18 18" stroke="#475569" stroke-width="2.5"/></svg>` },
-            drama: { bg: 'from-rose-500/25 to-purple-500/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="10" y="16" width="44" height="32" rx="5" fill="#1e293b"/><path d="M10 16h44v8H10z" fill="#f43f5e"/><polygon points="28,30 28,42 39,36" fill="#facc15"/></svg>` },
-            shirt: { bg: 'from-sky-400/25 to-blue-500/25 border-sky-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M22 14l10 5 10-5 12 8-5 10-6-3v23H21V29l-6 3-5-10 12-8Z" fill="#38bdf8"/></svg>` },
-            gift: { bg: 'from-rose-500/25 to-amber-400/25 border-rose-400/35', svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><rect x="14" y="26" width="36" height="26" rx="4" fill="#f43f5e"/><rect x="11" y="20" width="42" height="8" rx="3" fill="#fb7185"/><rect x="29" y="20" width="6" height="32" fill="#facc15"/><path d="M32 20c-6-8-13-4-9 0h18c4-4-3-8-9 0Z" fill="#facc15"/></svg>` }
-        };
-
-        function getVocabArtworkHTML(picKey) {
-            const art = VOCAB_ART[picKey] || {
-                bg: 'from-emerald-500/20 to-blue-500/20 border-emerald-400/30',
-                svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="32" r="20" fill="#10b981"/><text x="32" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">あ</text></svg>`
-            };
-            return `
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${art.bg} border flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
-                    ${art.svg}
-                </div>
-            `;
-        }
 
         // =====================================================================
         // 3. STATE MANAGEMENT
@@ -1362,264 +1415,235 @@
         let quizStreak = 0;
         let quizLocked = false;
 
-        // =====================================================================
-        // 4. SPEECH SYNTHESIS (ja-JP WITH GRACEFUL FALLBACK)
-        // =====================================================================
-        let cachedJpVoice = null;
-
-        function refreshJpVoice() {
-            try {
-                if ('speechSynthesis' in window) {
-                    const voices = window.speechSynthesis.getVoices();
-                    cachedJpVoice = voices.find(v => v.lang === 'ja-JP' || v.lang === 'ja_JP') ||
-                                    voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja')) ||
-                                    null;
-                }
-            } catch (e) {}
-        }
-
-        try {
-            if ('speechSynthesis' in window) {
-                refreshJpVoice();
-                window.speechSynthesis.onvoiceschanged = refreshJpVoice;
-            }
-        } catch (e) {}
-
-        function speakJP(text, pulseEl) {
-            if (pulseEl) {
-                pulseEl.classList.remove('speaking-pulse');
-                void pulseEl.offsetWidth;
-                pulseEl.classList.add('speaking-pulse');
-            }
-            try {
-                if (!text || !('speechSynthesis' in window)) return;
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'ja-JP';
-                if (cachedJpVoice) utter.voice = cachedJpVoice;
-                utter.rate = 0.9;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
-        }
+        // Writing Canvas State
+        let writeChars = [];
+        let writeIdx = 0;
+        let showWriteGuide = true;
+        let showStrokeNumbers = true;
+        let isDrawing = false;
+        let lastPoint = null;
+        let strokePaths = [];
+        let currentStroke = [];
+        let canvasSetupDone = false;
 
         // =====================================================================
-        // 5. THEME TOGGLE (DARK / LIGHT SAVED IN LOCALSTORAGE)
+        // 3B. STROKE ORDER DATABASE (46 HIRAGANA + 46 KATAKANA + AUTO DAKUTEN)
         // =====================================================================
-        function applySavedTheme() {
-            let isDark = true;
-            try {
-                const saved = localStorage.getItem('kana_master_theme');
-                if (saved === 'light') isDark = false;
-            } catch (e) {}
-            document.documentElement.classList.toggle('dark', isDark);
-            const metaTheme = document.getElementById('meta-theme-color');
-            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#f8fafc');
-        }
+        const STROKE_DATA = {
+            // --- HIRAGANA (46 BASIC) ---
+            'あ': { strokes: [{ x: 24, y: 27, dir: '→' }, { x: 47, y: 15, dir: '↓' }, { x: 64, y: 40, dir: '↙' }], hint: '1. ขีดนอนซ้าย→ขวา | 2. เส้นตั้งโค้งลง | 3. ลากวนเป็นวงโค้ง' },
+            'い': { strokes: [{ x: 28, y: 26, dir: '↓' }, { x: 66, y: 31, dir: '↘' }], hint: '1. เส้นโค้งซ้ายตวัดขึ้นเล็กน้อย | 2. เส้นสั้นขวาเฉียงลง' },
+            'う': { strokes: [{ x: 42, y: 16, dir: '↘' }, { x: 30, y: 39, dir: '↷' }], hint: '1. ขีดสั้นด้านบน | 2. ลากโค้งจากซ้ายไปขวาแล้วตวัดลงล่าง' },
+            'え': { strokes: [{ x: 38, y: 17, dir: '↘' }, { x: 25, y: 37, dir: '→' }], hint: '1. ขีดสั้นด้านบน | 2. ลากขวางเฉียงลงแล้วตวัดโค้งเป็นคลื่น' },
+            'お': { strokes: [{ x: 22, y: 30, dir: '→' }, { x: 41, y: 16, dir: '↓' }, { x: 70, y: 26, dir: '↘' }], hint: '1. ขีดนอนบน | 2. เส้นตั้งม้วนห่วงใหญ่ | 3. จุดขวาบน' },
 
-        function toggleTheme() {
-            const isDark = !document.documentElement.classList.contains('dark');
-            document.documentElement.classList.toggle('dark', isDark);
-            const metaTheme = document.getElementById('meta-theme-color');
-            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#f8fafc');
-            try {
-                localStorage.setItem('kana_master_theme', isDark ? 'dark' : 'light');
-            } catch (e) {}
-        }
+            'か': { strokes: [{ x: 21, y: 35, dir: '→' }, { x: 47, y: 18, dir: '↙' }, { x: 69, y: 30, dir: '↘' }], hint: '1. ลากขวางหักมุมลงตวัดขึ้น | 2. เส้นเฉียงตัดซ้าย | 3. ขีดขวาบน' },
+            'き': { strokes: [{ x: 26, y: 28, dir: '→' }, { x: 24, y: 44, dir: '→' }, { x: 43, y: 15, dir: '↘' }, { x: 31, y: 66, dir: '↷' }], hint: '1-2. ขีดนอนบน-ล่าง | 3. เส้นเฉียงตัดลง | 4. โค้งฐานด้านล่าง' },
+            'く': { strokes: [{ x: 56, y: 18, dir: '↙' }], hint: '1. ลากเฉียงซ้ายหักมุมเฉียงขวาลงในเส้นเดียว' },
+            'け': { strokes: [{ x: 26, y: 22, dir: '↓' }, { x: 48, y: 35, dir: '→' }, { x: 66, y: 18, dir: '↓' }], hint: '1. เส้นตั้งซ้าย | 2. ขีดนอนขวา | 3. เส้นตั้งขวาโค้งลงซ้าย' },
+            'こ': { strokes: [{ x: 31, y: 28, dir: '→' }, { x: 28, y: 64, dir: '↷' }], hint: '1. เส้นโค้งสั้นด้านบน | 2. เส้นโค้งฐานด้านล่างซ้าย→ขวา' },
 
-        // =====================================================================
-        // 6. NAVIGATION, HEADER SWITCHER & MOBILE 3-BAR DROPDOWN
-        // =====================================================================
-        function goHome() {
-            activeScript = null;
-            closeMobileDropdown();
-            document.getElementById('landing-header').classList.remove('hidden');
-            document.getElementById('app-header').classList.add('hidden');
-            document.getElementById('landing-view').classList.remove('hidden');
-            document.getElementById('workspace-view').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+            'さ': { strokes: [{ x: 25, y: 32, dir: '→' }, { x: 44, y: 16, dir: '↘' }, { x: 31, y: 66, dir: '↷' }], hint: '1. ขีดนอน | 2. เส้นเฉียงตัดลง | 3. เส้นโค้งฐานด้านล่าง' },
+            'し': { strokes: [{ x: 36, y: 20, dir: '↓' }], hint: '1. ลากตรงลงแล้วโค้งขึ้นทางขวาเหมือนเบ็ดตกปลา' },
+            'す': { strokes: [{ x: 21, y: 30, dir: '→' }, { x: 53, y: 15, dir: '↓' }], hint: '1. ขีดนอนซ้าย→ขวา | 2. เส้นตั้งม้วนห่วงตรงกลางแล้วตวัดลง' },
+            'せ': { strokes: [{ x: 20, y: 42, dir: '→' }, { x: 64, y: 20, dir: '↓' }, { x: 36, y: 22, dir: '↓' }], hint: '1. ขีดนอนยาว | 2. เส้นตั้งขวาตวัดขึ้น | 3. เส้นตั้งซ้ายหักโค้งขวา' },
+            'そ': { strokes: [{ x: 33, y: 21, dir: '→' }], hint: '1. ลากซิกแซกด้านบนแล้วโค้งเป็นตัว C ด้านล่างในเส้นเดียว' },
 
-        function enterMode(script) {
-            activeScript = script;
-            document.getElementById('landing-header').classList.add('hidden');
-            document.getElementById('app-header').classList.remove('hidden');
-            document.getElementById('landing-view').classList.add('hidden');
-            document.getElementById('workspace-view').classList.remove('hidden');
-            updateScriptUI();
-            switchTab(activeTab || 'chart');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+            'た': { strokes: [{ x: 22, y: 30, dir: '→' }, { x: 42, y: 16, dir: '↙' }, { x: 53, y: 44, dir: '→' }, { x: 51, y: 67, dir: '↷' }], hint: '1. ขีดนอน | 2. เส้นเฉียงซ้าย | 3-4. ขีดคู่ด้านขวาเหมือน こ' },
+            'ち': { strokes: [{ x: 24, y: 29, dir: '→' }, { x: 47, y: 16, dir: '↓' }], hint: '1. ขีดนอนบน | 2. ลากลงแล้วโค้งวงใหญ่ไปทางขวาคล้ายเลข 5' },
+            'つ': { strokes: [{ x: 21, y: 36, dir: '↷' }], hint: '1. ลากโค้งจากซ้ายขึ้นขวาแล้ววนลงล่างในเส้นเดียว' },
+            'て': { strokes: [{ x: 22, y: 28, dir: '→' }], hint: '1. ลากจากซ้ายไปขวาแล้วหักโค้งกลับเป็นรูปตัว C' },
+            'と': { strokes: [{ x: 36, y: 19, dir: '↘' }, { x: 66, y: 33, dir: '↙' }], hint: '1. เส้นเฉียงซ้ายบน | 2. ลากจากขวาบนโค้งเป็นฐานด้านล่าง' },
 
-        function switchScript(script) {
-            if (!activeScript) {
-                enterMode(script);
-                return;
+            'な': { strokes: [{ x: 21, y: 29, dir: '→' }, { x: 38, y: 16, dir: '↙' }, { x: 63, y: 31, dir: '↘' }, { x: 55, y: 46, dir: '↓' }], hint: '1. ขีดนอน | 2. เส้นเฉียงซ้าย | 3. จุดขวาบน | 4. ลากลงม้วนปม' },
+            'に': { strokes: [{ x: 26, y: 22, dir: '↓' }, { x: 48, y: 32, dir: '→' }, { x: 46, y: 65, dir: '↷' }], hint: '1. เส้นตั้งซ้าย | 2. ขีดนอนบนขวา | 3. เส้นโค้งล่างขวา' },
+            'ぬ': { strokes: [{ x: 26, y: 26, dir: '↘' }, { x: 54, y: 20, dir: '↙' }], hint: '1. เส้นเฉียงซ้าย | 2. ลากตัดขวางแล้ววนห่วงใหญ่และห่วงเล็กปลาย' },
+            'ね': { strokes: [{ x: 32, y: 16, dir: '↓' }, { x: 20, y: 34, dir: '→' }], hint: '1. เส้นตั้งซ้าย | 2. ลากซิกแซกข้ามเส้นตั้งแล้วโค้งม้วนห่วง' },
+            'の': { strokes: [{ x: 52, y: 26, dir: '↙' }], hint: '1. ลากโค้งจากตรงกลางลงซ้ายแล้ววนรอบเป็นวงกลมในเส้นเดียว' },
+
+            'は': { strokes: [{ x: 25, y: 20, dir: '↓' }, { x: 45, y: 34, dir: '→' }, { x: 63, y: 18, dir: '↓' }], hint: '1. เส้นตั้งซ้าย | 2. ขีดนอนขวา | 3. เส้นตั้งขวาลงม้วนห่วง' },
+            'ひ': { strokes: [{ x: 23, y: 27, dir: '→' }], hint: '1. ลากขีดสั้นซ้าย โค้งลงเป็นตัวยู U แล้วตวัดเฉียงลงขวา' },
+            'ふ': { strokes: [{ x: 43, y: 16, dir: '↘' }, { x: 44, y: 36, dir: '↓' }, { x: 20, y: 54, dir: '↙' }, { x: 72, y: 50, dir: '↘' }], hint: '1. จุดบน | 2. เส้นโค้งกลาง | 3. จุดซ้าย | 4. จุดขวา' },
+            'へ': { strokes: [{ x: 18, y: 52, dir: '↗' }], hint: '1. ลากเฉียงขึ้นยอดแหลมแล้วลากยาวเฉียงลงขวาในเส้นเดียว' },
+            'ほ': { strokes: [{ x: 24, y: 20, dir: '↓' }, { x: 44, y: 25, dir: '→' }, { x: 44, y: 41, dir: '→' }, { x: 62, y: 26, dir: '↓' }], hint: '1. เส้นตั้งซ้าย | 2-3. ขีดนอนบน-ล่าง | 4. เส้นตั้งขวาม้วนห่วง' },
+
+            'ま': { strokes: [{ x: 25, y: 28, dir: '→' }, { x: 27, y: 45, dir: '→' }, { x: 51, y: 15, dir: '↓' }], hint: '1. ขีดนอนบน | 2. ขีดนอนล่าง | 3. เส้นตั้งตัดลงแล้วม้วนห่วง' },
+            'み': { strokes: [{ x: 26, y: 24, dir: '→' }, { x: 70, y: 42, dir: '↙' }], hint: '1. ลากขวางหักลงม้วนห่วงเป็นหางขวา | 2. เส้นเฉียงตัดด้านขวา' },
+            'む': { strokes: [{ x: 22, y: 31, dir: '→' }, { x: 42, y: 16, dir: '↓' }, { x: 69, y: 32, dir: '↘' }], hint: '1. ขีดนอน | 2. เส้นตั้งม้วนห่วงโค้งขึ้นขวา | 3. จุดขวาบน' },
+            'め': { strokes: [{ x: 27, y: 26, dir: '↘' }, { x: 55, y: 20, dir: '↙' }], hint: '1. เส้นเฉียงซ้าย | 2. ลากตัดลงซ้ายแล้วโค้งวงใหญ่เปิดปลาย' },
+            'も': { strokes: [{ x: 45, y: 16, dir: '↓' }, { x: 27, y: 33, dir: '→' }, { x: 25, y: 50, dir: '→' }], hint: '1. เส้นตั้งโค้งงอฐาน | 2. ขีดนอนบน | 3. ขีดนอนล่าง' },
+
+            'や': { strokes: [{ x: 20, y: 42, dir: '↗' }, { x: 52, y: 18, dir: '↘' }, { x: 35, y: 23, dir: '↘' }], hint: '1. ลากเฉียงขึ้นโค้งขวาลง | 2. จุดขวาบน | 3. เส้นเฉียงยาวตัดลง' },
+            'ゆ': { strokes: [{ x: 24, y: 24, dir: '↓' }, { x: 56, y: 17, dir: '↓' }], hint: '1. เส้นตั้งซ้ายโค้งวงใหญ่รอบขวา | 2. เส้นตั้งตรงกลางตวัดซ้าย' },
+            'よ': { strokes: [{ x: 51, y: 33, dir: '→' }, { x: 48, y: 16, dir: '↓' }], hint: '1. ขีดนอนสั้นด้านขวา | 2. เส้นตั้งลากลงม้วนห่วงฐาน' },
+
+            'ら': { strokes: [{ x: 41, y: 16, dir: '↘' }, { x: 32, y: 33, dir: '↓' }], hint: '1. ขีดสั้นด้านบน | 2. ลากลงแล้วโค้งเป็นตัวเลข 5 ด้านล่าง' },
+            'り': { strokes: [{ x: 32, y: 21, dir: '↓' }, { x: 64, y: 20, dir: '↓' }], hint: '1. เส้นตั้งซ้ายตวัดขึ้น | 2. เส้นตั้งขวายาวโค้งลงซ้าย' },
+            'る': { strokes: [{ x: 30, y: 21, dir: '→' }], hint: '1. ลากเหมือนเลข 3 แล้วม้วนห่วงกลมเล็กตรงปลายในเส้นเดียว' },
+            'れ': { strokes: [{ x: 33, y: 16, dir: '↓' }, { x: 20, y: 35, dir: '→' }], hint: '1. เส้นตั้งซ้าย | 2. ลากซิกแซกข้ามเส้นตั้งแล้วตวัดขึ้นขวา' },
+            'ろ': { strokes: [{ x: 30, y: 21, dir: '→' }], hint: '1. ลากซิกแซกด้านบนแล้วโค้งลงล่างคล้ายเลข 3 (ไม่มีห่วง)' },
+
+            'わ': { strokes: [{ x: 33, y: 16, dir: '↓' }, { x: 20, y: 35, dir: '→' }], hint: '1. เส้นตั้งซ้าย | 2. ลากซิกแซกข้ามเส้นตั้งแล้วโค้งวงใหญ่ลงล่าง' },
+            'を': { strokes: [{ x: 24, y: 27, dir: '→' }, { x: 45, y: 16, dir: '↙' }, { x: 67, y: 42, dir: '↙' }], hint: '1. ขีดนอน | 2. เส้นเฉียงหักมุมขวา | 3. เส้นโค้ง C ด้านล่าง' },
+            'ん': { strokes: [{ x: 49, y: 18, dir: '↙' }], hint: '1. ลากเฉียงลงซ้ายแล้วโค้งขึ้นลงคล้ายตัว h ในเส้นเดียว' },
+
+            // --- KATAKANA (46 BASIC) ---
+            'ア': { strokes: [{ x: 22, y: 24, dir: '→' }, { x: 49, y: 38, dir: '↙' }], hint: '1. ขีดนอนบนหักเฉียงซ้าย | 2. เส้นตั้งโค้งลงซ้าย' },
+            'イ': { strokes: [{ x: 63, y: 18, dir: '↙' }, { x: 50, y: 38, dir: '↓' }], hint: '1. เส้นเฉียงยาวบน→ซ้าย | 2. เส้นตั้งตรงลงล่าง' },
+            'ウ': { strokes: [{ x: 49, y: 14, dir: '↓' }, { x: 25, y: 29, dir: '↓' }, { x: 27, y: 29, dir: '→' }], hint: '1. ขีดตั้งบน | 2. ขีดตั้งซ้าย | 3. ขีดนอนหักเฉียงซ้าย' },
+            'エ': { strokes: [{ x: 27, y: 27, dir: '→' }, { x: 49, y: 28, dir: '↓' }, { x: 20, y: 69, dir: '→' }], hint: '1. ขีดนอนบน | 2. เส้นตั้งกลาง | 3. ขีดนอนฐานยาว' },
+            'オ': { strokes: [{ x: 21, y: 33, dir: '→' }, { x: 53, y: 16, dir: '↓' }, { x: 51, y: 35, dir: '↙' }], hint: '1. ขีดนอน | 2. เส้นตั้งตวัดซ้าย | 3. เส้นเฉียงซ้าย' },
+
+            'カ': { strokes: [{ x: 23, y: 35, dir: '→' }, { x: 51, y: 17, dir: '↙' }], hint: '1. ขีดนอนหักมุมลงตวัดซ้าย | 2. เส้นเฉียงโค้งซ้าย' },
+            'キ': { strokes: [{ x: 25, y: 32, dir: '→' }, { x: 21, y: 51, dir: '→' }, { x: 44, y: 16, dir: '↘' }], hint: '1. ขีดนอนบน | 2. ขีดนอนล่าง | 3. เส้นเฉียงตัดลง' },
+            'ク': { strokes: [{ x: 43, y: 17, dir: '↙' }, { x: 41, y: 27, dir: '→' }], hint: '1. เส้นเฉียงซ้ายสั้น | 2. ขีดนอนหักเฉียงยาวลงซ้าย' },
+            'ケ': { strokes: [{ x: 40, y: 17, dir: '↙' }, { x: 35, y: 34, dir: '→' }, { x: 56, y: 35, dir: '↙' }], hint: '1. เส้นเฉียงซ้าย | 2. ขีดนอนขวา | 3. เส้นโค้งลงซ้าย' },
+            'コ': { strokes: [{ x: 26, y: 27, dir: '→' }, { x: 25, y: 67, dir: '→' }], hint: '1. ขีดนอนบนหักมุมตั้งลง | 2. ขีดนอนฐานซ้าย→ขวา' },
+
+            'サ': { strokes: [{ x: 20, y: 36, dir: '→' }, { x: 37, y: 20, dir: '↓' }, { x: 61, y: 17, dir: '↓' }], hint: '1. ขีดนอน | 2. เส้นตั้งซ้าย | 3. เส้นตั้งขวาโค้งลงซ้าย' },
+            'シ': { strokes: [{ x: 31, y: 22, dir: '↘' }, { x: 23, y: 41, dir: '↘' }, { x: 29, y: 74, dir: '↗' }], hint: '1. จุดบน | 2. จุดล่าง | 3. ลากตวัดขึ้นจากล่างซ้าย→บนขวา' },
+            'ス': { strokes: [{ x: 26, y: 25, dir: '→' }, { x: 52, y: 50, dir: '↘' }], hint: '1. ขีดนอนหักเฉียงยาวลงซ้าย | 2. ขีดเฉียงแยกขวา' },
+            'セ': { strokes: [{ x: 20, y: 41, dir: '→' }, { x: 38, y: 19, dir: '↓' }], hint: '1. ขีดนอนหักเฉียงซ้าย | 2. เส้นตั้งหักมุมนอนไปขวา' },
+            'ソ': { strokes: [{ x: 29, y: 23, dir: '↘' }, { x: 69, y: 22, dir: '↙' }], hint: '1. จุดซ้ายบน | 2. ลากเฉียงลงจากขวาบน→ซ้ายล่าง' },
+
+            'タ': { strokes: [{ x: 43, y: 17, dir: '↙' }, { x: 41, y: 27, dir: '→' }, { x: 36, y: 41, dir: '↘' }], hint: '1. เส้นเฉียงซ้าย | 2. ขีดนอนหักเฉียงลง | 3. จุดตรงกลาง' },
+            'チ': { strokes: [{ x: 63, y: 18, dir: '↙' }, { x: 20, y: 43, dir: '→' }, { x: 50, y: 26, dir: '↓' }], hint: '1. ขีดเฉียงบน | 2. ขีดนอนกลาง | 3. เส้นตั้งโค้งลงซ้าย' },
+            'ツ': { strokes: [{ x: 24, y: 24, dir: '↘' }, { x: 44, y: 20, dir: '↘' }, { x: 72, y: 23, dir: '↙' }], hint: '1. จุดซ้าย | 2. จุดกลาง | 3. ลากเฉียงลงจากขวาบน→ซ้ายล่าง' },
+            'テ': { strokes: [{ x: 28, y: 23, dir: '→' }, { x: 20, y: 41, dir: '→' }, { x: 50, y: 42, dir: '↓' }], hint: '1. ขีดนอนสั้นบน | 2. ขีดนอนยาวกลาง | 3. เส้นตั้งโค้งซ้าย' },
+            'ト': { strokes: [{ x: 41, y: 17, dir: '↓' }, { x: 44, y: 40, dir: '↘' }], hint: '1. เส้นตั้งตรงลงล่าง | 2. ขีดเฉียงแยกออกไปทางขวา' },
+
+            'ナ': { strokes: [{ x: 20, y: 37, dir: '→' }, { x: 51, y: 17, dir: '↓' }], hint: '1. ขีดนอนซ้าย→ขวา | 2. เส้นตั้งโค้งลงไปทางซ้าย' },
+            'ニ': { strokes: [{ x: 28, y: 32, dir: '→' }, { x: 20, y: 65, dir: '→' }], hint: '1. ขีดนอนบนสั้น | 2. ขีดนอนล่างยาว' },
+            'ヌ': { strokes: [{ x: 26, y: 24, dir: '→' }, { x: 34, y: 40, dir: '↘' }], hint: '1. ขีดนอนหักเฉียงยาวลงซ้าย | 2. เส้นเฉียงตัดขวาง' },
+            'ネ': { strokes: [{ x: 46, y: 15, dir: '↘' }, { x: 24, y: 32, dir: '→' }, { x: 50, y: 45, dir: '↓' }, { x: 53, y: 46, dir: '↘' }], hint: '1. จุดบน | 2. ขีดนอนหักเฉียงซ้าย | 3. เส้นตั้งลง | 4. ขีดเฉียงขวา' },
+            'ノ': { strokes: [{ x: 64, y: 20, dir: '↙' }], hint: '1. ลากเฉียงโค้งจากขวาบนลงซ้ายล่างในเส้นเดียว' },
+
+            'ハ': { strokes: [{ x: 37, y: 28, dir: '↙' }, { x: 59, y: 27, dir: '↘' }], hint: '1. เส้นเฉียงซ้ายลง | 2. เส้นเฉียงขวาลง' },
+            'ヒ': { strokes: [{ x: 31, y: 41, dir: '↗' }, { x: 29, y: 20, dir: '↓' }], hint: '1. ขีดนอนขวา | 2. เส้นตั้งซ้ายหักมุมนอนไปขวา' },
+            'フ': { strokes: [{ x: 24, y: 26, dir: '→' }], hint: '1. ขีดนอนบนหักมุมเฉียงโค้งลงซ้ายในเส้นเดียว' },
+            'ヘ': { strokes: [{ x: 18, y: 52, dir: '↗' }], hint: '1. ลากเฉียงขึ้นยอดแหลมแล้วลากยาวเฉียงลงขวาในเส้นเดียว' },
+            'ホ': { strokes: [{ x: 21, y: 33, dir: '→' }, { x: 50, y: 16, dir: '↓' }, { x: 33, y: 48, dir: '↙' }, { x: 65, y: 47, dir: '↘' }], hint: '1. ขีดนอน | 2. เส้นตั้งตวัดขึ้น | 3. ขีดซ้ายล่าง | 4. ขีดขวาล่าง' },
+
+            'マ': { strokes: [{ x: 22, y: 28, dir: '→' }, { x: 42, y: 50, dir: '↘' }], hint: '1. ขีดนอนบนหักเฉียงลงซ้าย | 2. ขีดเฉียงสั้นด้านล่าง' },
+            'ミ': { strokes: [{ x: 32, y: 21, dir: '↘' }, { x: 30, y: 42, dir: '↘' }, { x: 27, y: 63, dir: '↘' }], hint: '1. ขีดเฉียงบน | 2. ขีดเฉียงกลาง | 3. ขีดเฉียงล่าง' },
+            'ム': { strokes: [{ x: 49, y: 20, dir: '↙' }, { x: 57, y: 48, dir: '↘' }], hint: '1. ลากเฉียงซ้ายหักนอนไปขวา | 2. ขีดเฉียงปิดมุมขวา' },
+            'メ': { strokes: [{ x: 62, y: 20, dir: '↙' }, { x: 34, y: 35, dir: '↘' }], hint: '1. เส้นเฉียงยาวขวา→ซ้าย | 2. เส้นเฉียงสั้นตัดตรงกลาง' },
+            'モ': { strokes: [{ x: 27, y: 26, dir: '→' }, { x: 21, y: 45, dir: '→' }, { x: 46, y: 27, dir: '↓' }], hint: '1. ขีดนอนบน | 2. ขีดนอนล่าง | 3. เส้นตั้งหักโค้งไปขวา' },
+
+            'ヤ': { strokes: [{ x: 20, y: 41, dir: '↗' }, { x: 38, y: 18, dir: '↘' }], hint: '1. ลากเฉียงขึ้นหักเฉียงลงซ้าย | 2. เส้นเฉียงตัดลงล่าง' },
+            'ユ': { strokes: [{ x: 28, y: 28, dir: '→' }, { x: 20, y: 68, dir: '→' }], hint: '1. ขีดนอนบนหักตั้งลง | 2. ขีดนอนฐานยาวซ้าย→ขวา' },
+            'ヨ': { strokes: [{ x: 26, y: 25, dir: '→' }, { x: 26, y: 46, dir: '→' }, { x: 24, y: 68, dir: '→' }], hint: '1. ขีดนอนบนหักตั้งลง | 2. ขีดนอนกลาง | 3. ขีดนอนฐาน' },
+
+            'ラ': { strokes: [{ x: 31, y: 21, dir: '→' }, { x: 24, y: 38, dir: '→' }], hint: '1. ขีดนอนสั้นบน | 2. ขีดนอนหักเฉียงโค้งลงซ้าย' },
+            'リ': { strokes: [{ x: 33, y: 22, dir: '↓' }, { x: 63, y: 19, dir: '↓' }], hint: '1. เส้นตั้งซ้ายสั้น | 2. เส้นตั้งขวายาวโค้งลงซ้าย' },
+            'ル': { strokes: [{ x: 36, y: 24, dir: '↓' }, { x: 56, y: 20, dir: '↓' }], hint: '1. เส้นตั้งซ้ายโค้งลง | 2. เส้นตั้งขวาหักตวัดขึ้นขวา' },
+            'レ': { strokes: [{ x: 34, y: 21, dir: '↓' }], hint: '1. ลากตรงลงแล้วตวัดเฉียงขึ้นขวาในเส้นเดียว' },
+            'ロ': { strokes: [{ x: 26, y: 28, dir: '↓' }, { x: 28, y: 28, dir: '→' }, { x: 30, y: 68, dir: '→' }], hint: '1. เส้นตั้งซ้าย | 2. ขีดนอนบนหักตั้งขวา | 3. ขีดนอนปิดฐาน' },
+
+            'ワ': { strokes: [{ x: 26, y: 25, dir: '↓' }, { x: 28, y: 25, dir: '→' }], hint: '1. เส้นตั้งซ้ายสั้น | 2. ขีดนอนบนหักโค้งลงซ้าย' },
+            'ヲ': { strokes: [{ x: 25, y: 24, dir: '→' }, { x: 27, y: 43, dir: '→' }, { x: 66, y: 25, dir: '↙' }], hint: '1. ขีดนอนบน | 2. ขีดนอนกลาง | 3. เส้นเฉียงโค้งลงซ้าย' },
+            'ン': { strokes: [{ x: 27, y: 25, dir: '↘' }, { x: 27, y: 73, dir: '↗' }], hint: '1. จุดซ้ายบน | 2. ลากตวัดขึ้นจากล่างซ้าย→บนขวา' }
+        };
+
+        const DAKUTEN_BASE_MAP = {
+            'が': ['か', 'dakuten'], 'ぎ': ['き', 'dakuten'], 'ぐ': ['く', 'dakuten'], 'げ': ['け', 'dakuten'], 'ご': ['こ', 'dakuten'],
+            'ざ': ['さ', 'dakuten'], 'じ': ['し', 'dakuten'], 'ず': ['す', 'dakuten'], 'ぜ': ['せ', 'dakuten'], 'ぞ': ['そ', 'dakuten'],
+            'だ': ['た', 'dakuten'], 'ぢ': ['ち', 'dakuten'], 'づ': ['つ', 'dakuten'], 'で': ['て', 'dakuten'], 'ど': ['と', 'dakuten'],
+            'ば': ['は', 'dakuten'], 'び': ['ひ', 'dakuten'], 'ぶ': ['ふ', 'dakuten'], 'べ': ['へ', 'dakuten'], 'ぼ': ['ほ', 'dakuten'],
+            'ぱ': ['は', 'handakuten'], 'ぴ': ['ひ', 'handakuten'], 'ぷ': ['ふ', 'handakuten'], 'ぺ': ['へ', 'handakuten'], 'ぽ': ['ほ', 'handakuten'],
+
+            'ガ': ['カ', 'dakuten'], 'ギ': ['キ', 'dakuten'], 'グ': ['ク', 'dakuten'], 'ゲ': ['ケ', 'dakuten'], 'ゴ': ['コ', 'dakuten'],
+            'ザ': ['サ', 'dakuten'], 'ジ': ['シ', 'dakuten'], 'ズ': ['ス', 'dakuten'], 'ゼ': ['セ', 'dakuten'], 'ゾ': ['ソ', 'dakuten'],
+            'ダ': ['タ', 'dakuten'], 'ヂ': ['チ', 'dakuten'], 'ヅ': ['ツ', 'dakuten'], 'デ': ['テ', 'dakuten'], 'ド': ['ト', 'dakuten'],
+            'バ': ['ハ', 'dakuten'], 'ビ': ['ヒ', 'dakuten'], 'ブ': ['フ', 'dakuten'], 'ベ': ['ヘ', 'dakuten'], 'ボ': ['ホ', 'dakuten'],
+            'パ': ['ハ', 'handakuten'], 'ピ': ['ヒ', 'handakuten'], 'プ': ['フ', 'handakuten'], 'ペ': ['ヘ', 'handakuten'], 'ポ': ['ホ', 'handakuten']
+        };
+
+        function getStrokeInfo(jp) {
+            if (!jp) return { strokes: [], count: 0, hint: '' };
+            if (STROKE_DATA[jp]) {
+                const base = STROKE_DATA[jp];
+                return { strokes: base.strokes, count: base.strokes.length, hint: base.hint };
             }
-            activeScript = script;
-            closeMobileDropdown();
-            updateScriptUI();
-            renderChart();
-            initFlashcards();
-            nextQuizQuestion();
-            renderVocab();
-        }
-
-        function updateScriptUI() {
-            const isHira = activeScript === 'hiragana';
-            // Active mode title: strictly 'Hiragana' or 'Katakana'
-            document.getElementById('active-mode-title').textContent = isHira ? 'Hiragana' : 'Katakana';
-
-            const btnHira = document.getElementById('seg-btn-hiragana');
-            const btnKata = document.getElementById('seg-btn-katakana');
-
-            if (isHira) {
-                btnHira.className = 'px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all bg-emerald-600 text-white shadow-sm';
-                btnKata.className = 'px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-            } else {
-                btnKata.className = 'px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all bg-blue-600 text-white shadow-sm';
-                btnHira.className = 'px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-            }
-        }
-
-        function toggleMobileDropdown() {
-            const menu = document.getElementById('mobile-dropdown');
-            const btn = document.getElementById('mobile-menu-btn');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
-            const isOpen = !menu.classList.contains('hidden');
-
-            menu.classList.toggle('hidden', isOpen);
-            btn.setAttribute('aria-expanded', String(!isOpen));
-            iconOpen.classList.toggle('hidden', !isOpen);
-            iconClose.classList.toggle('hidden', isOpen);
-        }
-
-        function closeMobileDropdown() {
-            const menu = document.getElementById('mobile-dropdown');
-            const btn = document.getElementById('mobile-menu-btn');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
-            if (!menu) return;
-            menu.classList.add('hidden');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-            if (iconOpen) iconOpen.classList.remove('hidden');
-            if (iconClose) iconClose.classList.add('hidden');
-        }
-
-        function selectMobileTab(tab) {
-            closeMobileDropdown();
-            switchTab(tab);
-        }
-
-        function switchTab(tab) {
-            activeTab = tab;
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tab}`);
-            if (target) target.classList.remove('hidden');
-
-            // Update desktop tabs
-            document.querySelectorAll('.desk-tab-btn').forEach(b => {
-                b.className = 'desk-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-            });
-            const activeDesk = document.getElementById(`desk-tab-${tab}`);
-            if (activeDesk) {
-                activeDesk.className = 'desk-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
-            }
-
-            // Update mobile dropdown buttons
-            document.querySelectorAll('.mob-tab-btn').forEach(b => {
-                b.className = 'mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between transition-colors text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
-            });
-            const activeMob = document.getElementById(`mob-tab-${tab}`);
-            if (activeMob) {
-                activeMob.className = 'mob-tab-btn w-full px-3.5 py-3 rounded-xl text-sm font-bold flex items-center justify-between transition-colors bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
-            }
-
-            if (tab === 'chart') renderChart();
-            if (tab === 'flashcards') initFlashcards();
-            if (tab === 'quiz') nextQuizQuestion();
-            if (tab === 'vocab') renderVocab();
-        }
-
-        // Close mobile dropdown on outside tap
-        document.addEventListener('click', e => {
-            const header = document.getElementById('app-header');
-            const dropdown = document.getElementById('mobile-dropdown');
-            if (header && dropdown && !dropdown.classList.contains('hidden') && !header.contains(e.target)) {
-                closeMobileDropdown();
-            }
-        });
-
-        // Keyboard navigation (Escape closes modals; Left/Right steps Character Modal)
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                closeMobileDropdown();
-                closeCharModal();
-                closeLookalikeModal();
-                closeShareModal();
-            }
-            const charModal = document.getElementById('char-modal');
-            if (charModal && !charModal.classList.contains('hidden')) {
-                if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    stepCharModal(-1);
-                } else if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    stepCharModal(1);
+            if (DAKUTEN_BASE_MAP[jp]) {
+                const [baseChar, modType] = DAKUTEN_BASE_MAP[jp];
+                const base = STROKE_DATA[baseChar] || { strokes: [], hint: '' };
+                if (modType === 'dakuten') {
+                    const combined = [
+                        ...base.strokes,
+                        { x: 77, y: 17, dir: '↘' },
+                        { x: 86, y: 21, dir: '↘' }
+                    ];
+                    return {
+                        strokes: combined,
+                        count: combined.length,
+                        hint: `เขียนตัว ${baseChar} (${base.strokes.length} ขีด) ก่อน แล้วเติม เต็นเต็น (゛) 2 ขีดมุมขวาบน`
+                    };
+                } else {
+                    const combined = [
+                        ...base.strokes,
+                        { x: 81, y: 18, dir: '↻' }
+                    ];
+                    return {
+                        strokes: combined,
+                        count: combined.length,
+                        hint: `เขียนตัว ${baseChar} (${base.strokes.length} ขีด) ก่อน แล้วเติมวงกลม มารุ (゜) มุมขวาบน`
+                    };
                 }
             }
-        });
-
-        // =====================================================================
-        // 7. CHARACTER TABLE & CHARACTER DETAIL MODAL (WITH PREV / NEXT)
-        // =====================================================================
-        function setChartCategory(cat) {
-            activeChartCat = cat;
-            renderChart();
+            // Fallback for Youon digraphs (2 characters side-by-side)
+            const chars = Array.from(jp);
+            if (chars.length === 2) {
+                const first = getStrokeInfo(chars[0]);
+                const second = getStrokeInfo(chars[1]);
+                const mappedFirst = first.strokes.map(s => ({
+                    x: Math.round(s.x * 0.56 + 4),
+                    y: Math.round(s.y * 0.72 + 12),
+                    dir: s.dir
+                }));
+                const mappedSecond = second.strokes.map(s => ({
+                    x: Math.round(s.x * 0.42 + 52),
+                    y: Math.round(s.y * 0.54 + 34),
+                    dir: s.dir
+                }));
+                const combined = [...mappedFirst, ...mappedSecond];
+                return {
+                    strokes: combined,
+                    count: combined.length,
+                    hint: `เขียนตัวหลัก ${chars[0]} (${first.count} ขีด) ทางซ้ายก่อน แล้วตามด้วยตัวเล็ก ${chars[1]} (${second.count} ขีด) ทางขวาล่าง`
+                };
+            }
+            return { strokes: [{ x: 35, y: 30, dir: '→' }], count: 1, hint: 'ลากเส้นตามตัวอักษรต้นแบบ' };
         }
 
-        function renderChart() {
-            if (!activeScript) return;
-            const isHira = activeScript === 'hiragana';
-            document.getElementById('chart-heading').textContent = isHira ? 'ตารางอักษรฮิรางานะ' : 'ตารางอักษรคาตาคานะ';
-
-            ['seion', 'dakuten', 'youon'].forEach(cat => {
-                const btn = document.getElementById(`chart-cat-${cat}`);
-                const active = cat === activeChartCat;
-                btn.className = active
-                    ? 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-md transition-all'
-                    : 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#131C31] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all';
-            });
-
-            const headerContainer = document.getElementById('grid-col-headers');
-            const gridContainer = document.getElementById('kana-grid');
-
-            if (activeChartCat === 'youon') {
-                headerContainer.className = 'grid grid-cols-3 gap-2 sm:gap-3 mb-3 text-center';
-                headerContainer.innerHTML = ['เสียงควบ -ya', 'เสียงควบ -yu', 'เสียงควบ -yo']
-                    .map(h => `<div class="text-[11px] sm:text-xs font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800/80 py-1.5 rounded-xl">${h}</div>`).join('');
-                gridContainer.className = 'grid grid-cols-3 gap-2 sm:gap-3';
-            } else {
-                headerContainer.className = 'grid grid-cols-5 gap-2 sm:gap-3 mb-3 text-center';
-                headerContainer.innerHTML = ['สระ อะ (a)', 'สระ อิ (i)', 'สระ อุ (u)', 'สระ เอะ (e)', 'สระ โอะ (o)']
-                    .map(h => `<div class="text-[10px] sm:text-xs font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800/80 py-1.5 rounded-xl">${h}</div>`).join('');
-                gridContainer.className = 'grid grid-cols-5 gap-2 sm:gap-3';
-            }
-
-            const items = KANA_DB[activeScript][activeChartCat];
-            gridContainer.innerHTML = items.map(item => {
-                if (!item) {
-                    return `<div class="rounded-2xl bg-slate-100/40 dark:bg-slate-800/25 border border-dashed border-slate-200 dark:border-slate-800"></div>`;
+        function buildStrokeBadgesHTML(jp, isMini) {
+            const info = getStrokeInfo(jp);
+            const palette = [
+                'bg-indigo-600 ring-white dark:ring-slate-900',
+                'bg-rose-600 ring-white dark:ring-slate-900',
+                'bg-amber-600 ring-white dark:ring-slate-900',
+                'bg-emerald-600 ring-white dark:ring-slate-900',
+                'bg-purple-600 ring-white dark:ring-slate-900',
+                'bg-cyan-600 ring-white dark:ring-slate-900'
+            ];
+            return info.strokes.map((st, idx) => {
+                const colorClass = palette[idx % palette.length];
+                const leftPct = Math.min(93, Math.max(7, st.x));
+                const topPct = Math.min(93, Math.max(7, st.y));
+                if (isMini) {
+                    return `
+                        <span style="left:${leftPct}%;top:${topPct}%;"
+                            class="absolute -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full ${colorClass} ring-1 text-white text-[9px] font-extrabold flex items-center justify-center shadow-sm">
+                            ${idx + 1}
+                        </span>
+                    `;
                 }
                 return `
-                    <button type="button" onclick="openCharModal('${item.jp}')"
-                        class="group rounded-2xl bg-slate-50 dark:bg-[#19233C] hover:bg-emerald-500/15 dark:hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-500 p-2 sm:p-4 flex flex-col items-center justify-center transition-all active:scale-95 shadow-sm">
-                        <span class="font-jp text-2xl sm:text-4xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
-                            ${item.jp}
-                        </span>
-                        <span class="text-xs sm:text-sm font-bold text-rose-500 dark:text-rose-400 mt-1">${item.ro}</span>
-                        <span class="text-[11px] text-slate-500 dark:text-slate-400">${item.th}</span>
-                    </button>
+                    <span style="left:${leftPct}%;top:${topPct}%;"
+                        class="absolute -translate-x-1/2 -translate-y-1/2 px-1.5 h-5 sm:h-6 min-w-[1.25rem] sm:min-w-[1.5rem] rounded-full ${colorClass} ring-2 text-white text-[10px] sm:text-xs font-extrabold inline-flex items-center justify-center gap-0.5 shadow-md">
+                        <span>${idx + 1}</span>
+                        <span class="text-[9px] sm:text-[10px] opacity-90">${st.dir || ''}</span>
+                    </span>
                 `;
             }).join('');
         }
@@ -1630,44 +1654,19 @@
             const foundIdx = modalChars.findIndex(x => x.jp === jpChar);
             modalIdx = foundIdx >= 0 ? foundIdx : 0;
             renderCharModalContent(true);
-            document.getElementById('char-modal').classList.remove('hidden');
+            const m = document.getElementById('char-modal');
+            if (m) {
+                m.classList.remove('hidden', 'pointer-events-none');
+                m.classList.add('pointer-events-auto');
+            }
         }
-
-        function renderCharModalContent(playAudio) {
-            if (!modalChars.length) return;
-            const current = modalChars[modalIdx];
-            const prevItem = modalChars[(modalIdx - 1 + modalChars.length) % modalChars.length];
-            const nextItem = modalChars[(modalIdx + 1) % modalChars.length];
-
-            const catNames = { seion: 'เสียงพื้นฐาน', dakuten: 'เสียงขุ่น / กึ่งขุ่น', youon: 'เสียงควบ' };
-            document.getElementById('modal-cat-badge').textContent = catNames[activeChartCat] || 'ตัวอักษรญี่ปุ่น';
-            document.getElementById('modal-counter-badge').textContent = `${modalIdx + 1} / ${modalChars.length}`;
-            document.getElementById('modal-jp').textContent = current.jp;
-            document.getElementById('modal-ro').textContent = current.ro;
-            document.getElementById('modal-th').textContent = current.th;
-            document.getElementById('modal-tip').textContent = current.tip;
-            document.getElementById('modal-example').textContent = current.exMean;
-            document.getElementById('modal-prev-char').textContent = `(${prevItem.jp})`;
-            document.getElementById('modal-next-char').textContent = `(${nextItem.jp})`;
-
-            const speakBtn = document.getElementById('modal-speak-btn');
-            speakBtn.onclick = () => speakJP(current.jp, speakBtn);
-
-            const exSpeakBtn = document.getElementById('modal-example-speak');
-            exSpeakBtn.onclick = () => speakJP(current.exJp, exSpeakBtn);
-
-            if (playAudio) speakJP(current.jp);
-        }
-
-        function stepCharModal(delta) {
-            if (!modalChars.length) return;
-            modalIdx = (modalIdx + delta + modalChars.length) % modalChars.length;
-            renderCharModalContent(true);
-        }
-
         function closeCharModal(e) {
             if (!e || e.target.id === 'char-modal') {
-                document.getElementById('char-modal').classList.add('hidden');
+                const m = document.getElementById('char-modal');
+                if (m) {
+                    m.classList.add('hidden', 'pointer-events-none');
+                    m.classList.remove('pointer-events-auto');
+                }
             }
         }
 
@@ -1698,13 +1697,250 @@
                 </div>
             `).join('');
 
-            document.getElementById('lookalike-modal').classList.remove('hidden');
+            const m = document.getElementById('lookalike-modal');
+            if (m) {
+                m.classList.remove('hidden', 'pointer-events-none');
+                m.classList.add('pointer-events-auto');
+            }
         }
 
         function closeLookalikeModal(e) {
             if (!e || e.target.id === 'lookalike-modal') {
-                document.getElementById('lookalike-modal').classList.add('hidden');
+                const m = document.getElementById('lookalike-modal');
+                if (m) {
+                    m.classList.add('hidden', 'pointer-events-none');
+                    m.classList.remove('pointer-events-auto');
+                }
             }
+        }
+
+        // =====================================================================
+        // 4. CORE NAVIGATION, THEME, AUDIO & CHART RENDERING
+        // =====================================================================
+        function applySavedTheme() {
+            const saved = localStorage.getItem('kana_master_theme');
+            const isDark = saved ? saved === 'dark' : true;
+            document.documentElement.classList.toggle('dark', isDark);
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('kana_master_theme', isDark ? 'dark' : 'light');
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+            if (activeTab === 'writing') {
+                const wrapper = document.getElementById('canvas-wrapper');
+                if (wrapper) {
+                    const rect = wrapper.getBoundingClientRect();
+                    redrawSavedStrokes(rect.width, rect.height);
+                }
+            }
+        }
+
+        function speakJP(text, triggerBtn) {
+            if (!text) return;
+            if (triggerBtn) {
+                triggerBtn.classList.remove('speaking-pulse');
+                void triggerBtn.offsetWidth;
+                triggerBtn.classList.add('speaking-pulse');
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'ja-JP';
+                    utter.rate = 0.88;
+                    const voices = window.speechSynthesis.getVoices();
+                    const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('ja'));
+                    if (jpVoice) utter.voice = jpVoice;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (err) {}
+        }
+
+        function goHome() {
+            activeScript = null;
+            closeMobileDropdown();
+            document.getElementById('landing-header')?.classList.remove('hidden');
+            document.getElementById('landing-view')?.classList.remove('hidden');
+            document.getElementById('app-header')?.classList.add('hidden');
+            document.getElementById('workspace-view')?.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function enterMode(script) {
+            activeScript = script;
+            document.getElementById('landing-header')?.classList.add('hidden');
+            document.getElementById('landing-view')?.classList.add('hidden');
+            document.getElementById('app-header')?.classList.remove('hidden');
+            document.getElementById('workspace-view')?.classList.remove('hidden');
+            updateScriptUI();
+            switchTab('chart');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchScript(script) {
+            if (activeScript === script) return;
+            activeScript = script;
+            updateScriptUI();
+            refreshActiveTabContent();
+        }
+
+        function updateScriptUI() {
+            const isHira = activeScript === 'hiragana';
+            const titleEl = document.getElementById('active-mode-title');
+            if (titleEl) titleEl.textContent = isHira ? 'Hiragana' : 'Katakana';
+
+            const btnHira = document.getElementById('seg-btn-hiragana');
+            const btnKata = document.getElementById('seg-btn-katakana');
+            if (btnHira && btnKata) {
+                btnHira.className = isHira
+                    ? 'cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-emerald-600 text-white shadow-xs transition-all'
+                    : 'cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+                btnKata.className = !isHira
+                    ? 'cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 bg-blue-600 text-white shadow-xs transition-all'
+                    : 'cursor-pointer px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            }
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`)?.classList.remove('hidden');
+
+            document.querySelectorAll('.desk-tab-btn').forEach(btn => {
+                const isActive = btn.id === `desk-tab-${tab}`;
+                btn.className = isActive
+                    ? 'desk-tab-btn cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition-all'
+                    : 'desk-tab-btn cursor-pointer px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            });
+
+            document.querySelectorAll('.mob-tab-btn').forEach(btn => {
+                const isActive = btn.id === `mob-tab-${tab}`;
+                btn.className = isActive
+                    ? 'mob-tab-btn cursor-pointer w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition-colors'
+                    : 'mob-tab-btn cursor-pointer w-full px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center justify-between text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+            });
+
+            refreshActiveTabContent();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function refreshActiveTabContent() {
+            if (!activeScript) return;
+            if (activeTab === 'chart') renderChart();
+            else if (activeTab === 'flashcards') initFlashcards();
+            else if (activeTab === 'quiz') nextQuizQuestion();
+            else if (activeTab === 'writing') {
+                initWritingBoard();
+                requestAnimationFrame(resizeWritingCanvas);
+            } else if (activeTab === 'vocab') renderVocab();
+        }
+
+        function toggleMobileDropdown() {
+            const menu = document.getElementById('mobile-dropdown');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+            if (iconOpen) iconOpen.classList.toggle('hidden', willOpen);
+            if (iconClose) iconClose.classList.toggle('hidden', !willOpen);
+        }
+
+        function closeMobileDropdown() {
+            const menu = document.getElementById('mobile-dropdown');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (menu) menu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+        }
+
+        function selectMobileTab(tab) {
+            closeMobileDropdown();
+            switchTab(tab);
+        }
+
+        function setChartCategory(cat) {
+            activeChartCat = cat;
+            renderChart();
+        }
+
+        function renderChart() {
+            if (!activeScript) return;
+            const isHira = activeScript === 'hiragana';
+            const heading = document.getElementById('chart-heading');
+            if (heading) heading.textContent = isHira ? 'ตารางอักษรฮิรางานะ' : 'ตารางอักษรคาตาคานะ';
+
+            ['seion', 'dakuten', 'youon'].forEach(cat => {
+                const btn = document.getElementById(`chart-cat-${cat}`);
+                if (!btn) return;
+                const active = cat === activeChartCat;
+                btn.className = active
+                    ? 'cursor-pointer px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all'
+                    : 'cursor-pointer px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white dark:bg-[#131C31] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all';
+            });
+
+            const colHeaders = document.getElementById('grid-col-headers');
+            const grid = document.getElementById('kana-grid');
+            const items = KANA_DB[activeScript][activeChartCat];
+
+            if (activeChartCat === 'youon') {
+                colHeaders.className = 'grid grid-cols-3 gap-2 sm:gap-3 mb-3 text-center';
+                grid.className = 'grid grid-cols-3 gap-2 sm:gap-3';
+                colHeaders.innerHTML = ['เสียง -ya', 'เสียง -yu', 'เสียง -yo'].map(h =>
+                    `<div class="text-[11px] sm:text-xs font-bold text-slate-400 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/70">${h}</div>`
+                ).join('');
+            } else {
+                colHeaders.className = 'grid grid-cols-5 gap-2 sm:gap-3 mb-3 text-center';
+                grid.className = 'grid grid-cols-5 gap-2 sm:gap-3';
+                colHeaders.innerHTML = ['a (อะ)', 'i (อิ)', 'u (อุ)', 'e (เอะ)', 'o (โอะ)'].map(h =>
+                    `<div class="text-[11px] sm:text-xs font-bold text-slate-400 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/70">${h}</div>`
+                ).join('');
+            }
+
+            grid.innerHTML = items.map(item => {
+                if (!item) {
+                    return `<div class="rounded-2xl bg-slate-50/50 dark:bg-slate-900/30 border border-dashed border-slate-200/60 dark:border-slate-800/60 min-h-[4.75rem] sm:min-h-[5.5rem]"></div>`;
+                }
+                return `
+                    <button type="button" onclick="openCharModal('${item.jp}')"
+                        class="group cursor-pointer rounded-2xl bg-slate-50 dark:bg-[#0F172A] hover:bg-emerald-500/10 dark:hover:bg-emerald-500/15 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 p-2 sm:p-3 flex flex-col items-center justify-center min-h-[4.75rem] sm:min-h-[5.5rem] transition-all active:scale-95">
+                        <span class="font-jp text-2xl sm:text-4xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors pointer-events-none">${item.jp}</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1 pointer-events-none">${item.ro}</span>
+                        <span class="text-[10px] text-slate-400 pointer-events-none">${item.th}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function speakWritingChar(btn) {
+            if (writeChars[writeIdx]) speakJP(writeChars[writeIdx].jp, btn);
+        }
+
+        function stepWritingChar(delta) {
+            if (!writeChars.length) return;
+            writeIdx = (writeIdx + delta + writeChars.length) % writeChars.length;
+            renderWritingChar();
+        }
+
+        function toggleWritingGuide() {
+            showWriteGuide = !showWriteGuide;
+            const overlay = document.getElementById('write-guide-overlay');
+            const label = document.getElementById('guide-btn-label');
+            const eyeIcon = document.getElementById('guide-eye-icon');
+            if (overlay) overlay.classList.toggle('opacity-0', !showWriteGuide);
+            if (label) label.textContent = showWriteGuide ? 'ซ่อนไกด์' : 'แสดงไกด์';
+            if (eyeIcon) eyeIcon.setAttribute('data-lucide', showWriteGuide ? 'eye-off' : 'eye');
+            if (window.lucide) lucide.createIcons();
         }
 
         // =====================================================================
@@ -1865,8 +2101,320 @@
         }
 
         // =====================================================================
-        // 10. EXPANDED VOCABULARY LIBRARY (คลังคำศัพท์พื้นฐาน)
+        // 10. WRITING PRACTICE (HTML5 CANVAS WITH POINTER EVENTS)
         // =====================================================================
+        function initWritingBoard(targetJp) {
+            if (!activeScript) return;
+            const isHira = activeScript === 'hiragana';
+            document.getElementById('write-heading').textContent = isHira ? 'ฝึกเขียนฮิรางานะ' : 'ฝึกเขียนคาตาคานะ';
+
+            const filterEl = document.getElementById('write-filter');
+            const cat = filterEl ? filterEl.value : 'seion';
+            const db = KANA_DB[activeScript];
+
+            if (cat === 'all') {
+                writeChars = [...db.seion, ...db.dakuten, ...db.youon].filter(Boolean);
+            } else {
+                writeChars = [...db[cat]].filter(Boolean);
+            }
+
+            if (targetJp) {
+                const idx = writeChars.findIndex(x => x.jp === targetJp);
+                writeIdx = idx >= 0 ? idx : 0;
+            } else if (writeIdx >= writeChars.length) {
+                writeIdx = 0;
+            }
+
+            setupCanvasEventsOnce();
+            renderWritingChar();
+        }
+
+        function jumpToWriteChar(jpChar) {
+            const filterEl = document.getElementById('write-filter');
+            if (filterEl) filterEl.value = activeChartCat || 'seion';
+            switchTab('writing');
+            initWritingBoard(jpChar);
+            requestAnimationFrame(resizeWritingCanvas);
+        }
+
+        function renderWritingChar() {
+            if (!writeChars.length) return;
+            const item = writeChars[writeIdx];
+            const strokeInfo = getStrokeInfo(item.jp);
+
+            document.getElementById('write-char-badge').textContent = item.jp;
+            document.getElementById('write-guide-char').textContent = item.jp;
+            document.getElementById('write-ro').textContent = item.ro;
+            document.getElementById('write-th').textContent = item.th;
+            document.getElementById('write-tip').textContent = item.tip;
+            document.getElementById('write-pos').textContent = `${writeIdx + 1}/${writeChars.length}`;
+            document.getElementById('write-stroke-count-badge').textContent = `จำนวน ${strokeInfo.count} ขีด`;
+            document.getElementById('write-stroke-hint').textContent = strokeInfo.hint;
+            document.getElementById('write-stroke-numbers-overlay').innerHTML = buildStrokeBadgesHTML(item.jp, false);
+            clearWritingCanvas();
+        }
+
+        function toggleStrokeNumbers() {
+            showStrokeNumbers = !showStrokeNumbers;
+            const overlay = document.getElementById('write-stroke-numbers-overlay');
+            const btn = document.getElementById('toggle-stroke-num-btn');
+            const label = document.getElementById('stroke-num-btn-label');
+            if (overlay) overlay.classList.toggle('opacity-0', !showStrokeNumbers);
+            if (label) label.textContent = showStrokeNumbers ? 'ซ่อนเลขขีด' : 'ลำดับขีด (1,2,3)';
+            if (btn) {
+                btn.className = showStrokeNumbers
+                    ? 'cursor-pointer py-3 px-2.5 sm:px-3 rounded-2xl bg-indigo-600 text-white border border-indigo-500 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors'
+                    : 'cursor-pointer py-3 px-2.5 sm:px-3 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors';
+            }
+        }
+
+        function getStrokeColor() {
+            return document.documentElement.classList.contains('dark') ? '#34d399' : '#0f172a';
+        }
+
+        function resizeWritingCanvas() {
+            const canvas = document.getElementById('drawing-canvas');
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!canvas || !wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            redrawSavedStrokes(rect.width, rect.height);
+        }
+
+        function redrawSavedStrokes(w, h) {
+            const canvas = document.getElementById('drawing-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, w, h);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = getStrokeColor();
+            ctx.lineWidth = Math.max(7, Math.round(w * 0.026));
+
+            for (const path of strokePaths) {
+                if (!path.length) continue;
+                ctx.beginPath();
+                ctx.moveTo(path[0].nx * w, path[0].ny * h);
+                for (let i = 1; i < path.length; i++) {
+                    const prev = path[i - 1];
+                    const curr = path[i];
+                    const midX = ((prev.nx + curr.nx) / 2) * w;
+                    const midY = ((prev.ny + curr.ny) / 2) * h;
+                    ctx.quadraticCurveTo(prev.nx * w, prev.ny * h, midX, midY);
+                }
+                if (path.length === 1) {
+                    ctx.lineTo(path[0].nx * w + 0.1, path[0].ny * h + 0.1);
+                }
+                ctx.stroke();
+            }
+        }
+
+        function clearWritingCanvas() {
+            strokePaths = [];
+            currentStroke = [];
+            isDrawing = false;
+            lastPoint = null;
+            const canvas = document.getElementById('drawing-canvas');
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!canvas || !wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+        }
+
+        function setupCanvasEventsOnce() {
+            if (canvasSetupDone) return;
+            const canvas = document.getElementById('drawing-canvas');
+            if (!canvas) return;
+            canvasSetupDone = true;
+
+            const getCoords = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top,
+                    w: rect.width,
+                    h: rect.height
+                };
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                const pt = getCoords(e);
+                if (pt.w === 0 || pt.h === 0) return;
+
+                isDrawing = true;
+                lastPoint = pt;
+                currentStroke = [{ nx: pt.x / pt.w, ny: pt.y / pt.h }];
+
+                const ctx = canvas.getContext('2d');
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = getStrokeColor();
+                ctx.lineWidth = Math.max(7, Math.round(pt.w * 0.026));
+                ctx.beginPath();
+                ctx.moveTo(pt.x, pt.y);
+                ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+                ctx.stroke();
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing || !lastPoint) return;
+                e.preventDefault();
+                const pt = getCoords(e);
+                const ctx = canvas.getContext('2d');
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = getStrokeColor();
+                ctx.lineWidth = Math.max(7, Math.round(pt.w * 0.026));
+
+                const midX = (lastPoint.x + pt.x) / 2;
+                const midY = (lastPoint.y + pt.y) / 2;
+                ctx.beginPath();
+                ctx.moveTo(lastPoint.x, lastPoint.y);
+                ctx.quadraticCurveTo(lastPoint.x, lastPoint.y, midX, midY);
+                ctx.lineTo(pt.x, pt.y);
+                ctx.stroke();
+
+                lastPoint = pt;
+                currentStroke.push({ nx: pt.x / pt.w, ny: pt.y / pt.h });
+            });
+
+            const finishStroke = (e) => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                if (currentStroke.length) {
+                    strokePaths.push(currentStroke);
+                    currentStroke = [];
+                }
+                lastPoint = null;
+                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+            };
+
+            canvas.addEventListener('pointerup', finishStroke);
+            canvas.addEventListener('pointercancel', finishStroke);
+            window.addEventListener('resize', () => {
+                if (activeTab === 'writing') resizeWritingCanvas();
+            });
+        }
+
+        // =====================================================================
+        // 11. EXPANDED VOCABULARY LIBRARY WITH CUSTOM SVG ILLUSTRATIONS
+        // =====================================================================
+        function getVocabIllustrationSVG(jp) {
+            const icons = {
+                // Hiragana Vocabulary
+                'おはよう': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><circle cx="32" cy="36" r="14" fill="#f59e0b"/><path d="M8 46h48v10H8z" fill="#fde68a"/><path d="M32 10v6M14 18l4 4M50 18l-4 4M10 34h6M48 34h6" stroke="#d97706" stroke-width="3" stroke-linecap="round"/></svg>',
+                'こんにちは': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0f2fe"/><circle cx="32" cy="32" r="13" fill="#fbbf24"/><path d="M32 10v5M32 49v5M10 32h5M49 32h5M16 16l4 4M44 44l4 4M48 16l-4 4M20 44l-4 4" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>',
+                'こんばんは': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#1e1b4b"/><path d="M38 14a18 18 0 1 0 12 31 15 15 0 0 1-12-31z" fill="#fde047"/><circle cx="46" cy="20" r="2" fill="#fef08a"/><circle cx="50" cy="28" r="1.5" fill="#fef08a"/></svg>',
+                'ありがとう': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffe4e6"/><path d="M32 50S12 37 12 23a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 27-20 27z" fill="#f43f5e"/></svg>',
+                'すみません': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><circle cx="32" cy="24" r="10" fill="#6366f1"/><path d="M16 50c2-11 10-16 16-16s14 5 16 16" fill="#4f46e5"/><path d="M44 16l4-4M46 22h5" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/></svg>',
+                'さようなら': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><path d="M24 46V22a3 3 0 0 1 6 0v12V18a3 3 0 0 1 6 0v16V20a3 3 0 0 1 6 0v22c0 7-5 12-12 12h-4c-6 0-10-4-11-10l-2-9a3 3 0 0 1 6-1l3 8z" fill="#f59e0b"/></svg>',
+                'はい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#d1fae5"/><circle cx="32" cy="32" r="20" fill="#10b981"/><path d="M22 33l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                'いいえ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><circle cx="32" cy="32" r="20" fill="#ef4444"/><path d="M24 24l16 16M40 24L24 40" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>',
+                'おねがいします': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ede9fe"/><path d="M30 14l-8 24 8 10V14zm4 0l8 24-8 10V14z" fill="#8b5cf6"/><path d="M20 48h24" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/></svg>',
+                'だいじょうぶ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><path d="M32 12l16 7v13c0 11-7 18-16 21-9-3-16-10-16-21V19l16-7z" fill="#22c55e"/><path d="M25 32l5 5 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+                'みず': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><path d="M32 12C32 12 16 30 16 41a16 16 0 0 0 32 0c0-11-16-29-16-29z" fill="#3b82f6"/><path d="M24 42a8 8 0 0 0 8 8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/></svg>',
+                'おちゃ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><path d="M16 26h32v14a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V26z" fill="#16a34a"/><path d="M25 14c0 4 3 4 3 8M33 12c0 4 3 4 3 8M41 14c0 4 3 4 3 8" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/></svg>',
+                'ごはん': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><path d="M16 32c0-10 32-10 32 0H16z" fill="#ffffff"/><path d="M14 32h36l-4 14a6 6 0 0 1-6 4H24a6 6 0 0 1-6-4l-4-14z" fill="#ea580c"/></svg>',
+                'すし': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><rect x="14" y="28" width="36" height="16" rx="7" fill="#ffffff"/><path d="M14 28c0-7 36-7 36 0v4H14v-4z" fill="#f97316"/><rect x="28" y="22" width="8" height="22" fill="#1e293b"/></svg>',
+                'たまご': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><ellipse cx="32" cy="34" rx="15" ry="20" fill="#fde68a"/><circle cx="32" cy="38" r="8" fill="#f59e0b"/></svg>',
+                'さかな': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0f2fe"/><path d="M12 32c8-12 24-12 34 0-10 12-26 12-34 0z" fill="#0284c7"/><polygon points="44,32 54,22 54,42" fill="#0369a1"/><circle cx="21" cy="30" r="2.5" fill="#fff"/></svg>',
+                'にく': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><rect x="12" y="22" width="32" height="20" rx="10" fill="#dc2626"/><rect x="42" y="28" width="12" height="8" rx="4" fill="#fef3c7"/><circle cx="24" cy="32" r="4" fill="#fca5a5"/></svg>',
+                'やさい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><path d="M22 22l22 26-26-22a6 6 0 0 1 4-4z" fill="#f97316"/><path d="M18 18l-6-4M20 16l-2-6M16 20l-6 2" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></svg>',
+                'くだもの': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><circle cx="24" cy="38" r="11" fill="#ef4444"/><circle cx="40" cy="40" r="10" fill="#f59e0b"/><path d="M30 22c4-6 10-6 12-2-4 4-8 4-12 2z" fill="#22c55e"/></svg>',
+                'りんご': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><path d="M32 22c-10-4-18 4-18 15 0 11 8 17 18 15 10 2 18-4 18-15 0-11-8-19-18-15z" fill="#ef4444"/><path d="M32 20v-7" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="15" rx="6" ry="3" fill="#22c55e"/></svg>',
+                'おいしい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><circle cx="32" cy="32" r="20" fill="#fbbf24"/><path d="M22 27c2-3 5-3 7 0M35 27c2-3 5-3 7 0" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M22 36c3 8 17 8 20 0H22z" fill="#ef4444"/></svg>',
+                'いち': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="800" fill="#4f46e5">1</text></svg>',
+                'に': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="800" fill="#2563eb">2</text></svg>',
+                'さん': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#d1fae5"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="800" fill="#059669">3</text></svg>',
+                'よん': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="800" fill="#d97706">4</text></svg>',
+                'ご': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffe4e6"/><text x="32" y="45" text-anchor="middle" font-size="36" font-weight="800" fill="#e11d48">5</text></svg>',
+                'きょう': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><rect x="14" y="16" width="36" height="34" rx="6" fill="#fff" stroke="#2563eb" stroke-width="3"/><rect x="14" y="16" width="36" height="10" fill="#2563eb"/><circle cx="32" cy="38" r="5" fill="#ef4444"/></svg>',
+                'あした': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#d1fae5"/><circle cx="32" cy="32" r="18" fill="#10b981"/><path d="M24 32h16M34 25l7 7-7 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                'きのう': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#f1f5f9"/><circle cx="32" cy="32" r="18" fill="#64748b"/><path d="M40 32H24M30 25l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                'いま': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><circle cx="32" cy="32" r="18" fill="#fff" stroke="#d97706" stroke-width="3.5"/><path d="M32 21v11l7 5" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'とけい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><rect x="26" y="10" width="12" height="44" rx="3" fill="#4f46e5"/><circle cx="32" cy="32" r="14" fill="#fff" stroke="#4f46e5" stroke-width="3"/><path d="M32 24v8l5 3" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/></svg>',
+                'わたし': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><circle cx="32" cy="23" r="9" fill="#2563eb"/><path d="M16 50c2-11 9-16 16-16s14 5 16 16" fill="#3b82f6"/></svg>',
+                'ともだち': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><circle cx="24" cy="25" r="7" fill="#16a34a"/><circle cx="40" cy="25" r="7" fill="#059669"/><path d="M12 48c1-8 6-12 12-12s11 4 12 12M28 48c1-8 6-12 12-12s11 4 12 12" fill="#22c55e"/></svg>',
+                'せんせい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><rect x="12" y="16" width="40" height="26" rx="4" fill="#15803d"/><circle cx="26" cy="36" r="6" fill="#f59e0b"/><path d="M16 52c2-6 6-9 10-9s8 3 10 9" fill="#d97706"/></svg>',
+                'がくせい': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><polygon points="32,14 52,24 32,34 12,24" fill="#4338ca"/><path d="M20 29v10c0 4 24 4 24 0V29" fill="#6366f1"/></svg>',
+                'かぞく': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><polygon points="32,12 52,28 12,28" fill="#ea580c"/><rect x="18" y="28" width="28" height="22" rx="3" fill="#fed7aa"/><path d="M32 44s-7-5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 10-7 10z" fill="#ef4444"/></svg>',
+                'おかあさん': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fce7f3"/><circle cx="32" cy="24" r="9" fill="#db2777"/><path d="M16 50c2-11 9-16 16-16s14 5 16 16" fill="#ec4899"/></svg>',
+                'おとうさん': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><circle cx="32" cy="24" r="9" fill="#1d4ed8"/><path d="M16 50c2-11 9-16 16-16s14 5 16 16" fill="#2563eb"/></svg>',
+                'こども': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><circle cx="32" cy="28" r="10" fill="#f59e0b"/><path d="M20 50c2-8 7-11 12-11s10 3 12 11" fill="#fbbf24"/></svg>',
+                'ねこ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><polygon points="16,28 20,14 28,22" fill="#f97316"/><polygon points="48,28 44,14 36,22" fill="#f97316"/><circle cx="32" cy="34" r="15" fill="#fb923c"/><circle cx="27" cy="32" r="2" fill="#1e293b"/><circle cx="37" cy="32" r="2" fill="#1e293b"/><polygon points="30,36 34,36 32,39" fill="#be123c"/></svg>',
+                'いぬ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><ellipse cx="17" cy="32" rx="5" ry="11" fill="#92400e"/><ellipse cx="47" cy="32" rx="5" ry="11" fill="#92400e"/><circle cx="32" cy="34" r="14" fill="#d97706"/><circle cx="27" cy="31" r="2" fill="#1e293b"/><circle cx="37" cy="31" r="2" fill="#1e293b"/><circle cx="32" cy="37" r="3" fill="#1e293b"/></svg>',
+                'さくら': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fce7f3"/><circle cx="32" cy="18" r="8" fill="#f472b6"/><circle cx="45" cy="28" r="8" fill="#f472b6"/><circle cx="40" cy="44" r="8" fill="#f472b6"/><circle cx="24" cy="44" r="8" fill="#f472b6"/><circle cx="19" cy="28" r="8" fill="#f472b6"/><circle cx="32" cy="32" r="5" fill="#be185d"/></svg>',
+                'はな': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><circle cx="32" cy="24" r="11" fill="#f43f5e"/><circle cx="32" cy="24" r="5" fill="#fde047"/><path d="M32 35v17M32 43l8-5" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'やま': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0f2fe"/><polygon points="32,14 52,48 12,48" fill="#2563eb"/><polygon points="32,14 39,26 34,24 32,28 29,24 25,26" fill="#ffffff"/></svg>',
+                'うみ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><path d="M10 30c6-5 12-5 18 0s12 5 18 0 8-3 8-3v23H10V30z" fill="#0284c7"/><path d="M12 40c6-4 12-4 18 0s12 4 18 0" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/></svg>',
+                'そら': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#bae6fd"/><path d="M20 42h24a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-4 18z" fill="#ffffff"/></svg>',
+                'がっこう': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><rect x="14" y="26" width="36" height="24" rx="3" fill="#f59e0b"/><polygon points="32,12 44,26 20,26" fill="#dc2626"/><circle cx="32" cy="21" r="3" fill="#fff"/></svg>',
+                'えき': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e2e8f0"/><rect x="18" y="14" width="28" height="32" rx="6" fill="#334155"/><rect x="22" y="19" width="20" height="11" rx="2" fill="#38bdf8"/><circle cx="24" cy="39" r="2.5" fill="#facc15"/><circle cx="40" cy="39" r="2.5" fill="#facc15"/></svg>',
+                'でんしゃ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><rect x="12" y="22" width="40" height="20" rx="5" fill="#16a34a"/><rect x="17" y="26" width="9" height="8" rx="1.5" fill="#bbf7d0"/><rect x="30" y="26" width="9" height="8" rx="1.5" fill="#bbf7d0"/><circle cx="21" cy="45" r="3" fill="#1e293b"/><circle cx="43" cy="45" r="3" fill="#1e293b"/></svg>',
+                'くるま': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><path d="M18 30l5-10h18l5 10h6v12H12V30h6z" fill="#ef4444"/><circle cx="21" cy="44" r="4.5" fill="#1e293b"/><circle cx="43" cy="44" r="4.5" fill="#1e293b"/></svg>',
+
+                // Katakana Vocabulary
+                'アイス': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fce7f3"/><polygon points="22,30 42,30 32,54" fill="#d97706"/><circle cx="32" cy="24" r="11" fill="#f472b6"/></svg>',
+                'ケーキ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fff1f2"/><rect x="16" y="28" width="32" height="20" rx="4" fill="#fda4af"/><rect x="16" y="35" width="32" height="4" fill="#fff"/><circle cx="32" cy="22" r="5" fill="#e11d48"/></svg>',
+                'コーヒー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><path d="M16 24h26v16a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12V24z" fill="#78350f"/><path d="M42 28h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#78350f" stroke-width="3.5"/></svg>',
+                'ラーメン': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><path d="M14 30h36l-4 14a8 8 0 0 1-8 6H26a8 8 0 0 1-8-6l-4-14z" fill="#dc2626"/><path d="M18 26h28M22 21h22" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/></svg>',
+                'カレー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><ellipse cx="32" cy="36" rx="20" ry="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M16 36c4-6 14-6 18 0s12 4 14 0c-2 6-10 9-16 9s-14-3-16-9z" fill="#b45309"/></svg>',
+                'パン': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><path d="M16 28a10 10 0 0 1 16-8 10 10 0 0 1 16 8v18H16V28z" fill="#d97706"/><rect x="20" y="28" width="24" height="14" rx="3" fill="#fde68a"/></svg>',
+                'ミルク': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><polygon points="24,14 40,14 44,22 20,22" fill="#3b82f6"/><rect x="20" y="22" width="24" height="28" rx="3" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/></svg>',
+                'ジュース': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><rect x="20" y="22" width="24" height="28" rx="4" fill="#f97316"/><path d="M36 22l6-10" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'ピザ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><polygon points="32,14 50,48 14,48" fill="#facc15"/><path d="M14 48h36" stroke="#d97706" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="#dc2626"/><circle cx="26" cy="42" r="3" fill="#dc2626"/><circle cx="38" cy="42" r="3" fill="#dc2626"/></svg>',
+                'サラダ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><circle cx="26" cy="28" r="8" fill="#22c55e"/><circle cx="38" cy="28" r="8" fill="#16a34a"/><circle cx="32" cy="25" r="4" fill="#ef4444"/><path d="M14 32h36l-4 14a8 8 0 0 1-8 5H26a8 8 0 0 1-8-5l-4-14z" fill="#fff"/></svg>',
+                'チョコレート': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><rect x="18" y="14" width="28" height="36" rx="4" fill="#78350f"/><path d="M32 14v36M18 26h28M18 38h28" stroke="#92400e" stroke-width="2"/></svg>',
+                'ハンバーガー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><path d="M16 28c0-10 32-10 32 0H16z" fill="#f59e0b"/><rect x="14" y="31" width="36" height="5" rx="2.5" fill="#78350f"/><rect x="16" y="39" width="32" height="7" rx="3.5" fill="#f59e0b"/></svg>',
+                'デザート': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fce7f3"/><path d="M22 24h20l-3 18a7 7 0 0 1-14 0l-3-18z" fill="#f472b6"/><path d="M32 42v10M24 52h16" stroke="#db2777" stroke-width="3" stroke-linecap="round"/></svg>',
+                'メニュー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><rect x="18" y="14" width="28" height="36" rx="4" fill="#4f46e5"/><path d="M24 24h16M24 32h16M24 40h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+                'スマホ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e2e8f0"/><rect x="20" y="12" width="24" height="40" rx="5" fill="#1e293b"/><rect x="23" y="17" width="18" height="28" rx="2" fill="#38bdf8"/></svg>',
+                'コンピューター': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><rect x="14" y="16" width="36" height="24" rx="4" fill="#1e3a8a"/><rect x="18" y="20" width="28" height="16" fill="#60a5fa"/><path d="M26 46h12M32 40v6" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'カメラ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#f1f5f9"/><rect x="12" y="22" width="40" height="26" rx="6" fill="#334155"/><circle cx="32" cy="35" r="8" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/></svg>',
+                'テレビ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><path d="M24 14l8 8 8-8" fill="none" stroke="#4338ca" stroke-width="3" stroke-linecap="round"/><rect x="14" y="22" width="36" height="26" rx="5" fill="#312e81"/><rect x="18" y="26" width="22" height="18" rx="2" fill="#818cf8"/></svg>',
+                'アプリ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#d1fae5"/><rect x="16" y="16" width="13" height="13" rx="3" fill="#10b981"/><rect x="35" y="16" width="13" height="13" rx="3" fill="#3b82f6"/><rect x="16" y="35" width="13" height="13" rx="3" fill="#f59e0b"/><rect x="35" y="35" width="13" height="13" rx="3" fill="#ec4899"/></svg>',
+                'ゲーム': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ede9fe"/><rect x="12" y="22" width="40" height="22" rx="11" fill="#7c3aed"/><path d="M22 29v8M18 33h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="31" r="2" fill="#fde047"/><circle cx="46" cy="35" r="2" fill="#34d399"/></svg>',
+                'インターネット': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><circle cx="32" cy="32" r="18" fill="none" stroke="#2563eb" stroke-width="3"/><ellipse cx="32" cy="32" rx="8" ry="18" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="M14 32h36" stroke="#2563eb" stroke-width="2.5"/></svg>',
+                'ペン': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><path d="M42 14l8 8-24 24-10 2 2-10 24-24z" fill="#f59e0b"/></svg>',
+                'ノート': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><rect x="18" y="14" width="28" height="36" rx="4" fill="#16a34a"/><path d="M24 24h16M24 32h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+                'ドア': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><rect x="20" y="12" width="24" height="40" rx="3" fill="#b45309"/><circle cx="39" cy="33" r="2.5" fill="#fde047"/></svg>',
+                'ベッド': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><rect x="12" y="32" width="40" height="12" rx="3" fill="#4f46e5"/><rect x="16" y="24" width="12" height="8" rx="2" fill="#a5b4fc"/><path d="M14 44v6M50 44v6" stroke="#312e81" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'タクシー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef9c3"/><rect x="26" y="15" width="12" height="5" rx="2" fill="#1e293b"/><path d="M18 30l5-10h18l5 10h6v12H12V30h6z" fill="#eab308"/><circle cx="21" cy="44" r="4.5" fill="#1e293b"/><circle cx="43" cy="44" r="4.5" fill="#1e293b"/></svg>',
+                'バス': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><rect x="14" y="16" width="36" height="28" rx="5" fill="#2563eb"/><rect x="18" y="21" width="28" height="11" rx="2" fill="#bfdbfe"/><circle cx="22" cy="46" r="4" fill="#1e293b"/><circle cx="42" cy="46" r="4" fill="#1e293b"/></svg>',
+                'ホテル': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0e7ff"/><rect x="18" y="12" width="28" height="40" rx="3" fill="#4338ca"/><path d="M26 22v12M38 22v12M26 28h12" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'コンビニ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><rect x="14" y="22" width="36" height="26" rx="3" fill="#fff" stroke="#16a34a" stroke-width="2.5"/><rect x="14" y="22" width="36" height="8" fill="#16a34a"/><rect x="26" y="35" width="12" height="13" fill="#86efac"/></svg>',
+                'レストラン': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><path d="M22 14v16M18 14v10a4 4 0 0 0 8 0V14M22 30v20" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><path d="M40 14v36M40 14c5 3 5 13 0 16" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></svg>',
+                'スーパー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><path d="M14 18h6l5 20h20l4-14H22" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="45" r="3.5" fill="#1e293b"/><circle cx="43" cy="45" r="3.5" fill="#1e293b"/></svg>',
+                'トイレ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#e0f2fe"/><circle cx="23" cy="21" r="4" fill="#0284c7"/><path d="M18 28h10v18H18z" fill="#0284c7"/><circle cx="41" cy="21" r="4" fill="#e11d48"/><polygon points="41,27 34,42 48,42" fill="#e11d48"/></svg>',
+                'パスポート': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fee2e2"/><rect x="18" y="14" width="28" height="36" rx="4" fill="#991b1b"/><circle cx="32" cy="30" r="7" fill="none" stroke="#fde047" stroke-width="2.5"/></svg>',
+                'タイ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#f1f5f9"/><rect x="12" y="18" width="40" height="5" fill="#dc2626"/><rect x="12" y="23" width="40" height="4" fill="#ffffff"/><rect x="12" y="27" width="40" height="10" fill="#1e3a8a"/><rect x="12" y="37" width="40" height="4" fill="#ffffff"/><rect x="12" y="41" width="40" height="5" fill="#dc2626"/></svg>',
+                'タワー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffedd5"/><polygon points="32,10 44,50 20,50" fill="#ea580c"/><path d="M22 36h20M26 26h12" stroke="#fff" stroke-width="3"/></svg>',
+                'スポーツ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fef3c7"/><path d="M22 16h20v12a10 10 0 0 1-20 0V16z" fill="#f59e0b"/><path d="M32 38v10M24 48h16" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                'テニス': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ecfccb"/><circle cx="32" cy="32" r="17" fill="#84cc16"/><path d="M20 20c8 8 8 16 0 24M44 20c-8 8-8 16 0 24" fill="none" stroke="#fff" stroke-width="2.5"/></svg>',
+                'サッカー': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dcfce7"/><circle cx="32" cy="32" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><polygon points="32,24 39,29 36,37 28,37 25,29" fill="#1e293b"/></svg>',
+                'カラオケ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fae8ff"/><circle cx="38" cy="24" r="9" fill="#a855f7"/><path d="M31 31L18 44l4 4 13-13" fill="#475569"/></svg>',
+                'ドラマ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#ffe4e6"/><rect x="14" y="18" width="36" height="28" rx="4" fill="#1e293b"/><polygon points="28,26 40,32 28,38" fill="#f43f5e"/></svg>',
+                'シャツ': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#dbeafe"/><path d="M22 16l10 6 10-6 10 8-6 8-4-3v21H22V29l-4 3-6-8 10-8z" fill="#3b82f6"/></svg>',
+                'プレゼント': '<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="16" fill="#fce7f3"/><rect x="16" y="26" width="32" height="24" rx="3" fill="#ec4899"/><rect x="14" y="20" width="36" height="7" rx="2" fill="#db2777"/><rect x="29" y="20" width="6" height="30" fill="#fde047"/></svg>'
+            };
+
+            return icons[jp] || `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect width="64" height="64" rx="16" fill="#d1fae5"/>
+                    <text x="32" y="40" text-anchor="middle" font-family="'Klee One', sans-serif" font-size="24" font-weight="700" fill="#059669">${jp.slice(0, 2)}</text>
+                </svg>
+            `;
+        }
+
         function setVocabCat(cat) {
             activeVocabCat = cat;
             renderVocab();
@@ -1920,25 +2468,29 @@
 
             grid.innerHTML = filtered.map(item => `
                 <button type="button" onclick="speakJP('${item.jp}', this)"
-                    class="group text-left rounded-2xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 hover:border-emerald-500 p-3.5 sm:p-4 shadow-sm flex items-center gap-3.5 transition-all active:scale-98">
-                    ${getVocabArtworkHTML(item.pic)}
-                    <div class="min-w-0 flex-1 space-y-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-jp text-xl sm:text-2xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                                ${item.jp}
-                            </span>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                                ${item.cat}
-                            </span>
+                    class="group text-left rounded-2xl bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 hover:border-emerald-500 p-3.5 shadow-sm flex items-center justify-between gap-3 transition-all active:scale-98">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700/80">
+                            ${getVocabIllustrationSVG(item.jp)}
                         </div>
-                        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                            ${item.ro} (${item.th})
-                        </div>
-                        <div class="text-sm text-slate-700 dark:text-slate-200 font-medium truncate">
-                            ${item.mean}
+                        <div class="min-w-0 space-y-0.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-jp text-xl sm:text-2xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                    ${item.jp}
+                                </span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                    ${item.cat}
+                                </span>
+                            </div>
+                            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                ${item.ro} (${item.th})
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium truncate">
+                                ${item.mean}
+                            </div>
                         </div>
                     </div>
-                    <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-600 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                    <span class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-600 text-slate-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                         <i data-lucide="volume-2" class="w-4 h-4"></i>
                     </span>
                 </button>
@@ -1950,15 +2502,53 @@
         // =====================================================================
         // 11. SHARE & ADD TO HOME SCREEN MODAL
         // =====================================================================
-        function openShareModal() {
+        function showShareToast(message) {
+            const toast = document.getElementById('share-toast');
+            const textEl = document.getElementById('share-toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._shareToastTimer);
+            window._shareToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2400);
+        }
+
+        function openShareModal(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            closeMobileDropdown();
+            const modal = document.getElementById('share-modal');
             const urlField = document.getElementById('share-url-field');
-            if (urlField) urlField.value = window.location.href;
-            document.getElementById('share-modal').classList.remove('hidden');
+            const nativeBtn = document.getElementById('native-share-btn');
+            if (!modal) return;
+
+            let currentUrl = 'https://kana-master.app';
+            try {
+                if (window.location && window.location.href && window.location.href !== 'about:blank') {
+                    currentUrl = window.location.href;
+                }
+            } catch (err) {}
+
+            if (urlField) urlField.value = currentUrl;
+            if (nativeBtn) {
+                const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+                nativeBtn.classList.toggle('hidden', !canNativeShare);
+            }
+            modal.classList.remove('hidden', 'pointer-events-none');
+            modal.classList.add('pointer-events-auto');
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeShareModal(e) {
             if (!e || e.target.id === 'share-modal') {
-                document.getElementById('share-modal').classList.add('hidden');
+                const modal = document.getElementById('share-modal');
+                if (modal) {
+                    modal.classList.add('hidden', 'pointer-events-none');
+                    modal.classList.remove('pointer-events-auto');
+                }
             }
         }
 
@@ -1966,14 +2556,43 @@
             const field = document.getElementById('share-url-field');
             const label = document.getElementById('copy-btn-label');
             if (!field) return;
+            field.focus();
             field.select();
             field.setSelectionRange(0, 99999);
+
+            let copied = false;
             try {
-                document.execCommand('copy');
-            } catch (e) {}
+                copied = document.execCommand('copy');
+            } catch (err) {}
+
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    navigator.clipboard.writeText(field.value);
+                } catch (err) {}
+            }
+
             if (label) {
                 label.textContent = 'คัดลอกแล้ว!';
-                setTimeout(() => { label.textContent = 'คัดลอก'; }, 1800);
+                setTimeout(() => { label.textContent = 'คัดลอกลิงก์'; }, 2000);
+            }
+            showShareToast('คัดลอกลิงก์สำเร็จแล้ว! นำไปวางเพื่อแชร์ได้ทันที');
+        }
+
+        function triggerNativeShare() {
+            const field = document.getElementById('share-url-field');
+            const shareUrl = field ? field.value : window.location.href;
+            try {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Kana Master - ฝึกจำฮิรางานะ & คาตาคานะ',
+                        text: 'เว็บแอปฝึกจำตัวอักษรภาษาญี่ปุ่น Hiragana & Katakana ครบ 208 ตัว พร้อมเสียงอ่านและฝึกเขียนลำดับขีด',
+                        url: shareUrl
+                    }).catch(() => {});
+                } else {
+                    copyShareLink();
+                }
+            } catch (err) {
+                copyShareLink();
             }
         }
 
