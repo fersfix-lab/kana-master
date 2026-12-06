@@ -92,6 +92,101 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
+/* ==========================================================
+           TACTILE INTERACTION: mouse hover + finger slide / press
+           ========================================================== */
+        .tactile-target {
+            --glow-rgb: 16, 185, 129;
+            --glow-border: rgba(16, 185, 129, 0.85);
+            position: relative;
+            transition:
+                transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1),
+                box-shadow 0.22s ease,
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+        }
+        .tactile-emerald {
+            --glow-rgb: 16, 185, 129;
+            --glow-border: rgba(16, 185, 129, 0.85);
+        }
+        .tactile-blue {
+            --glow-rgb: 59, 130, 246;
+            --glow-border: rgba(59, 130, 246, 0.88);
+        }
+        .tactile-indigo {
+            --glow-rgb: 99, 102, 241;
+            --glow-border: rgba(99, 102, 241, 0.88);
+        }
+        .tactile-rose {
+            --glow-rgb: 244, 63, 94;
+            --glow-border: rgba(244, 63, 94, 0.85);
+        }
+        .tactile-amber {
+            --glow-rgb: 245, 158, 11;
+            --glow-border: rgba(245, 158, 11, 0.88);
+        }
+        .tactile-purple {
+            --glow-rgb: 168, 85, 247;
+            --glow-border: rgba(168, 85, 247, 0.88);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .tactile-target:not(:disabled):hover {
+                transform: translateY(-2px) scale(1.02);
+                border-color: var(--glow-border) !important;
+                box-shadow:
+                    0 0 0 2px rgba(var(--glow-rgb), 0.34),
+                    0 10px 24px -4px rgba(var(--glow-rgb), 0.36);
+                z-index: 15;
+            }
+        }
+
+        .tactile-target.touch-hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03) !important;
+            border-color: var(--glow-border) !important;
+            box-shadow:
+                0 0 0 2.5px rgba(var(--glow-rgb), 0.48),
+                0 12px 26px -4px rgba(var(--glow-rgb), 0.48) !important;
+            z-index: 20;
+        }
+
+        .tactile-target:not(:disabled):active,
+        .tactile-target.touch-pressed:not(:disabled) {
+            transform: translateY(0) scale(0.97) !important;
+            border-color: var(--glow-border) !important;
+            box-shadow:
+                0 0 0 3px rgba(var(--glow-rgb), 0.52),
+                0 4px 12px -2px rgba(var(--glow-rgb), 0.42) !important;
+            transition-duration: 0.09s;
+            z-index: 20;
+        }
+
+        .tactile-target:focus-visible {
+            outline: 2px solid var(--glow-border);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tactile-target {
+                transition: none !important;
+            }
+            .tactile-target:not(:disabled):hover,
+            .tactile-target.touch-hover:not(:disabled),
+            .tactile-target:not(:disabled):active,
+            .tactile-target.touch-pressed:not(:disabled) {
+                transform: none !important;
+            }
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    
     <!-- ===================================================================== -->
     <!-- STICKY TOP APPLICATION HEADER (#app-header)                           -->
     <!-- ===================================================================== -->
