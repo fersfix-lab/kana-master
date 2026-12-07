@@ -189,6 +189,20 @@
             z-index: 20;
         }
 
+        /* Touch hover: emulate the desktop glow/spring while a finger glides over controls */
+        .tactile-target.touch-hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.015);
+            border-color: var(--glow-border) !important;
+            box-shadow: 0 0 0 2px rgba(var(--glow-rgb), 0.3), 0 10px 22px -4px rgba(var(--glow-rgb), 0.35);
+            z-index: 15;
+        }
+        @media (hover: none), (pointer: coarse) {
+            .tactile-target:not(:disabled):active {
+                border-color: var(--glow-border) !important;
+                box-shadow: 0 0 0 2px rgba(var(--glow-rgb), 0.3), 0 10px 22px -4px rgba(var(--glow-rgb), 0.35);
+            }
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
@@ -430,13 +444,6 @@
                     </div>
                 </div>
 
-                <!-- Mobile hamburger menu for the five learning sections -->
-                <button type="button" id="workspace-menu-btn" aria-label="เปิดเมนูโหมดการฝึก"
-                    aria-controls="workspace-nav-bar" aria-expanded="false"
-                    class="cursor-pointer h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-                    <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                </button>
-
                 <!-- Desktop navigation; on mobile these options open from the hamburger -->
                 <nav id="workspace-nav-bar" aria-label="โหมดการฝึก"
                     class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 flex-1 justify-start lg:justify-center px-1">
@@ -469,6 +476,12 @@
 
                 <!-- 3. Right Group: Theme Toggle & Share / Add-to-Home -->
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- Mobile hamburger beside the theme toggle -->
+                    <button type="button" id="workspace-menu-btn" aria-label="เปิดเมนูโหมดการฝึก"
+                        aria-controls="workspace-nav-bar" aria-expanded="false"
+                        class="cursor-pointer h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
                     <button type="button" id="header-theme-btn" title="สลับโหมดมืด / สว่าง" aria-label="สลับโหมดสี"
                         class="cursor-pointer w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-slate-700 dark:text-amber-400 transition-colors">
                         <svg class="w-4 h-4 hidden dark:block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -3367,6 +3380,27 @@
                         enterWorkspace(activeScript, targetTab);
                     });
                 });
+
+                // Touch hover emulation: highlight the tactile control currently under the finger.
+                let touchHoverTarget = null;
+                const clearTouchHover = () => {
+                    if (touchHoverTarget) touchHoverTarget.classList.remove("touch-hover");
+                    touchHoverTarget = null;
+                };
+                document.addEventListener("touchmove", (event) => {
+                    const touch = event.touches && event.touches[0];
+                    if (!touch) return;
+                    const underFinger = document.elementFromPoint(touch.clientX, touch.clientY);
+                    const nextTarget = underFinger?.closest?.(".tactile-target:not(:disabled)") || null;
+                    if (nextTarget === touchHoverTarget) return;
+                    clearTouchHover();
+                    if (nextTarget) {
+                        touchHoverTarget = nextTarget;
+                        touchHoverTarget.classList.add("touch-hover");
+                    }
+                }, { passive: true });
+                document.addEventListener("touchend", clearTouchHover, { passive: true });
+                document.addEventListener("touchcancel", clearTouchHover, { passive: true });
 
                 // Workspace Header Controls
                 const menuBtn = document.getElementById("workspace-menu-btn");
