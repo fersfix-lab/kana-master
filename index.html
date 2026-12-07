@@ -476,12 +476,6 @@
 
                 <!-- 3. Right Group: Theme Toggle & Share / Add-to-Home -->
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <!-- Mobile hamburger beside the theme toggle -->
-                    <button type="button" id="workspace-menu-btn" aria-label="เปิดเมนูโหมดการฝึก"
-                        aria-controls="workspace-nav-bar" aria-expanded="false"
-                        class="cursor-pointer h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
                     <button type="button" id="header-theme-btn" title="สลับโหมดมืด / สว่าง" aria-label="สลับโหมดสี"
                         class="cursor-pointer w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 text-slate-700 dark:text-amber-400 transition-colors">
                         <svg class="w-4 h-4 hidden dark:block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -493,6 +487,12 @@
                         <svg class="w-4 h-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                         <span class="hidden md:inline pointer-events-none">แชร์ / เพิ่มลงจอ</span>
                         <span class="md:hidden pointer-events-none">เพิ่มลงจอ</span>
+                    </button>
+                    <!-- Mobile hamburger pinned as the final control at the top-right -->
+                    <button type="button" id="workspace-menu-btn" aria-label="เปิดเมนูโหมดการฝึก"
+                        aria-controls="workspace-nav-bar" aria-expanded="false"
+                        class="cursor-pointer h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
             </div>
@@ -3381,14 +3381,13 @@
                     });
                 });
 
-                // Touch hover emulation: highlight the tactile control currently under the finger.
+                // Touch hover emulation: glow immediately on touch, then follow the finger while it moves.
                 let touchHoverTarget = null;
                 const clearTouchHover = () => {
                     if (touchHoverTarget) touchHoverTarget.classList.remove("touch-hover");
                     touchHoverTarget = null;
                 };
-                document.addEventListener("touchmove", (event) => {
-                    const touch = event.touches && event.touches[0];
+                const updateTouchHover = (touch) => {
                     if (!touch) return;
                     const underFinger = document.elementFromPoint(touch.clientX, touch.clientY);
                     const nextTarget = underFinger?.closest?.(".tactile-target:not(:disabled)") || null;
@@ -3398,6 +3397,13 @@
                         touchHoverTarget = nextTarget;
                         touchHoverTarget.classList.add("touch-hover");
                     }
+                };
+                // touchstart is essential: touchmove does not fire when the user simply presses and holds.
+                document.addEventListener("touchstart", (event) => {
+                    updateTouchHover(event.touches && event.touches[0]);
+                }, { passive: true, capture: true });
+                document.addEventListener("touchmove", (event) => {
+                    updateTouchHover(event.touches && event.touches[0]);
                 }, { passive: true });
                 document.addEventListener("touchend", clearTouchHover, { passive: true });
                 document.addEventListener("touchcancel", clearTouchHover, { passive: true });
