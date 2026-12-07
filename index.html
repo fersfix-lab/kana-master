@@ -782,7 +782,7 @@
                 Kana Master &bull; เรียนรู้ Hiragana & Katakana อย่างเป็นระบบ
             </div>
             <div>
-                กดปุ่ม <strong class="text-emerald-600 dark:text-emerald-400">แชร์ / เพิ่มลงจอ</strong> ด้านบนเพื่อติดตั้งเป็นแอพบนมือถือ
+                Created by <strong class="text-emerald-600 dark:text-emerald-400">Nattapoom Chaipanya</strong> B6613716
             </div>
         </div>
     </footer>
@@ -1679,11 +1679,11 @@
                 const arrow = pt.arrow || "";
                 return `
                     <div style="left:${x}%; top:${y}%; transform:translate(-50%,-50%);"
-                        class="absolute flex items-center gap-0.5 pointer-events-none select-none opacity-85">
-                        <span class="${boxSize} rounded-full bg-indigo-500/85 dark:bg-indigo-400/85 text-white dark:text-slate-950 font-bold flex items-center justify-center shadow-xs">
+                        class="absolute flex items-center gap-0.5 pointer-events-none select-none opacity-95">
+                        <span class="${boxSize} rounded-full bg-rose-600 dark:bg-rose-500 text-white font-extrabold flex items-center justify-center shadow-sm ring-1 ring-white/80 dark:ring-slate-900/80">
                             ${idx + 1}
                         </span>
-                        ${arrow ? `<span class="text-[9px] font-bold text-indigo-600/85 dark:text-indigo-300/85 leading-none">${arrow}</span>` : ""}
+                        ${arrow ? `<span class="text-[10px] font-extrabold text-rose-600 dark:text-rose-400 leading-none drop-shadow-xs">${arrow}</span>` : ""}
                     </div>
                 `;
             }).join("");
@@ -2143,8 +2143,6 @@
                     writeChars = getPoolByCategory(activeScript, activeChartCat);
                     const foundIdx = writeChars.findIndex(x => x.jp === item.jp);
                     writeIdx = foundIdx >= 0 ? foundIdx : 0;
-                    showWriteGuide = false;
-                    showStrokeNumbers = false;
                     openWorkspaceTab("writing");
                 };
             }
@@ -2452,8 +2450,6 @@
         function stepWritingChar(dir) {
             if (!writeChars.length) return;
             writeIdx = (writeIdx + dir + writeChars.length) % writeChars.length;
-            showWriteGuide = false;
-            showStrokeNumbers = false;
             renderWritingChar();
         }
 
