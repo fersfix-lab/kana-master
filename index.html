@@ -192,6 +192,53 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        /* Mobile navigation: keep the five learning sections inside a hamburger menu */
+        #workspace-menu-btn { display: none; }
+        @media (max-width: 767px) {
+            #app-header { position: sticky; }
+            #app-header > div { position: relative; }
+            #workspace-menu-btn { display: inline-flex; }
+            #workspace-nav-bar {
+                display: none;
+                position: absolute;
+                top: calc(100% + 7px);
+                left: 8px;
+                right: 8px;
+                z-index: 60;
+                width: auto;
+                max-width: none;
+                min-width: 0;
+                padding: 10px;
+                flex: none;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 7px;
+                white-space: normal;
+                overflow: visible;
+                border: 1px solid #334155;
+                border-radius: 16px;
+                background: rgba(15, 23, 42, .98);
+                box-shadow: 0 14px 35px rgba(0,0,0,.28);
+            }
+            html:not(.dark) #workspace-nav-bar {
+                background: rgba(255,255,255,.99);
+                border-color: #cbd5e1;
+                box-shadow: 0 14px 35px rgba(15,23,42,.16);
+            }
+            #workspace-nav-bar.mobile-open { display: flex; }
+            #workspace-nav-bar .nav-tab-btn {
+                width: 100%;
+                min-height: 46px;
+                justify-content: flex-start;
+                padding: 11px 13px;
+                white-space: nowrap;
+                font-size: 14px;
+            }
+            #header-share-btn { display: none; }
+        }
+
     </style>
 </head>
 <body data-active-view="home" class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -383,7 +430,14 @@
                     </div>
                 </div>
 
-                <!-- 2. Center Group: 5 Mode Tabs in the SAME Header Row -->
+                <!-- Mobile hamburger menu for the five learning sections -->
+                <button type="button" id="workspace-menu-btn" aria-label="เปิดเมนูโหมดการฝึก"
+                    aria-controls="workspace-nav-bar" aria-expanded="false"
+                    class="cursor-pointer h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                    <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+
+                <!-- Desktop navigation; on mobile these options open from the hamburger -->
                 <nav id="workspace-nav-bar" aria-label="โหมดการฝึก"
                     class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 flex-1 justify-start lg:justify-center px-1">
                     <button type="button" data-tab="chart" id="nav-tab-chart"
@@ -3315,6 +3369,26 @@
                 });
 
                 // Workspace Header Controls
+                const menuBtn = document.getElementById("workspace-menu-btn");
+                const workspaceNav = document.getElementById("workspace-nav-bar");
+                const closeWorkspaceMenu = () => {
+                    workspaceNav?.classList.remove("mobile-open");
+                    menuBtn?.setAttribute("aria-expanded", "false");
+                    menuBtn?.setAttribute("aria-label", "เปิดเมนูโหมดการฝึก");
+                };
+                menuBtn?.addEventListener("click", () => {
+                    const isOpen = workspaceNav?.classList.toggle("mobile-open") || false;
+                    menuBtn.setAttribute("aria-expanded", String(isOpen));
+                    menuBtn.setAttribute("aria-label", isOpen ? "ปิดเมนูโหมดการฝึก" : "เปิดเมนูโหมดการฝึก");
+                });
+                document.addEventListener("click", (event) => {
+                    if (!event.target.closest("#workspace-nav-bar") && !event.target.closest("#workspace-menu-btn")) {
+                        closeWorkspaceMenu();
+                    }
+                });
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape") closeWorkspaceMenu();
+                });
                 document.getElementById("workspace-home-btn")?.addEventListener("click", showHomeView);
                 document.getElementById("seg-btn-hiragana")?.addEventListener("click", () => switchScript("hiragana"));
                 document.getElementById("seg-btn-katakana")?.addEventListener("click", () => switchScript("katakana"));
@@ -3326,6 +3400,8 @@
                     btn.addEventListener("click", () => {
                         const tab = btn.getAttribute("data-tab");
                         if (tab) switchTab(tab);
+                        document.getElementById("workspace-nav-bar")?.classList.remove("mobile-open");
+                        document.getElementById("workspace-menu-btn")?.setAttribute("aria-expanded", "false");
                     });
                 });
 
